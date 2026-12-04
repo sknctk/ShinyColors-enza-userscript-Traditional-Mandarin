@@ -1,0 +1,5398 @@
+{
+  "unitName.1": [
+    "イルミネーションスターズ",
+    "illuminationSTARS"
+  ],
+  "unitName.2": [
+    "アンティーカ",
+    "L'Antica"
+  ],
+  "unitName.3": [
+    "放課後クライマックスガールズ",
+    "放課後ClimaxGirls"
+  ],
+  "unitName.4": [
+    "アルストロメリア",
+    "ALSTROEMERIA"
+  ],
+  "unitName.5": [
+    "ストレイライト",
+    "Straylight"
+  ],
+  "unitName.6": [
+    "ノクチル",
+    "noctchill"
+  ],
+  "unitName.7": [
+    "シーズ",
+    "SHHis"
+  ],
+  "filter.title": [
+    "絞り込み",
+    "篩選"
+  ],
+  "filter.subTitle.supportSkill": [
+    "絞り込みサポートスキル選択",
+    "篩選支援技能"
+  ],
+  "filter.subTitle.individualityDetail": [
+    "絞り込みノウハウ選択",
+    "篩選訣竅"
+  ],
+  "filter.categories.idol": [
+    "アイドル",
+    "偶像"
+  ],
+  "filter.categories.fesIdolMark": [
+    "フェスアイドルマーク",
+    "Fes偶像標記"
+  ],
+  "filter.categories.trueEnd": [
+    "True End ミッション",
+    "True End 任務"
+  ],
+  "filter.categories.commu": [
+    "コミュ",
+    "劇情"
+  ],
+  "filter.categories.commuIgnoreTrueEnd": [
+    "コミュ（True End 除く）",
+    "劇情（True End 除外）"
+  ],
+  "filter.categories.ideaMark": [
+    "アイデアマーク",
+    "創想標記"
+  ],
+  "filter.categories.inspiration": [
+    "ひらめき",
+    "靈感"
+  ],
+  "filter.categories.individuality": [
+    "ノウハウ",
+    "訣竅"
+  ],
+  "filter.categories.comicOther": [
+    "その他",
+    "其他"
+  ],
+  "filter.categories.supportSkill": [
+    "サポートスキル",
+    "支援技能"
+  ],
+  "filter.categories.idolArrivalType": [
+    "登場種類",
+    "卡池類型"
+  ],
+  "filter.categories.liveSkill": [
+    "ライブスキル",
+    "演出技能"
+  ],
+  "filter.categories.business": [
+    "営業先",
+    "通告地點"
+  ],
+  "filter.categories.produceDeck": [
+    "編成中のアイドル",
+    "隊伍中的偶像"
+  ],
+  "filter.categories.clearStatus": [
+    "CLEAR状況",
+    "CLEAR狀態"
+  ],
+  "filter.categories.fightSkill": [
+    "ファイトスキル",
+    "對戰技能"
+  ],
+  "filter.cautions.fesIdolMark": [
+    "アイドル詳細から好きなアイドルマークを設定できます",
+    "可在偶像詳情中設定偏好的偶像標記"
+  ],
+  "filter.cautions.ideaMark": [
+    "ファン感謝祭編の専用パラメータです",
+    "粉絲感謝祭篇專用屬性值"
+  ],
+  "filter.cautions.inspiration": [
+    "G.R.A.D.編の専用パラメータです",
+    "G.R.A.D.篇專用屬性值"
+  ],
+  "filter.cautions.supportSkill": [
+    "条件をひとつでも満たしているサポートスキルが絞り込まれます",
+    "滿足任一條件的支援技能將被選中"
+  ],
+  "filter.cautions.liveSkill": [
+    "チェックした条件をすべて満たすライブスキルが絞り込まれます",
+    "滿足全部條件的演出技能將被選中"
+  ],
+  "filter.cautions.proficiency": [
+    "Landing Point編の専用パラメータです",
+    "Landing Point篇專用屬性值"
+  ],
+  "filter.cautions.produceDeck": [
+    "現在選択中の編成に含まれるアイドルが絞り込まれます",
+    "選中時只顯示當前隊伍中的偶像"
+  ],
+  "filter.texts.achieved": [
+    "達成済み",
+    "已達成"
+  ],
+  "filter.texts.unread": [
+    "未読あり",
+    "未讀"
+  ],
+  "filter.texts.possession": [
+    "所持済み",
+    "已持有"
+  ],
+  "filter.texts.notPossessed": [
+    "未所持",
+    "未持有"
+  ],
+  "filter.texts.released": [
+    "解放済み",
+    "已解放"
+  ],
+  "filter.texts.unreleased": [
+    "未解放",
+    "未解鎖"
+  ],
+  "filter.texts.ideas.vocal": [
+    "ボーカル",
+    "Vocal"
+  ],
+  "filter.texts.ideas.visual": [
+    "ビジュアル",
+    "Visual"
+  ],
+  "filter.texts.ideas.dance": [
+    "ダンス",
+    "Dance"
+  ],
+  "filter.texts.ideas.mental": [
+    "トーク",
+    "Talk"
+  ],
+  "filter.texts.ideas.skillPoint": [
+    "アピール",
+    "Appeal"
+  ],
+  "filter.texts.supportSkill.includesUnacquired": [
+    "未習得のサポートスキルも含む",
+    "包含未習得的支援技能"
+  ],
+  "filter.texts.supportSkill.skill": [
+    "スキル%{num}",
+    "技能%{num}"
+  ],
+  "filter.texts.supportSkill.all": [
+    "すべて",
+    "全部"
+  ],
+  "filter.texts.liveSkill.includesUnacquired": [
+    "未解放のライブスキルも含む",
+    "包含未解鎖的演出技能"
+  ],
+  "filter.texts.costumeType.other": [
+    "その他",
+    "其它"
+  ],
+  "filter.texts.individualityDetail.all": [
+    "すべて",
+    "全部"
+  ],
+  "filter.emptyMessage": [
+    "該当するアイドルがいません",
+    "沒有符合條件的偶像"
+  ],
+  "filter.emptyKnowHowBookMessage": [
+    "該当するノウハウブックがありません",
+    "沒有符合條件的訣竅書"
+  ],
+  "ability.locked": [
+    "未解放",
+    "未解鎖"
+  ],
+  "ability.acquired": [
+    "習得済み",
+    "已習得"
+  ],
+  "ability.noSkillMessage": [
+    "習得しているアビリティはありません",
+    "沒有已學習的能力"
+  ],
+  "ability.emptyNotice": [
+    "習得可能なアビリティはありません",
+    "沒有可以學習的能力"
+  ],
+  "ability.confirmPop.title": [
+    "アビリティ習得",
+    "能力學習"
+  ],
+  "ability.confirmPop.comment": [
+    "以下の「ひらめき」を消費して\nアビリティを習得しますか？",
+    "要消耗以下「靈感」\n並學習能力嗎？"
+  ],
+  "ability.releaseCommentText": [
+    "%{comment}で解放",
+    "%{comment}後解鎖"
+  ],
+  "availableInform.title": [
+    "アイテム有効期限のお知らせ",
+    "道具有效日期通知"
+  ],
+  "availableInform.description": [
+    "アイテムの有効期限が                 となっております\n有効期限が過ぎますと\n%{contentName}の\n使用ができなくなります",
+    "道具的有效日期                 即將結束　　　　\n超過有效日期之後\n%{contentName}\n將不可使用"
+  ],
+  "availableInform.remainTime": [
+    "あと%{remainTime}",
+    "還有%{remainTime}"
+  ],
+  "achievementRewardDialog.message": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "beginnerMission.detailPopTitle": [
+    "%{title}詳細",
+    "%{title}詳情"
+  ],
+  "beginnerMission.receivePopTitle": [
+    "%{title}達成",
+    "%{title}完成"
+  ],
+  "beginnerMission.selectIdolPopTitle": [
+    "初心者ミッションを始めるプロデュースアイドルを選択します",
+    "選擇要一起挑戰新手任務的培育偶像"
+  ],
+  "beginnerMission.idolSelectNavigateText": [
+    "まずは一緒に初心者ミッションを受けるアイドルを\n選んであげてくださいね〜\nおすすめのサポートアイドルをピックアップしますよ♪",
+    "先選一位偶像，陪你一起挑戰新手任務吧～\n我會幫你挑幾位適合她的支援偶像喔♪"
+  ],
+  "beginnerMission.availableSupportIdolsDetailPop.tips": [
+    "%{idolName}さんのサポートに適した",
+    "適合支援 %{idolName} 的偶像"
+  ],
+  "beginnerMission.availableSupportIdolsDetailPop.attribute": [
+    "%{attribute}タイプ",
+    "%{attribute}類型"
+  ],
+  "beginnerMission.availableSupportIdolsDetailPop.tips2": [
+    "のアイドル5人に来てもらいました♪",
+    "的5位已經來了哦♪"
+  ],
+  "beginnerMission.idolSelectConfirmPop.title": [
+    "初心者ミッション開始確認",
+    "新手任務開始確認"
+  ],
+  "beginnerMission.idolSelectConfirmPop.text": [
+    "選択したプロデュースアイドルでは\n以下のサポートアイドルが手に入ります\n初心者ミッションを開始しますか？",
+    "選擇這位培育偶像後，可獲得以下支援偶像。\n要開始新手任務嗎？"
+  ],
+  "beginnerMission.idolSelectConfirmPop.txtNotice": [
+    " 初心者ミッション開始後に選びなおすことはできません",
+    "新手任務開始後不可重新選擇"
+  ],
+  "beginnerMission.clearedAlert.title": [
+    "%{title}達成",
+    "%{title}完成"
+  ],
+  "beginnerMission.clearedAlert.text": [
+    "以下のミッションを達成しました\n%{title}ページで報酬を受け取りましょう",
+    "以下任務已完成\n前往%{title}頁面領取獎勵"
+  ],
+  "beginnerMission.completeRewardPop.title": [
+    "%{title}コンプリート",
+    "%{title}完成"
+  ],
+  "beginnerMission.completeRewardPop.description": [
+    "%{title}をすべて達成した報酬として\n以下の報酬を獲得しました",
+    "作為完成全部%{title}的獎勵\n獲得了以下報酬"
+  ],
+  "downLoad.persistMessageMobile": [
+    "データダウンロードを開始するためには\\rアイドルマスターシャイニーカラーズのURL(shinycolors.enza.fun)を\\rホーム画面に追加、またはブックマークする必要があります",
+    "請先將《偶像大師 閃耀色彩》的網址\n（shinycolors.enza.fun）加入主畫面或書籤，\n即可開始下載資料。"
+  ],
+  "downLoad.persistMessagePc": [
+    "データダウンロードを開始するためには\nアイドルマスターシャイニーカラーズのURL(shinycolors.enza.fun)を\nブックマークする必要があります",
+    "為了開始下載數據，必須將\n偶像大師閃耀色彩的URL(shinycolors.enza.fun)\n添加到書籤中"
+  ],
+  "downLoad.deleteTitle": [
+    "ダウンロードデータ削除",
+    "下載數據清除"
+  ],
+  "downLoad.deletingComment": [
+    "データを削除中です\n",
+    "數據清除中"
+  ],
+  "downLoad.deletedComment": [
+    "データ削除が完了しました\n",
+    "數據清除完成"
+  ],
+  "downLoad.completeMessage": [
+    "ダウンロードが完了しました",
+    "下載完成"
+  ],
+  "characterBirthday.characterBirthdayListPop.title": [
+    "誕生日確認",
+    "生日確認"
+  ],
+  "characterBirthday.specialCommunicationDialog.txtNotice": [
+    "「あとで再生」を選んだ場合、\n期間中誕生日特設ページで再度この確認が表示されます。",
+    "若選擇「稍後播放」，\n該時段內在生日特設頁面可再次確認播放"
+  ],
+  "characterBirthday.givePresentDialog.text": [
+    "自然回復の上限を超えて回復でき、\n誕生日ミニコミュが解放されます",
+    "可超出自然恢復上限而恢復　　\n　　　並解鎖生日迷你劇情"
+  ],
+  "comic.categories.web": [
+    "WEB４コマ",
+    "WEB4格漫畫"
+  ],
+  "comic.categories.special": [
+    "特別編",
+    "特別篇"
+  ],
+  "comic.categories.limited": [
+    "限定４コマ",
+    "限定4格"
+  ],
+  "comic.otherUnitName": [
+    "[その他]",
+    "[其他]"
+  ],
+  "comic.filterTitle": [
+    "４コマ漫画検索",
+    "4格漫畫檢索"
+  ],
+  "comic.notFound": [
+    "条件に合うものが見つかりません",
+    "未找到符合條件的"
+  ],
+  "comic.charactersDialogTitle": [
+    "登場人物一覧",
+    "登場人物一覽"
+  ],
+  "splash.message": [
+    "■ご注意■\nこのゲームは無料で遊ぶことができますが、\n一部有料のコンテンツがあります。\n\n■未成年の方へ■\n未成年の方が有料コンテンツを購入する場合は、 \n必ず法定代理人（ご両親等）の同意を得てから\n購入してください。\n※ないようがわからないときは\nおうちのひとにがめんをみせてください\n",
+    "■注意■\n本遊戲可以免費遊玩，\n但有一部分收費的內容。\n\n■對於未成年人■\n未成年人購買收費內容時，\n必須得到法定代理人（父母等）的同意後\n才能購買。\n※不清楚的時候，請讓家裡人過目"
+  ],
+  "announce.event": [
+    "イベント",
+    "活動"
+  ],
+  "announce.eventNotice": [
+    "イベント予告",
+    "活動預告"
+  ],
+  "announce.campaign": [
+    "キャンペーン",
+    "大型活動"
+  ],
+  "announce.gasha": [
+    "ガシャ",
+    "卡池"
+  ],
+  "announce.update": [
+    "アップデート",
+    "更新"
+  ],
+  "announce.maintenance": [
+    "メンテナンス",
+    "維護"
+  ],
+  "announce.problem": [
+    "不具合",
+    "問題"
+  ],
+  "announce.ticket": [
+    "チケット",
+    "券"
+  ],
+  "announce.songInfo": [
+    "楽曲情報",
+    "樂曲信息"
+  ],
+  "announce.package": [
+    "パッケージ",
+    "禮包"
+  ],
+  "announce.information": [
+    "お知らせ",
+    "通知"
+  ],
+  "announce.personal": [
+    "お知らせ",
+    "通知"
+  ],
+  "announce.noticeLabel.topics": [
+    "開催中のトピックス",
+    "開展中的話題"
+  ],
+  "announce.noticeLabel.update": [
+    "すべてのお知らせ",
+    "所有通知"
+  ],
+  "announce.noticeLabel.problem": [
+    "メンテナンス・不具合情報",
+    "維護・問題信息"
+  ],
+  "announce.noticeLabel.contents": [
+    "コンテンツ情報",
+    "內容信息"
+  ],
+  "announce.noticeLabel.personal": [
+    "個別のお知らせ",
+    "個人通知"
+  ],
+  "specialAnnounce.vote.resultTitle": [
+    "投票完了",
+    "投票結束"
+  ],
+  "businessSlotExpansion": [
+    "追加営業枠",
+    "增加通告欄位"
+  ],
+  "characterAlbum.tab.voice": [
+    "ボイス",
+    "語音"
+  ],
+  "characterAlbum.tab.costume": [
+    "衣装",
+    "服裝"
+  ],
+  "characterAlbum.tab.commu": [
+    "共通コミュ",
+    "共通劇情"
+  ],
+  "characterAlbum.tab.pIdol": [
+    "アイドル",
+    "偶像"
+  ],
+  "characterAlbum.tab.sIdol": [
+    "アイドル",
+    "偶像"
+  ],
+  "characterAlbum.tab.profile": [
+    "プロフィール",
+    "資料"
+  ],
+  "characterAlbum.menu.itemCountLabel.released": [
+    "解放数",
+    "解鎖數"
+  ],
+  "characterAlbum.menu.itemCountLabel.possession": [
+    "所持数",
+    "持有數量"
+  ],
+  "characterAlbum.voiceDetailPop.title": [
+    "ボイス詳細",
+    "語音詳情"
+  ],
+  "characterAlbum.voiceDetailPop.useItem.title": [
+    "%{itemName}を使ってボイスを解放できます",
+    "使用%{itemName}後可解鎖語音"
+  ],
+  "characterAlbum.voiceDetailPop.notice": [
+    "%{itemName}での解放は%{date}より可能です",
+    "使用%{itemName}解鎖需要%{date}之後方可進行"
+  ],
+  "characterAlbum.voiceType.home": [
+    "ホームボイス",
+    "首頁語音"
+  ],
+  "characterAlbum.voiceType.idol": [
+    "アイドルボイス",
+    "偶像語音"
+  ],
+  "characterAlbum.voiceType.specialComment": [
+    "スペシャルボイス",
+    "特別語音"
+  ],
+  "characterAlbum.voiceType.produce": [
+    "プロデュースボイス",
+    "培育語音"
+  ],
+  "characterAlbum.voiceType.touch": [
+    "タッチボイス",
+    "觸碰語音"
+  ],
+  "characterAlbum.voiceType.characterTrustLevelComment": [
+    "信頼度ボイス",
+    "信賴度語音"
+  ],
+  "characterAlbum.voiceType.mypageConversationComment": [
+    "アイドル同士の会話",
+    "偶像間的對話"
+  ],
+  "characterAlbum.commuDetailPop.title": [
+    "コミュ詳細",
+    "劇情詳情"
+  ],
+  "characterAlbum.commuDetailPop.useItem.title": [
+    "%{itemName}を使ってコミュを解放できます",
+    "使用%{itemName}後可解鎖劇情"
+  ],
+  "characterAlbum.commuDetailPop.notice": [
+    "%{itemName}での解放は%{date}より可能です",
+    "使用%{itemName}解鎖需要%{date}之後方可進行"
+  ],
+  "characterAlbum.idolEffectPop.title": [
+    "演出再生",
+    "播放動畫"
+  ],
+  "characterAlbum.idolEffectPop.message": [
+    "再生する演出を選択してください",
+    "請選擇要播放的動畫"
+  ],
+  "common.remainingText": [
+    "あと",
+    "還有"
+  ],
+  "common.hour": [
+    "%{hour}時間",
+    "%{hour}小時"
+  ],
+  "common.title": [
+    "称号",
+    "稱號"
+  ],
+  "common.login": [
+    "ログイン",
+    "登入"
+  ],
+  "common.item": [
+    "アイテム",
+    "道具"
+  ],
+  "common.exSkill": [
+    "Exスキル",
+    "Ex技能"
+  ],
+  "common.sheet": [
+    "%{num}枚",
+    "%{num}張"
+  ],
+  "common.expireDatetimeString": [
+    "mm/dd HH:MMまで",
+    "mm/dd HH:MM為止"
+  ],
+  "common.pIdol": [
+    "プロデュースアイドル",
+    "培育偶像"
+  ],
+  "common.sIdol": [
+    "サポートアイドル",
+    "支援偶像"
+  ],
+  "common.remainingTimeMessage": [
+    "あと %{min}:%{sec}",
+    "還需 %{min}:%{sec}"
+  ],
+  "common.remainingMinutes": [
+    "あと%{minutes}分",
+    "還需%{minutes}分鐘"
+  ],
+  "common.remainingHours": [
+    "あと%{hours}時間%{minutes}分",
+    "還需%{hours}小時%{minutes}分鐘"
+  ],
+  "common.staff": [
+    "はづき",
+    "葉月"
+  ],
+  "common.selectPaymentMethodTitle": [
+    "決済方法選択",
+    "選擇付款方式"
+  ],
+  "common.exchangeItemForAlbum": [
+    "アルバムの鍵",
+    "相簿鑰匙"
+  ],
+  "common.commu": [
+    "コミュ",
+    "劇情"
+  ],
+  "common.voice": [
+    "ボイス",
+    "語音"
+  ],
+  "common.nicknameChangedForRanking.title": [
+    "ご案内",
+    "指南"
+  ],
+  "common.recoveryItem": [
+    "回復アイテム",
+    "恢復道具"
+  ],
+  "common.enhancementItem": [
+    "トレーニングチケット",
+    "訓練券"
+  ],
+  "common.gashaTicket": [
+    "ガシャチケット",
+    "抽卡券"
+  ],
+  "common.scoutTicket": [
+    "セレクションチケット",
+    "選擇券"
+  ],
+  "common.lotteryTicket": [
+    "283くじ",
+    "283抽獎券"
+  ],
+  "common.dailyLotteryTicket": [
+    "まいにちくじ",
+    "每日獎券"
+  ],
+  "common.produceItem": [
+    "プロデュースアイテム",
+    "Produce道具"
+  ],
+  "common.staffItemPoint": [
+    "はづきさんシール",
+    "葉月貼紙"
+  ],
+  "common.facilityItem": [
+    "施設強化アイテム",
+    "設施強化道具"
+  ],
+  "common.fesMatchCoin.original": [
+    "グレフェスコイン",
+    "排位Fes幣"
+  ],
+  "common.fesMatchCoin.simple": [
+    "コイン",
+    "貨幣"
+  ],
+  "common.idolEvolutionPiece": [
+    "アイドルピース",
+    "偶像碎片"
+  ],
+  "common.producerSkill": [
+    "プロデューサースキル",
+    "製作人技能"
+  ],
+  "common.knowHowBook": [
+    "ノウハウブック",
+    "訣竅書"
+  ],
+  "commonMenu.bannerListTitle": [
+    "キャンペーン一覧",
+    "活動一覽"
+  ],
+  "commonMenu.produceRetire.title": [
+    "プロデュース終了",
+    "Produce結束"
+  ],
+  "commonMenu.produceRetire.comment2": [
+    "進行中のプロデュースを終了して\n新たなアイドルをプロデュースします",
+    "結束進行中的Produce 　　\n　　　 開始Produce新的偶像"
+  ],
+  "commonMenu.produceResume.produceTitle": [
+    "プロデュース再開",
+    "Produce繼續"
+  ],
+  "commonMenu.produceResume.trueEndTeachingTitle": [
+    "True End研修再開",
+    "True End研修繼續"
+  ],
+  "commonMenu.menuPop.title": [
+    "メニュー",
+    "菜單"
+  ],
+  "commonMenu.backToTitleConfirm.title": [
+    "タイトルへ戻る",
+    "回到標題"
+  ],
+  "commonMenu.backToTitleConfirm.text": [
+    "タイトルへ戻ります。\nよろしいですか？",
+    "將回到標題。\n確認嗎？"
+  ],
+  "commonMenu.dataLinkPop.title": [
+    "機種変更・データ連携",
+    "機種變更・數據綁定"
+  ],
+  "commonMenu.dataLinkPop.titleForAppleLinked": [
+    "enza連携",
+    "enza綁定"
+  ],
+  "commonMenu.dataLinkConfirmPop.title": [
+    "データ連携確認",
+    "數據綁定確認"
+  ],
+  "commonMenu.loginPop.title": [
+    "ログイン",
+    "登入"
+  ],
+  "commonMenu.loginConfirm.title": [
+    "ログイン確認",
+    "登入確認"
+  ],
+  "concert.fesTower.liveAutoDisablePopup.title": [
+    "Auto機能",
+    "Auto功能"
+  ],
+  "concert.judgeDetailDialog.titles.judge.vocal": [
+    "Vocal審査員",
+    "Vocal審查員"
+  ],
+  "concert.judgeDetailDialog.titles.judge.dance": [
+    "Dance審査員",
+    "Dance審查員"
+  ],
+  "concert.judgeDetailDialog.titles.judge.visual": [
+    "Visual審査員",
+    "Visual審查員"
+  ],
+  "concert.judgeDetailDialog.titles.instructor.vocal": [
+    "Vocalコーチ",
+    "Vocal指導"
+  ],
+  "concert.judgeDetailDialog.titles.instructor.dance": [
+    "Danceコーチ",
+    "Dance指導"
+  ],
+  "concert.judgeDetailDialog.titles.instructor.visual": [
+    "Visualコーチ",
+    "Visual指導"
+  ],
+  "concert.judgeDetailDialog.titles.fan.vocal": [
+    "Vocal重視の観客",
+    "重視Vocal的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.fan.dance": [
+    "Dance重視の観客",
+    "重視Dance的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.fan.visual": [
+    "Visual重視の観客",
+    "重視Visual的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.audience.vocal": [
+    "Vocalステージの観客",
+    "Vocal舞台的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.audience.dance": [
+    "Danceステージの観客",
+    "Dance舞台的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.audience.visual": [
+    "Visualステージの観客",
+    "Visual舞台的觀眾"
+  ],
+  "concert.judgeDetailDialog.titles.audience.all": [
+    "Centerステージの観客",
+    "Center舞台的觀眾"
+  ],
+  "concert.produceIdolComment": [
+    "私の歌、届け！",
+    "傳遞出去吧，我的歌聲！"
+  ],
+  "concert.pauseDialog.produceSkill": [
+    "プロデュースアイドル所持スキル",
+    "培育偶像持有技能"
+  ],
+  "concert.pauseDialog.supportSkill": [
+    "サポートアイドル所持スキル",
+    "支援偶像持有技能"
+  ],
+  "concert.passiveSkillDetailListDialog.title": [
+    "発動中のパッシブスキル",
+    "發動中的被動技能"
+  ],
+  "concert.passiveSkillDetailListDialog.emptyMessage": [
+    "効果情報はありません",
+    "無被動效果信息"
+  ],
+  "concert.statusEffect.leftTurn": [
+    "残り%{leftTurn}ターン",
+    "剩餘%{leftTurn}回合"
+  ],
+  "concert.statusEffect.remainTimes": [
+    "残り%{remainTimes}回",
+    "剩餘%{remainTimes}回"
+  ],
+  "concert.statusEffect.timesAndTurn": [
+    "残り%{leftTurn}ターン\n残り%{remainTimes}回",
+    "剩餘%{leftTurn}回合\n剩餘%{remainTimes}回"
+  ],
+  "concert.statusEffect.noStatusEffectMessage": [
+    "効果情報はありません",
+    "無狀態效果信息"
+  ],
+  "concert.fightSkill.noFightSkillMessage": [
+    "ファイトスキルがありません",
+    "無對戰技能"
+  ],
+  "concert.skill.appealString": [
+    "倍アピール",
+    "倍Appeal"
+  ],
+  "concert.autoLock.unlockConditions.produce": [
+    "誰か一人のTrue Endを達成すると解放\n(True End研修を除く)",
+    "達成任意一人True End後解放\n(不包括True End研修)"
+  ],
+  "concertResult.entryNumber": [
+    "エントリーNo.%{number}",
+    "排名No.%{number}"
+  ],
+  "concertResult.continueConfirmPopup.title": [
+    "コンティニュー確認",
+    "確認繼續"
+  ],
+  "concertResult.continueConfirmPopup.possessionLabel": [
+    "所持チケット",
+    "持有的券"
+  ],
+  "concertResult.continueConfirmPopup.message": [
+    "アイテムを使用してライブに再挑戦しますか？",
+    "使用道具再次挑戰Live？"
+  ],
+  "concertResult.continueConfirmPopup.notice": [
+    "テンションはMAXになります",
+    "心情達到最高值"
+  ],
+  "concertResult.continueReconfirmPopup.title": [
+    "コンティニュー確認",
+    "確認繼續"
+  ],
+  "copyright.title": [
+    "コピーライト",
+    "CopyRight"
+  ],
+  "copyright.holders.bne.title": [
+    "権利表記",
+    "版權所有"
+  ],
+  "countdown.season": [
+    "シーズン%{seasonNum}終了まで",
+    "第%{seasonNum}季度結束剩餘"
+  ],
+  "possessionLimitDialog.title": [
+    "所持上限オーバー",
+    "超過持有量限制"
+  ],
+  "userDailyLottery.rewardPop.title": [
+    "まいにちくじ抽選結果",
+    "每日獎券抽選結果"
+  ],
+  "userDailyLottery.rewardPop.text": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "selectLoginBonus.comment": [
+    "好きな場所を選択してください",
+    "請選擇喜歡的地方"
+  ],
+  "selectLoginBonus.rewardPop.title": [
+    "アイテム獲得",
+    "道具獲得"
+  ],
+  "selectLoginBonus.rewardPop.text": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "selectablePresentRewardPop.title": [
+    "アイテム獲得",
+    "道具獲得"
+  ],
+  "selectablePresentRewardPop.text": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "deck.autoSelectDialog.title": [
+    "おまかせ編成",
+    "自動編成"
+  ],
+  "deck.autoSelectDialog.noUserIdol": [
+    "おまかせ編成を使用するには\nプロデュースアイドルを設定してください",
+    "請先選擇培育偶像，再使用自動編成。"
+  ],
+  "deck.autoSelectDialog.description": [
+    "設定中のプロデュースアイドルによって編成内容を判別します\n編成の方針を選択してください",
+    "系統會依目前的培育偶像搭配隊伍。\n請選擇編成方針。"
+  ],
+  "deck.autoSelectSuccessDialog.title": [
+    "おまかせ編成",
+    "自動編成"
+  ],
+  "deck.autoSelectSuccessDialog.advice1.beforeType": [
+    "今回のユニットは",
+    "本次的隊伍由"
+  ],
+  "deck.autoSelectSuccessDialog.advice1.afterType": [
+    "が得意なメンバーで",
+    "專長的成員"
+  ],
+  "deck.autoSelectSuccessDialog.advice1.nextLine": [
+    "編成されています！",
+    "編隊而成"
+  ],
+  "deck.autoSelectSuccessDialog.advice2.beforeType": [
+    "プロデュース中は",
+    "Produce過程中以"
+  ],
+  "deck.autoSelectSuccessDialog.advice2.afterType": [
+    "を重点的に",
+    "為重點"
+  ],
+  "deck.autoSelectSuccessDialog.advice2.nextLine": [
+    "レッスンするといいですよ♪",
+    "進行課程安排更為合適哦♪"
+  ],
+  "deck.autoSelectSuccessDialog.description": [
+    "サポートアイドルを%{type}編成で設定しました",
+    "已依「%{type}」方針編入支援偶像。"
+  ],
+  "deck.deckNameEdit.defaultName": [
+    "ユニット%{deckNumber}",
+    "隊伍%{deckNumber}"
+  ],
+  "deck.deckNameEdit.dialog.title": [
+    "ユニット名変更",
+    "修改隊名"
+  ],
+  "deck.deckNameEdit.dialog.description": [
+    "ユニット%{deckNumber}の名前を変更できます",
+    "可以修改隊伍%{deckNumber}的名稱"
+  ],
+  "deck.deckNameEdit.complete.title": [
+    "ユニット名変更完了",
+    "隊名修改完成"
+  ],
+  "deck.deckNameEdit.complete.message": [
+    "ユニット名を変更しました",
+    "隊伍名稱已修改"
+  ],
+  "deck.deckNameEdit.error.ngWord": [
+    "禁止ワードが含まれています",
+    "含有禁止使用的詞語"
+  ],
+  "deck.deckNameEdit.error.wordLength": [
+    "入力文字数が不正です",
+    "輸入的字數不對"
+  ],
+  "deck.deckCopy.confirm.title": [
+    "ユニットコピー確認",
+    "隊伍複製確認"
+  ],
+  "deck.deckCopy.complete.title": [
+    "ユニットコピー完了",
+    "隊伍複製完成"
+  ],
+  "deck.deckCopy.complete.message": [
+    "ユニット情報をコピーしました",
+    "隊伍信息複製完成"
+  ],
+  "deck.deckNumber": [
+    "ユニット%{deckNumber}",
+    "隊伍%{deckNumber}"
+  ],
+  "deck.title.deckModify": [
+    "ユニット名編集",
+    "隊伍名設定"
+  ],
+  "deck.title.orderSelectPop": [
+    "並べ替え変更",
+    "排序變更"
+  ],
+  "deck.title.staminaRecoverPop": [
+    "スタミナ回復",
+    "精力值恢復"
+  ],
+  "deck.title.supportSkillListPop": [
+    "サポートスキルボーナス一覧",
+    "支援技能加成一覽"
+  ],
+  "deck.title.deckCopy": [
+    "ユニットコピー",
+    "隊伍複製"
+  ],
+  "deck.title.deckMove": [
+    "ユニット切り替え",
+    "隊伍替換"
+  ],
+  "deck.knowHowListDialog.title": [
+    "ノウハウ一覧",
+    "訣竅書一覽"
+  ],
+  "ending.headerTitle.endingCEOReport": [
+    "社長からの評価",
+    "來自社長的評價"
+  ],
+  "ending.headerTitle.fesIdolBirth": [
+    "フェスアイドル誕生",
+    "Fes偶像誕生"
+  ],
+  "ending.fesIdolCheckPop.title": [
+    "フェスアイドル確認",
+    "Fes偶像確認"
+  ],
+  "ending.fesIdolCheckPop.warning": [
+    "残りの所持SPは失われます。",
+    "剩餘的SP將會丟失"
+  ],
+  "ending.fesIdolRewardPop.title": [
+    "プロデュースクリア報酬",
+    "Produce完成報酬"
+  ],
+  "ending.fesIdolRewardPop.comment": [
+    "下記アイテムを入手しました",
+    "獲得了以下道具"
+  ],
+  "ending.totalFan.idolName": [
+    "【%{name}】累計ファン人数",
+    "【%{name}】累計粉絲人數"
+  ],
+  "ending.popReceiveProduceIdol.title": [
+    "報酬受け取り",
+    "領取報酬"
+  ],
+  "ending.popReceiveProduceIdol.comment": [
+    "以下の報酬を受け取りました",
+    "領取了以下報酬"
+  ],
+  "trueEndTeachingEnding.receivePop.missionTitle": [
+    "True End研修でTrue Endを達成しよう",
+    "在True End研修中達成True End吧"
+  ],
+  "trueEndTeachingEnding.receivePop.adviceText": [
+    "研修お疲れさまでした〜\nこれからもプロデュース、がんばっていきましょう\nね〜",
+    "研修辛苦了～\n今後的Produce也請繼續加油吧～"
+  ],
+  "trueEndTeachingEnding.receivePop.rewardDetailText": [
+    "True End研修達成報酬SSRプロデュースアイドルです",
+    "完成 True End 研修可獲得這位 SSR 培育偶像。"
+  ],
+  "error.pageNotFound": [
+    "Page Not Found\n指定されたページは見つかりませんでした。",
+    "找不到指定的頁面。"
+  ],
+  "error.invalidOperation": [
+    "無効な操作です。",
+    "無效操作"
+  ],
+  "errorDialog.announceTitle": [
+    "ご案内",
+    "指南"
+  ],
+  "errorDialog.errorTitle": [
+    "エラー",
+    "錯誤"
+  ],
+  "errorDialog.eventClosedTitle": [
+    "イベント期間外",
+    "不在活動時段內"
+  ],
+  "errorDialog.shopClosedTitle": [
+    "購入期間外",
+    "不在購買時段內"
+  ],
+  "errorDialog.campaignClosedTitle": [
+    "キャンペーン期間外",
+    "不在活動時段內"
+  ],
+  "errorDialog.updateNativeAppVersionTitle": [
+    "最新バージョン確認",
+    "確認最新版本"
+  ],
+  "errorDialog.fesResumeTitle": [
+    "フェス再開",
+    "繼續Fes"
+  ],
+  "errorDialog.updateVersion": [
+    "バージョンが更新されました。",
+    "版本已更新"
+  ],
+  "errorDialog.updateNativeAppVersion": [
+    "アプリのバージョンアップが必要です。\nストアから最新バージョンを\nダウンロードしてください。",
+    "應用需要升級。\n請前往商店下載\n最新版本。"
+  ],
+  "errorDialog.produceDuplicate": [
+    "進行中のプロデュースがあるので\n開始できませんでした。\n一度プロデュースを終了してから始めてください。",
+    "由於存在進行中的Produce\n當前無法開始。\n請將現有Produce結束之後再重新開始。"
+  ],
+  "errorDialog.trueEndTeachingDuplicate": [
+    "進行中のTrue End研修があるので\n開始できませんでした。\n一度True End研修を終了してから始めてください。",
+    "由於有進行中的True End研修\n無法開始。\n請結束一次True End研修後再開始。"
+  ],
+  "errorDialog.fesSeason": [
+    "フェスのシーズンが切り替わりました。",
+    "Fes賽季已變更。"
+  ],
+  "errorDialog.fesMatchRivalsError": [
+    "進行していたフェスはすでに終了しました。\n再開することができませんでした。",
+    "正在進行的Fes已經結束。\n無法恢復進度。"
+  ],
+  "errorDialog.forbidden": [
+    "アクセスは許可されていません。",
+    "訪問未得到許可。"
+  ],
+  "errorDialog.fullDownloadErrorForNative": [
+    "リソースの読み込みに失敗しました。\nネットワーク環境、または端末の空き容量を\nご確認ください。",
+    "資源讀取失敗。\n請確認網路環境。"
+  ],
+  "errorDialog.timeout": [
+    "通信中にエラーが発生しました。\n時間をおいてもう一度お試しください。",
+    "通信時發生故障。\n請一段時間後再嘗試。"
+  ],
+  "errorDialog.resourceDownloadError": [
+    "通信中にエラーが発生しました。\nネットワーク環境をご確認の上\nもう一度お試しください。",
+    "通信時發生故障。\n確認您的網路環境後\n請再次嘗試。"
+  ],
+  "errorDialog.offline": [
+    "通信中にオフラインになりました。\nネットワーク環境をご確認の上、\nページの再読み込みをお試しください。",
+    "通信時發生網路斷線。\n請確認網路環境後，\n嘗試再次讀取網頁"
+  ],
+  "errorDialog.unavailableGasha": [
+    "ガシャのラインナップが更新されました。",
+    "卡池已更新"
+  ],
+  "errorDialog.resourceLoadFailed": [
+    "リソースの読み込みに失敗しました。\n通信環境をご確認の上、再読み込みをお試しください。",
+    "資源讀取失敗。\n請嘗試再次讀取網頁。"
+  ],
+  "errorDialog.sdkLoginLoadFailed": [
+    "認証に失敗しました。\n通信環境をご確認の上、ページの再読み込みをお試しください。\n何度も発生する場合はブラウザキャッシュクリアをお試しください。\n\nゲストメンバーの方はデータ消失の恐れがあります。\nenza にメンバー登録する事で中断データの復帰が可能になります。\nenza メンバー登録の上、キャッシュクリアをお試しください。\n",
+    "認證失敗。\n請確認通信環境後，嘗試再次讀取網頁。\n多次發生的情況下請清除瀏覽器緩存後再嘗試。\n遊客成員的數據有可能丟失\n註冊為enza成員後中斷數據有可能恢復。\n註冊enza成員後，請嘗試清除緩存。"
+  ],
+  "errorDialog.sdkLoginLoadFailedApp": [
+    "認証に失敗しました。\n通信環境をご確認の上、再読み込みをお試しください。\n何度も発生する場合は時間をおいてお試しください。\n",
+    "認證失敗。\n請確認通信環境後，再次嘗試讀取。\n多次發生的情況下請一段時間後再嘗試。"
+  ],
+  "errorDialog.staminaLimitOver": [
+    "スタミナが500を超える為、\nアイテムを使用できませんでした。\n営業やプロデュースでスタミナを消費してください。",
+    "使用後體力會超過 500，無法使用這個道具。\n請先安排通告或培育偶像來消耗體力。"
+  ],
+  "errorDialog.unsubscribedApp": [
+    "退会済みのアカウントが検出されました。\nアプリケーションの再インストールをお試しください。",
+    "檢測到已退會的賬戶。\n請嘗試重裝應用。"
+  ],
+  "errorDialog.unsubscribed": [
+    "退会済みのアカウントが検出されました。\nタイトルへ戻ります。\n何度も発生する場合は\nクッキーの削除をお試しください。",
+    "檢測到已退會的賬戶。\n將回到標題。\n多次發生的情況下\n請清除Cookie後再嘗試。"
+  ],
+  "errorDialog.accountFreezeShort": [
+    "調査の為、一時的にご利用を制限しております。\n対応が完了次第制限解除いたしますので\nしばらくお待ち下さい。\nお客様にはご迷惑をお掛けいたしますが\nご協力をお願いいたします。",
+    "為了調查，目前暫時限制使用。\n對應措施結束後將立即解除限制\n請您稍等一段時間。\n對您造成了不便\n希望您能配合。"
+  ],
+  "errorDialog.sceneMaintenance": [
+    "本機能は、一時的にご利用を制限しております。\n対応が完了次第制限解除いたしますので\nしばらくお待ち下さい。\nお客様にはご迷惑をお掛けいたしますが\nご協力をお願いいたします。",
+    "本功能目前暫時限制使用。\n對應措施結束後將立即解除限制\n請您稍等一段時間。\n對您造成了不便\n希望您能配合。"
+  ],
+  "errorDialog.playMovie": [
+    "動画再生に失敗しました。",
+    "動畫播放失敗"
+  ],
+  "errorDialog.movieSkipNotice": [
+    "スキップした場合、動画は閲覧済み状態となります",
+    "跳過的話，動畫將變為已閱覽狀態"
+  ],
+  "errorDialog.businessIsNotFinished": [
+    "営業が完了していません。\n少し時間を置いてから再度完了してください。",
+    "通告尚未結束。\n請稍候再回來結算。"
+  ],
+  "errorDialog.purchaseErrorTitle": [
+    "購入エラー",
+    "購買錯誤"
+  ],
+  "errorDialog.purchaseError": [
+    "ご購入の処理中に\nエラーが発生したため、ご購入が\n正しく終了されませんでした。",
+    "由於購買過程發生錯誤\n本次購買\n未能正確完成"
+  ],
+  "errorDialog.purchaseDeferredTitle": [
+    "制限",
+    "限制"
+  ],
+  "errorDialog.purchaseDeferred": [
+    "ご購入が制限されております。\n制限が解除されるまでご購入はできません。",
+    "購買被限制。\n在限制解除前將無法購買。"
+  ],
+  "errorDialog.purchaseRestoreTitle": [
+    "購入エラー",
+    "購買錯誤"
+  ],
+  "errorDialog.purchaseRestore": [
+    "購入処理を完了できませんでした。\nしばらくしてからもう一度お試しください。\n購入のリトライをしますか？",
+    "購買處理無法完成。\n請一段時間後再嘗試。\n要嘗試再次購買嗎？"
+  ],
+  "errorDialog.purchasePendingTitle": [
+    "購入エラー",
+    "購買錯誤"
+  ],
+  "errorDialog.contextLost.appText": [
+    "画像の読み込みに失敗しました。\n再読み込みボタンを押して再読み込みしてください。\n改善されない場合には\nアプリの再起動をお試しください。",
+    "畫面讀取失敗。\n請點擊重新讀取按鈕進行再次讀取。\n未有改善的情況下\n請嘗試重新啟動應用。"
+  ],
+  "errorDialog.contextLost.browserText": [
+    "画像の読み込みに失敗しました。\n再読み込みボタンを押して再読み込みしてください。\n改善されない場合には\nブラウザの再起動をお試しください。",
+    "畫面讀取失敗。\n請點擊重新讀取按鈕進行再次讀取。\n未有改善的情況下\n請嘗試刷新網頁。"
+  ],
+  "errorDialog.contextLost.buttonText": [
+    "再読み込み",
+    "重新讀取"
+  ],
+  "errorDialog.closedText": [
+    "期間は終了しました",
+    "時段已結束"
+  ],
+  "errorDialog.expiredProduceItem": [
+    "アイテムの使用期限が終了したため\n持ち込むことができませんでした\n\n再度アイテムを選択し直してください",
+    "由於道具使用期限已結束\n無法再攜帶使用\n\n請再次進行道具選擇"
+  ],
+  "errorDialog.checkin.invalid": [
+    "有効期限外です",
+    "超出有效期"
+  ],
+  "errorDialog.characterFanRankingBreakTimeChangeTitle": [
+    "お休み時間設定",
+    "休息時間設定"
+  ],
+  "errorDialog.characterFanRankingBreakTimeChangeError": [
+    "設定可能時間外です\n画面を更新します",
+    "不在可休息時間內\n畫面將更新"
+  ],
+  "errorDialog.produceLock.title": [
+    "ご確認",
+    "確認"
+  ],
+  "eventPoint.genericName": [
+    "ポイント",
+    "點數"
+  ],
+  "eventPoint.game": [
+    "イベントP",
+    "活動P"
+  ],
+  "eventPoint.scenario": [
+    "シナリオP",
+    "劇情P"
+  ],
+  "eventPoint.fes": [
+    "フェスP",
+    "FesP"
+  ],
+  "eventPoint.jointFes": [
+    "マッチライブP",
+    "Match Live P"
+  ],
+  "eventPoint.box": [
+    "ボックスP",
+    "BoxP"
+  ],
+  "eventPoint.ranking": [
+    "ランキングP",
+    "排名P"
+  ],
+  "evolutionItem": [
+    "特訓はづきさん",
+    "特訓葉月"
+  ],
+  "exchangeItem.costumeTicket.original": [
+    "衣装交換チケット",
+    "服裝兌換券"
+  ],
+  "exchangeItem.costumeTicket.simple": [
+    "チケット",
+    "兌換券"
+  ],
+  "exchangeItem.communicationRelease.original": [
+    "アルバムの鍵",
+    "相簿鑰匙"
+  ],
+  "exchangeItem.businessMotivationItem.original": [
+    "差し入れアイテム",
+    "慰勞品"
+  ],
+  "exchangeItem.businessMotivationItem.simple": [
+    "差し入れアイテム",
+    "慰勞品"
+  ],
+  "exchangeItem.petitSelectionTicket.original": [
+    "プチセレクションチケット",
+    "小型選擇券"
+  ],
+  "exchangeItem.petitSelectionTicket.simple": [
+    "チケット",
+    "選擇券"
+  ],
+  "exchangeItem.idolEvolutionPieceTicket.original": [
+    "アイドルピース交換チケット",
+    "偶像碎片兌換券"
+  ],
+  "exchangeItem.idolEvolutionPieceTicket.simple": [
+    "チケット",
+    "兌換券"
+  ],
+  "extraCampaign.application.receivedNotice": [
+    "受け取り済",
+    "已領取"
+  ],
+  "extraCampaign.application.receivTimeOverNotice": [
+    "受け取り期間終了",
+    "領取時段結束"
+  ],
+  "extraCampaign.application.receiveTimeLimit": [
+    "yyyy/mm/dd HH:MMまで",
+    "yyyy/mm/dd HH:MM截止"
+  ],
+  "extraCampaign.application.receiveTimeLimitLabel": [
+    "受取期間",
+    "領取時段"
+  ],
+  "extraCampaign.application.applyTimeLimit": [
+    "yyyy/mm/dd HH:MMまで",
+    "yyyy/mm/dd HH:MM截止"
+  ],
+  "extraCampaign.application.applyTimeLimitLabel": [
+    "応募期間",
+    "應募時段"
+  ],
+  "extraCampaign.application.announceTimeLabel": [
+    "当選発表",
+    "當選發表"
+  ],
+  "extraCampaign.application.heading": [
+    "応募券の使用先を選んでください",
+    "請選擇應募券的使用目標"
+  ],
+  "extraCampaign.application.warnings.1": [
+    "A賞およびB賞に応募し、A賞に当選した場合、B賞の抽選は行われません。",
+    "A賞及B賞同時應募，若A賞已當選，將無法抽選B賞"
+  ],
+  "extraCampaign.application.warnings.2": [
+    "応募先は応募期間中何度でも変更できますが、応募期間終了時に選択していた応募先に自動的に応募されます。なお、応募完了時、応募規約に同意したものとみなされます。",
+    "應募目標在應募期間可任意更改，應募時段結束時將自動應募已選擇的應募目標。另外，應募完成時，將視作您已經同意應募規則。"
+  ],
+  "extraCampaign.application.possessionTicketCountLabel": [
+    "獲得数",
+    "獲得數"
+  ],
+  "extraCampaign.application.receiveTicketsResultDialog.title": [
+    "応募券受け取り",
+    "領取應募券"
+  ],
+  "extraCampaign.application.receiveTicketsErrorDialog.title": [
+    "応募券受け取りエラー",
+    "領取應募券錯誤"
+  ],
+  "extraCampaign.application.applyResultDialog.title": [
+    "応募設定完了",
+    "應募設定完成"
+  ],
+  "extraCampaign.application.applyErrorDialog.title": [
+    "応募エラー",
+    "應募錯誤"
+  ],
+  "groupedExpireAlert.title": [
+    "アイテム有効期限確認",
+    "道具有效期限確認"
+  ],
+  "idolPortal.staffComment1": [
+    "あ、プロデューサーさん、アイドル達に会いに来てくれたんですね",
+    "啊，製作人，你來看大家啦！"
+  ],
+  "idolPortal.staffComment2": [
+    "みんながプロデューサーさんを待っていますよ～",
+    "大家都在等你喔～"
+  ],
+  "idolPortal.staffComment3": [
+    "アイドルの育成はプロデューサーさんの大切なお仕事ですからね～",
+    "陪偶像們成長，也是製作人很重要的工作呢～"
+  ],
+  "idolPortal.staffComment4": [
+    "トレーニングでアイドルを成長させましょう",
+    "藉由訓練使偶像得到成長吧"
+  ],
+  "idolPortal.staffComment5": [
+    "特訓でアイドル達の力をさらに引き出してあげましょう",
+    "特訓可以讓偶像們的能力得到更出色的發揮"
+  ],
+  "idolPortal.staffComment6": [
+    "プロデューサーさんの現在の担当アイドルはこちらで確認できます",
+    "在這裡可以查看目前由你負責的偶像。"
+  ],
+  "jewelDetailDialog.title": [
+    "所持フェザージュエル確認",
+    "所持羽石確認"
+  ],
+  "evolution.skillListTitle": [
+    "解放されるスキル",
+    "解鎖的技能"
+  ],
+  "evolution.confirm.comment": [
+    "選択した対象を消費して、特訓をします\nよろしいですか？",
+    "確認消耗選擇的對象進行特訓嗎？"
+  ],
+  "evolution.confirm.maxStaffComment": [
+    "最大特訓はづきさんを消費して、特訓をします\nよろしいですか？",
+    "確認消耗最大特訓葉月進行特訓嗎？"
+  ],
+  "evolution.confirm.checkDescription": [
+    "特訓を有効にする",
+    "使特訓有效"
+  ],
+  "evolution.complete.comment": [
+    "特訓が完了しました！",
+    "特訓完成！"
+  ],
+  "evolution.costumeRelease.first": [
+    "最大まで特訓したことによって\n",
+    "由於已特訓至最終階段"
+  ],
+  "evolution.costumeRelease.second": [
+    "の衣装に\n変更可能になりました！",
+    "服裝解鎖！\n已經可以換用該服裝！"
+  ],
+  "evolution.reward.title": [
+    "解放",
+    "解鎖"
+  ],
+  "evolution.reward.header": [
+    "%{name}を\n%{times}回特訓したため",
+    "由於%{name}\n已特訓%{times}回"
+  ],
+  "evolution.reward.getTitle": [
+    "・特訓称号",
+    "・特訓稱號"
+  ],
+  "evolution.reward.getVoiceHeader": [
+    "・特訓ホームボイス",
+    "・特訓首頁語音"
+  ],
+  "evolution.reward.footer": [
+    "が解放されました。",
+    "已被解鎖"
+  ],
+  "evolution.normalInvalidBlockText": [
+    "%{name}は\nアイドルやアイドルピース、\nまたは他の特訓はづきさんと\n一緒に使用することはできません",
+    "%{name}\n其他偶像與特訓葉月\n無法一同使用"
+  ],
+  "evolution.featuredInvalidBlockText": [
+    "アイドルやアイドルピース、\nまたは他の特訓はづきさんと\n一緒に使用することはできません",
+    "偶像或其他特訓葉月\n無法一同使用"
+  ],
+  "fes.top.title": [
+    "フェス",
+    "Fes"
+  ],
+  "fes.top.scoreTitle": [
+    "現在のスコア",
+    "當前分數"
+  ],
+  "fes.top.rankingTitle": [
+    "グレード内順位/",
+    "當前等級內排名/"
+  ],
+  "fes.top.residualBorder": [
+    "残留ライン",
+    "保級分數線"
+  ],
+  "fes.top.promotionBorder": [
+    "昇格ライン",
+    "升格分數線"
+  ],
+  "fes.top.rankingInCalculation": [
+    "集計中",
+    "統計中"
+  ],
+  "fes.top.gradeEvaluationLimit": [
+    "グレード判定期間  %{mounth}/%{date} %{hour}:%{minute}まで",
+    "等級判定時段%{mounth}/%{date} %{hour}:%{minute}截止"
+  ],
+  "fes.top.gradeProcessing": [
+    "グレード集計期間  %{mounth}/%{date} %{hour}:%{minute}まで",
+    "等級統計時段%{mounth}/%{date} %{hour}:%{minute}截止"
+  ],
+  "fes.difficultySelect.rehearsalMessage": [
+    "フェスリハーサルの難易度を選択してください",
+    "請選擇Fes彩排的難易度"
+  ],
+  "fes.difficultySelect.fesMatchMessage": [
+    "グレードフェスの難易度を選択してください",
+    "請選擇排位Fes的難易度"
+  ],
+  "fes.deck.informationTypes.default": [
+    "デフォルト",
+    "預設"
+  ],
+  "fes.deck.informationTypes.status": [
+    "フェスアイドル",
+    "Fes偶像"
+  ],
+  "fes.deck.informationTypes.param_bonus": [
+    "ボーナス",
+    "加成"
+  ],
+  "fes.deck.informationTypes.fightSkill": [
+    "ファイトスキル",
+    "對戰技能"
+  ],
+  "fes.ready.title": [
+    "参加ユニット",
+    "參加隊伍"
+  ],
+  "fes.ready.description": [
+    "テンション決定後は前の画面には戻れません\nフェス参加権を%{consumedFesTicket}消費します",
+    "心情確定之後將無法回到之前的界面\n將消耗Fes參加權%{consumedFesTicket}"
+  ],
+  "fes.resumeDialog.title": [
+    "フェス再開",
+    "Fes繼續"
+  ],
+  "fes.resumeDialog.text": [
+    "進行中のフェスがあります。\nフェスを再開しますか？",
+    "有進行中的Fes。\n要繼續該Fes嗎？"
+  ],
+  "fes.terminateDialog.title": [
+    "フェス終了",
+    "Fes結束"
+  ],
+  "fes.terminateDialog.text": [
+    "進行中のフェスを終了します。",
+    "結束進行中的Fes"
+  ],
+  "fes.terminateDialog.textWarning": [
+    "フェス参加権は返却されません",
+    "Fes參加權不返還"
+  ],
+  "fes.fesDeck.title": [
+    "フェスユニット編成",
+    "Fes隊伍編成"
+  ],
+  "fes.fesDeck.invalidFesDeckNotice.message": [
+    "フェスユニットに空きがあるため\n編成を終了できません",
+    "Fes隊伍中仍有空位\n無法結束編成"
+  ],
+  "fes.fesDeckView.message": [
+    "このアイドルは既に移籍済みのため\n詳細を確認できませんでした",
+    "由於該偶像已移籍\n無法確認詳細情況"
+  ],
+  "fes.fesIdolSelect.title": [
+    "%{positionName}選択",
+    "%{positionName}選擇"
+  ],
+  "fes.fesIdolSelect.confirmationTitle": [
+    "%{positionName}入替",
+    "%{positionName}替換"
+  ],
+  "fes.fesPositionName.vocal": [
+    "ボーカル",
+    "Vocal"
+  ],
+  "fes.fesPositionName.dance": [
+    "ダンス",
+    "Dance"
+  ],
+  "fes.fesPositionName.visual": [
+    "ビジュアル",
+    "Visual"
+  ],
+  "fes.fesPositionName.leader": [
+    "リーダー",
+    "Leader"
+  ],
+  "fes.fesPositionName.center": [
+    "センター",
+    "Center"
+  ],
+  "fes.pauseSkillTitle.vocal": [
+    "ボーカル担当",
+    "Vocal擔當"
+  ],
+  "fes.pauseSkillTitle.dance": [
+    "ダンス担当",
+    "Dance擔當"
+  ],
+  "fes.pauseSkillTitle.visual": [
+    "ビジュアル担当",
+    "Visual擔當"
+  ],
+  "fes.pauseSkillTitle.leader": [
+    "リーダー",
+    "Leader"
+  ],
+  "fes.pauseSkillTitle.center": [
+    "センター",
+    "Center"
+  ],
+  "fes.result.changedSeasonMessage": [
+    "グレードフェスのシーズンが切り替わったため、\n今回のスコアはグレードに反映されません。",
+    "由於排位Fes的賽季已變更\n本次的分數將不會反映在等級中"
+  ],
+  "fes.result.match.title": [
+    "LV%{level} グレードフェス",
+    "LV%{level} 排位Fes"
+  ],
+  "fes.result.rehearsal.title": [
+    "フェスリハーサル",
+    "Fes彩排"
+  ],
+  "fes.result.outOfRanking": [
+    "ランキング範囲外",
+    "排行榜範圍外"
+  ],
+  "fes.result.scoreDetail.title": [
+    "スコア詳細",
+    "分數詳細"
+  ],
+  "fes.result.scoreDetail.point": [
+    "ポイント",
+    "點數"
+  ],
+  "fes.result.scoreDetail.order": [
+    "順位評価 %{order}位",
+    "排名評價%{order}位"
+  ],
+  "fes.result.scoreDetail.star": [
+    "スター獲得数×%{star}",
+    "星獲得數×%{star}"
+  ],
+  "fes.result.scoreDetail.totalScore": [
+    "ポイント合計",
+    "點數合計"
+  ],
+  "fes.result.scoreDetail.bonus": [
+    "ボーナス倍率",
+    "加成倍率"
+  ],
+  "fes.result.scoreDetail.additionalBonus": [
+    "追加ボーナス",
+    "追加獎勵"
+  ],
+  "fes.result.scoreDetail.popularIdolBonus": [
+    "使用率ボーナス",
+    "使用率獎勵"
+  ],
+  "fes.result.scoreDetail.totalBonus": [
+    "ボーナス合計",
+    "加成合計"
+  ],
+  "fes.result.scoreDetail.finalScore": [
+    "総合スコア",
+    "綜合分數"
+  ],
+  "fes.fesGradeEvaluationReward.title": [
+    "報酬内容",
+    "報酬內容"
+  ],
+  "fes.fesGradeEvaluationReward.message": [
+    "グレフェスコインを獲得しました",
+    "獲得了排位Fes幣"
+  ],
+  "fes.fesGradeEvaluationReward.gradeRewardTitle": [
+    "・グレード報酬",
+    "・等級獎勵"
+  ],
+  "fes.fesGradeEvaluationReward.rankingBonusTitle": [
+    "・順位ボーナス",
+    "・順位獎勵"
+  ],
+  "fes.ranking.emptyNotice": [
+    "現在ランキング集計中です",
+    "排行榜正在統計中"
+  ],
+  "fes.ranking.updateIntervalWarning": [
+    "※最新のランキング反映までに時間がかかる場合があります",
+    "※排行榜的更新需要等待一定時間"
+  ],
+  "fes.popularityRanking.emptyNotice": [
+    "現在ランキング集計中です",
+    "排行榜正在統計中"
+  ],
+  "fes.popularityRanking.warning": [
+    "※SRアイドル、アイドルロードは反映されません",
+    "※不包含SR偶像及偶像之路"
+  ],
+  "fes.fesGradeRewardPop.title": [
+    "グレードフェス報酬",
+    "排位Fes報酬"
+  ],
+  "fes.fesGradeRewardPop.gradeReward.title": [
+    "所属グレード報酬について",
+    "關於所屬等級的報酬"
+  ],
+  "fes.fesGradeRewardPop.gradeReward.colTitle1": [
+    "所属グレード",
+    "所屬等級"
+  ],
+  "fes.fesGradeRewardPop.gradeReward.colTitle2": [
+    "報酬内容",
+    "報酬內容"
+  ],
+  "fes.fesGradeRewardPop.missionReward.title": [
+    "初回昇格報酬について",
+    "關於首次晉升的報酬"
+  ],
+  "fes.fesGradeRewardPop.missionReward.colTitle1": [
+    "昇格グレード",
+    "晉升等級"
+  ],
+  "fes.fesGradeRewardPop.missionReward.colTitle2": [
+    "報酬内容",
+    "報酬內容"
+  ],
+  "fes.deckMemberBonusStatus.positionBonus": [
+    "ポジションボーナス %{value}%",
+    "位置加成 %{value}%"
+  ],
+  "fes.deckMemberBonusStatus.unitBonus": [
+    "ユニットボーナス %{value}%",
+    "組合加成 %{value}%"
+  ],
+  "fes.deckMemberBonusStatus.passiveSkillBonus": [
+    "パッシブ発動率 %{value}%UP",
+    "被動發動率 %{value}%UP"
+  ],
+  "fes.deckMemberBonusEffect.positionBonus": [
+    "ポジションボーナス",
+    "位置加成"
+  ],
+  "fes.deckMemberBonusEffect.unitBonus": [
+    "ユニットボーナス",
+    "組合加成"
+  ],
+  "fes.deckMemberAptitude.environment.fine": [
+    "快晴",
+    "晴"
+  ],
+  "fes.deckMemberAptitude.environment.sunny": [
+    "晴れ",
+    "多雲"
+  ],
+  "fes.deckMemberAptitude.environment.cloudy": [
+    "くもり",
+    "陰"
+  ],
+  "fes.fightSkillSelect.title": [
+    "ファイトスキル選択",
+    "選擇對戰技能"
+  ],
+  "fesTower.fesTowerExceptionPop.title": [
+    "フェスツアーズ",
+    "Fes Tours"
+  ],
+  "fesTower.fesTowerExceptionPop.closeEventText": [
+    "フェスツアーズは終了しました",
+    "Fes Tours已結束"
+  ],
+  "fesTower.stageEndPop.title": [
+    "リスタート",
+    "重新開始"
+  ],
+  "fesTower.fesTowerMenuPopTitle": [
+    "Fes Toursメニュー",
+    "Fes Tours菜單"
+  ],
+  "fesTower.specialBonusIdolEmptyMessage": [
+    "特別ボーナスを持つアイドルはいません",
+    "沒有特殊獎勵加成的偶像"
+  ],
+  "fesTower.resumeDialog.title": [
+    "ライブ再開",
+    "再次演出"
+  ],
+  "fesTower.skip.skipPopTitle": [
+    "スキップ確認",
+    "是否跳過"
+  ],
+  "fesTower.restartCheckPop.title": [
+    "挑戦確認",
+    "確認挑戰"
+  ],
+  "fesTower.restartCheckPop.maxChallengeText": [
+    "1日%{maxCount}回まで挑戦できます",
+    "一天最多挑戰%{maxCount}次"
+  ],
+  "fesTower.restartCheckPop.moneyShortage": [
+    "マニーが不足しています",
+    "金幣不足"
+  ],
+  "fesTower.restartCheckPop.needMoneyRestartText": [
+    "%{count}回目以降の挑戦にはマニーを消費します",
+    "%{count}次後進行挑戰需要消耗金幣"
+  ],
+  "fesTower.retirePop.title": [
+    "諦める",
+    "放棄"
+  ],
+  "fesTower.retirePop.text": [
+    "現在進行中のツアーを諦めますか？",
+    "要放棄進行中的Tour嗎？"
+  ],
+  "fesTower.bonus.areaClearedBonusSelectPop.title": [
+    "地方ツアー達成ボーナス",
+    "地區Tour完成獎勵"
+  ],
+  "gameEvent.achievementRewardDialog.title": [
+    "ミッション達成累積報酬",
+    "完成任務的累計獎勵"
+  ],
+  "gameEvent.achievementRewardDialog.message": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "gameEvent.achievementRewardDetailDialog.title": [
+    "ミッション達成累積報酬詳細",
+    "完成任務可獲得的累計獎勵"
+  ],
+  "gameEvent.achievementRewardDetailDialog.missionDetailTitle": [
+    "ミッション%{progressMax}個達成報酬",
+    "達成%{progressMax}個任務的報酬"
+  ],
+  "gameEvent.eventRewardIdolInfoPopupTitle": [
+    "イベント限定報酬アイドル",
+    "活動限定獎勵偶像"
+  ],
+  "gameEvent.playPrologueDialog.title": [
+    "シナリオ再生確認",
+    "劇情播放確認"
+  ],
+  "gameEvent.playPrologueDialog.text": [
+    "%{name}\n%{title}\nを再生しますか？",
+    "%{name}\n%{title}\n確認播放嗎？"
+  ],
+  "gameEvent.schedule": [
+    "開催期限 %{closeAt}まで",
+    "舉辦期限 %{closeAt}截止"
+  ],
+  "gameEvent.presentEventSchedule.label.open": [
+    "開催期間",
+    "舉辦期限"
+  ],
+  "gameEvent.presentEventSchedule.label.receive": [
+    "受取期間",
+    "領取期限"
+  ],
+  "gameEvent.presentEventSchedule.schedule": [
+    "%{closeAt}まで",
+    "%{closeAt}截止"
+  ],
+  "gameEvent.rewardReceivableSchedule": [
+    "受取期限 %{closeAt}まで",
+    "領取期限 %{closeAt}截止"
+  ],
+  "gameEvent.eventEnded": [
+    "イベント開催期間は終了しました",
+    "活動舉辦時段已結束"
+  ],
+  "gameEvent.gashaSchedule": [
+    "ガシャ期限 %{closeAt}まで",
+    "抽卡期限 %{closeAt}截止"
+  ],
+  "gameEvent.communicationsDialog.title": [
+    "イベントコミュ",
+    "活動劇情"
+  ],
+  "gameEvent.communicationsDialog.noticeMessage": [
+    "コミュはイベントショップから解放可能です",
+    "劇情可在活動商店處解鎖"
+  ],
+  "gameEvent.specialCommunicationsDialog.title": [
+    "スペシャルコミュ",
+    "特殊劇情"
+  ],
+  "gameEvent.specialCommunicationsRemainingPlayCount": [
+    "本日のプレイ回数：残り%{count}",
+    "本日遊玩次數：剩餘%{count}"
+  ],
+  "gameEvent.resumeSpecialCommunicationsDialog.title": [
+    "シナリオ再生確認",
+    "劇本播放確認"
+  ],
+  "gameEvent.presentEvent.givePresentDialog.text": [
+    "自然回復の上限を超えて回復します",
+    "恢復了超出自然恢復上限的體力"
+  ],
+  "gameEvent.presentEvent.releaseRewardCommuDialog.title": [
+    "スペシャルコミュ解放",
+    "特殊劇情解鎖"
+  ],
+  "gameEvent.presentEvent.releaseRewardCommuDialog.text": [
+    "【%{firstName}】からプレゼントがもらえる\nスペシャルコミュが解放されました",
+    "從【%{firstName}】處獲得了禮物\n並解鎖了特殊劇情"
+  ],
+  "gameEvent.presentEvent.spCommuPlayConfirmPop.title": [
+    "スペシャルコミュ再生確認",
+    "特殊劇情播放確認"
+  ],
+  "gameEvent.presentEvent.spCommuPlayConfirmPop.rewardCommuTitle": [
+    "【%{firstName}】からのプレゼントコミュ",
+    "【%{firstName}】的禮物劇情"
+  ],
+  "gameEvent.boxGasha.checkItemDialog.title.change": [
+    "ボックス詳細",
+    "BOX詳細"
+  ],
+  "gameEvent.boxGasha.checkItemDialog.title.confirm": [
+    "チェック中のアイテム確認",
+    "選定的道具確認"
+  ],
+  "gameEvent.boxGasha.checkItemDialog.text.change": [
+    "チェック中のアイテムはイベントTOPで残り状況を確認できます",
+    "可於活動首頁確認選定道具的剩餘狀況"
+  ],
+  "gameEvent.boxGasha.checkItemDialog.text.lastChange": [
+    "最後のボックスです。アイテム数は無制限となります",
+    "最後的BOX。道具數不設限制"
+  ],
+  "gameEvent.boxGasha.checkItemDialog.text.confirm": [
+    "チェック中のアイテムが残っています。ボックス移動しますか？",
+    "選定的道具還有剩餘。要移動BOX嗎？"
+  ],
+  "gameEvent.boxGasha.tabBoxName": [
+    "ボックス",
+    "BOX"
+  ],
+  "unitBonusBanner.schedule": [
+    "%{closeAt}まで",
+    "%{closeAt}截止"
+  ],
+  "idolList.filterTitle": [
+    "絞り込み",
+    "篩選"
+  ],
+  "idolList.sortTitle": [
+    "並び替え",
+    "排序"
+  ],
+  "idolList.emptyKnowHowBookMessage": [
+    "所持しているノウハウブックがありません",
+    "沒有所持的訣竅書"
+  ],
+  "idolList.leaveEditModeDialog.sale": [
+    "売却",
+    "出售"
+  ],
+  "idolList.leaveEditModeDialog.tradeMemorialPiece": [
+    "変換",
+    "兌換"
+  ],
+  "idolList.infoSwitch.wing": [
+    "デフォルト(W.I.N.G.用)",
+    "預設(W.I.N.G.用)"
+  ],
+  "idolList.infoSwitch.fan_meeting": [
+    "アイデア(ファン感謝祭用)",
+    "創想(粉絲感謝祭用)"
+  ],
+  "idolList.infoSwitch.3rd_produce_area": [
+    "ひらめき(G.R.A.D.用)",
+    "靈感(G.R.A.D.用)"
+  ],
+  "idolList.infoSwitch.5th_produce_area": [
+    "デフォルト(S.T.E.P.用)",
+    "預設(S.T.E.P.用)"
+  ],
+  "idolList.sale.selectedKnowHowCount": [
+    "選択ノウハウブック数",
+    "選中的訣竅書數量"
+  ],
+  "idolList.sale.saleAfterMoney": [
+    "売却後マニー",
+    "出售後金幣"
+  ],
+  "idolList.sale.saleAfterComment": [
+    "ノウハウブック売却により",
+    "出售訣竅書後"
+  ],
+  "idolList.sale.saleAfterDialogTitle": [
+    "売却結果",
+    "出售結果"
+  ],
+  "idolList.sale.saleConfirmTitle": [
+    "売却確認",
+    "出售確認"
+  ],
+  "idolList.sale.knowHowBookSaleConfirm": [
+    "以下のノウハウブックを売却します\n売却を確定してよろしいですか？",
+    "以下訣竅書將被出售\n確定要進行出售嗎？"
+  ],
+  "gashaGroupExpireAlertPopTitle": [
+    "ガシャ開催期間のお知らせ",
+    "卡池結束時間通知"
+  ],
+  "gasha.closeAt": [
+    "%{closeAt}まで",
+    "%{closeAt}截止"
+  ],
+  "gasha.redrawGashaNotice": [
+    "確定するまで何度でも\nこの画面に戻ることができます",
+    "在確定之前可無限次\n返回到這個畫面"
+  ],
+  "gasha.redrawGashaBackNotice": [
+    "確定せずに戻る",
+    "未確定並返回"
+  ],
+  "gasha.resultMessage": [
+    "既に加入済みのアイドルは控室に送られます。",
+    "已加入的偶像將移至等候室。"
+  ],
+  "gasha.gashaText": [
+    "%{quantity}回引く",
+    "%{quantity}回抽卡"
+  ],
+  "gasha.popTicketDesc.ticketName": [
+    "%{ticketName}を",
+    "將使用%{ticketName}"
+  ],
+  "gasha.popFreeDesc": [
+    "無料で1回ガシャを引きますか？",
+    "要進行一次免費抽卡嗎？"
+  ],
+  "gasha.popRedrawConfirm.title": [
+    "ご注意",
+    "注意"
+  ],
+  "gasha.confirmDialog.message": [
+    "フェザージュエルを%{price}個消費して\nガシャを%{count}回引きます\nよろしいですか？",
+    "將使用%{price}個羽石\n進行%{count}回抽卡\n確認嗎？"
+  ],
+  "gasha.confirmDialog.messageBilledOnly": [
+    "ガシャを%{count}回引きます\nよろしいですか？",
+    "將進行%{count}回抽卡\n確認嗎？"
+  ],
+  "gasha.confirmDialog.noticeBilledOnly": [
+    "有償フェザージュエルでのみ購入可能",
+    "僅能使用有償羽石購買"
+  ],
+  "gasha.confirmDialog.jewelNotice": [
+    "無償フェザージュエルから先に消費されます",
+    "優先使用無償羽石"
+  ],
+  "gasha.confirmDialog.jewelNoticeBilledOnly": [
+    "有償フェザージュエルが消費されます",
+    "將使用有償羽石"
+  ],
+  "gasha.confirmDialog.jewelNoticeNeedsCharge": [
+    "フェザージュエルが不足しています",
+    "羽石不足"
+  ],
+  "gasha.rateDescription": [
+    "%{rarity}%{idolType}アイドル（%{count}種）",
+    "%{rarity}%{idolType}偶像（%{count}種）"
+  ],
+  "gasha.skinRateDescription": [
+    "衣装",
+    "服裝"
+  ],
+  "gasha.detailPopHeader": [
+    "提供割合",
+    "出現機率"
+  ],
+  "gasha.gashaSelectHeader": [
+    "ガシャ選択",
+    "抽卡選擇"
+  ],
+  "gasha.produce": [
+    "プロデュース",
+    "Produce型"
+  ],
+  "gasha.support": [
+    "サポート",
+    "Support型"
+  ],
+  "gasha.normalGashaSubtitle": [
+    "通常ガシャ提供割合",
+    "一般轉蛋出現機率"
+  ],
+  "gasha.normalGashaSubtitleIdol": [
+    "通常ガシャの提供アイドル一覧",
+    "通常抽卡所含偶像一覽"
+  ],
+  "gasha.srUpSubtitle": [
+    "SR以上確定提供割合",
+    "保證 SR 以上的出現機率"
+  ],
+  "gasha.srUpSubtitleIdol": [
+    "SR以上確定の提供アイドル一覧",
+    "SR以上確定所含偶像一覽"
+  ],
+  "gasha.ssrFixSubtitle": [
+    "SSR確定提供割合",
+    "保證 SSR 的出現機率"
+  ],
+  "gasha.ssrFixSubtitleIdol": [
+    "SSR確定の提供アイドル一覧",
+    "SSR確定所含偶像一覽"
+  ],
+  "gasha.gashaTicketSubtitle": [
+    "通常ガシャ提供割合",
+    "一般轉蛋出現機率"
+  ],
+  "gasha.gashaTicketSubtitleIdol": [
+    "通常ガシャの提供アイドル一覧",
+    "通常抽卡所含偶像一覽"
+  ],
+  "gasha.campaignGashaSubtitle": [
+    "キャンペーンガシャ提供割合",
+    "活動轉蛋出現機率"
+  ],
+  "gasha.campaignGashaSubtitleIdol": [
+    "キャンペーンガシャの提供アイドル一覧",
+    "活動卡池提供偶像一覽"
+  ],
+  "gasha.skinFixSubtitle": [
+    "通常ガシャ提供割合",
+    "一般轉蛋出現機率"
+  ],
+  "gasha.skinFixSubtitleIdol": [
+    "衣装確定の衣装一覧",
+    "服裝確定的服裝一覽"
+  ],
+  "gasha.normalWithSkinSubtitleIdol": [
+    "通常ガシャの提供アイドル、衣装一覧",
+    "通常卡池提供偶像、服裝一覽"
+  ],
+  "gasha.instantLottery.subtitle": [
+    "スピードくじ提供割合",
+    "即開獎券中獎機率"
+  ],
+  "gasha.instantLottery.popReward.title": [
+    "スピードくじ",
+    "即時獎券"
+  ],
+  "gasha.instantLottery.popReward.instantLotteryReward.title": [
+    "スピードくじ報酬",
+    "即時獎券報酬"
+  ],
+  "gasha.instantLottery.popReward.text": [
+    "上記のアイテムがプレゼントBOXに送られました",
+    "以上道具已經送入禮物盒中"
+  ],
+  "gasha.loadingWarning": [
+    "読み込みに時間が掛かることがありますので、\nリロードはお控えください。",
+    "加載數據需要一些時間 　　　　　\n　　　請勿刷新頁面"
+  ],
+  "gasha.noExpire": [
+    "期限なし",
+    "無期限"
+  ],
+  "gasha.stamp.nextPickUp": [
+    "あと%{stampNumForNextPickUp}回で%{pickUpName}獲得！",
+    "還有%{stampNumForNextPickUp}回可獲得%{pickUpName}！"
+  ],
+  "gasha.stamp.complete": [
+    "スタンプ報酬すべて獲得済み",
+    "印章報酬已全部獲得"
+  ],
+  "gasha.stamp.popReward.title": [
+    "スタンプカード報酬",
+    "集章卡報酬"
+  ],
+  "gasha.stamp.popReward.text": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "gasha.stamp.notice.default": [
+    "スタンプカードが最後まで埋まった後は1枚目～%{boardNum}枚目の内容を繰り返します",
+    "集章卡填滿之後將重複第1張～第%{boardNum}張的內容"
+  ],
+  "gasha.stamp.notice.maxStampNum": [
+    "スタンプ%{maxStampNum}個目以降はスタンプ報酬を獲得できません",
+    "第%{maxStampNum}個印章以後將無法再獲得印章報酬"
+  ],
+  "gasha.freeGift.popReward.title": [
+    "おまけ",
+    "集章卡報酬"
+  ],
+  "gasha.stepupRemainingDay": [
+    "残り%{day}日",
+    "剩餘%{day}天"
+  ],
+  "gasha.stepupRemainingHours": [
+    "残り%{hours}時間",
+    "剩餘%{hours}小時"
+  ],
+  "gasha.stepupRemainingMinutes": [
+    "残り%{minutes}分",
+    "剩餘%{minutes}分鐘"
+  ],
+  "gasha.stepupTimes.long": [
+    "%{times}連ガシャ",
+    "%{times}連抽卡"
+  ],
+  "gasha.scoutGasha.idolList.title": [
+    "対象アイドル一覧",
+    "對象偶像一覽"
+  ],
+  "gasha.scoutGasha.idolList.expireAt": [
+    "【有効期限】%{expireAt}まで",
+    "【有效期限】%{expireAt}截止"
+  ],
+  "gasha.scoutGasha.useConfirmation.description": [
+    "セレクションチケットを消費して\n%{name}\nを獲得します\nよろしいですか？",
+    "確認使用選擇券獲得\n%{name}嗎？"
+  ],
+  "gasha.scoutGasha.possessedIdol": [
+    "所持済",
+    "已獲得"
+  ],
+  "gasha.scoutGasha.notPossessedIdol": [
+    "未所持",
+    "未獲得"
+  ],
+  "gasha.scoutGasha.noExpire": [
+    "期限なし",
+    "無期限"
+  ],
+  "gasha.scoutGasha.expireAt": [
+    "%{expireAt}まで",
+    "%{expireAt}截止"
+  ],
+  "gasha.drawText": [
+    "%{drawNum}回引く",
+    "%{drawNum}次抽卡"
+  ],
+  "gasha.limitedPerDayText": [
+    "1日1回",
+    "1天1次"
+  ],
+  "gasha.gashaHistory.noGashaHistory": [
+    "ガシャの履歴はありません。",
+    "無抽卡歷史。"
+  ],
+  "gasha.gashaHistory.gashaName": [
+    "「%{name}」\nで加入したアイドルです。",
+    "「%{name}」\n抽卡中加入的偶像。"
+  ],
+  "gasha.gashaHistory.skinGashaName": [
+    "「%{name}」で獲得した衣装です。",
+    "「%{name}」中獲得的服裝。"
+  ],
+  "gasha.gashaHistory.replacedWithTicket": [
+    "すでに所持していたため「%{name}」と交換しました。",
+    "由於已持有而兌換為了「%{name}」"
+  ],
+  "gasha.skinReplacement.message": [
+    "すでに取得済の衣装は\n「%{name}」\nに変換されました",
+    "已獲得的服裝\n已變換為\n「%{name}」"
+  ],
+  "gasha.skinReplacement.possessionLabel": [
+    "所持数",
+    "持有數量"
+  ],
+  "gasha.result.evolutionLabel": [
+    "%{evolutionStage}回特訓済",
+    "已特訓%{evolutionStage}次"
+  ],
+  "gasha.staffChanceGashaRewardListPopTitle": [
+    "報酬一覧",
+    "獎勵預覽"
+  ],
+  "gasha.freeOnceADayBalloonText": [
+    "1日1回無料",
+    "1天一次免費"
+  ],
+  "guestUser": [
+    "ゲスト",
+    "Guest"
+  ],
+  "jewelPurchase.limitation.message": [
+    "%{minAge}歳〜%{maxAge}歳：%{limitation}円",
+    "%{minAge}歲〜%{maxAge}歲：%{limitation}日元"
+  ],
+  "jewelPurchase.limitation.detailTitle": [
+    "購入限度額確認",
+    "購買限制額度確認"
+  ],
+  "jewelPurchase.limitation.detailMessage": [
+    "１ヶ月の購入限度額は下記となります",
+    "1個月的購買限制額度如下"
+  ],
+  "jewelPurchase.limitation.overTitle": [
+    "購入限度額超過",
+    "超過購買限制額度"
+  ],
+  "jewelPurchase.limitation.overMessage": [
+    "購入限度額を超過しているため\nご購入いただくことができません\n\n※ないようがわからないときは\nおうちのひとにがめんをみせてください",
+    "由於超過限制額度\n現在無法購買\n\n※不清楚的情況下\n請讓家裡人過目"
+  ],
+  "jewelPurchase.limitation.parentPermissionTitle": [
+    "法定代理人の同意確認",
+    "法定代理人的同意確認"
+  ],
+  "jewelPurchase.limitation.parentPermissionMessage": [
+    "未成年の方がアプリ専用通貨等を\n購入される場合には、法定代理人(ご両親等)の\n同意を得てから購入してください\n\n※ないようがわからないときは\nおうちのひとにがめんをみせてください",
+    "未成年人購買應用專用貨幣時\n須取得法定代理人(父母等)\n同意後方可購買\n\n※不清楚的情況下\n請讓家裡人過目"
+  ],
+  "jewelPurchase.productsDialog.title": [
+    "フェザージュエル購入",
+    "羽石購買"
+  ],
+  "jewelPurchase.productsDialog.priceLabel": [
+    "必要バンダイナムコ コイン",
+    "需要萬代幣"
+  ],
+  "jewelPurchase.productsDialog.priceLabelNative": [
+    "価格",
+    "價格"
+  ],
+  "jewelPurchase.confirmDialog.title": [
+    "購入確認",
+    "購買確認"
+  ],
+  "jewelPurchase.confirmDialog.messageAfter": [
+    "を購入しますか?",
+    "購買嗎？"
+  ],
+  "jewelPurchase.purchasedDialog.title": [
+    "購入完了",
+    "購買完成"
+  ],
+  "jewelPurchase.purchasedDialog.messageAfter": [
+    "を購入しました",
+    "已購買"
+  ],
+  "jewelPurchase.purchasedDialog.possessionJewel": [
+    "所持ジュエル",
+    "所持羽石"
+  ],
+  "jewelPurchase.purchasedDialog.possessionBC": [
+    "所持バンダイナムコ コイン",
+    "所持萬南幣"
+  ],
+  "staffItemPointSimple": [
+    "シール",
+    "貼紙"
+  ],
+  "trust.rewardPop.title": [
+    "信頼度Lv.報酬（%{characterName}）",
+    "信賴度Lv.報酬（%{characterName}）"
+  ],
+  "trust.rewardPop.innerLabel": [
+    "信頼度はすべてのプロデュースアイドルで共通となります。",
+    "所有培育偶像共用信賴度。"
+  ],
+  "header.album": [
+    "アルバム",
+    "相簿"
+  ],
+  "header.characterBirthday": [
+    "誕生日特設ページ",
+    "生日特設頁面"
+  ],
+  "header.comic": [
+    "４コマ漫画",
+    "4格漫畫"
+  ],
+  "header.eventShop": [
+    "イベントショップ",
+    "活動商店"
+  ],
+  "header.exSkill": [
+    "Exスキル",
+    "Ex技能"
+  ],
+  "header.training": [
+    "トレーニング",
+    "訓練"
+  ],
+  "header.trainingIdolList": [
+    "トレーニングアイドル選択",
+    "訓練偶像選擇"
+  ],
+  "header.evolutionIdolList": [
+    "特訓アイドル選択",
+    "特訓偶像選擇"
+  ],
+  "header.deckEdit": [
+    "ユニット編成",
+    "隊伍編成"
+  ],
+  "header.option": [
+    "オプション",
+    "選項"
+  ],
+  "header.produceAreaSelect": [
+    "プロデュース選択",
+    "Produce選擇"
+  ],
+  "header.favoriteIdolSelect": [
+    "アイドル選択",
+    "選擇偶像"
+  ],
+  "header.produceItemPreparation": [
+    "プロデュースアイテム準備",
+    "準備Produce所用道具"
+  ],
+  "header.produceKnowHowBookSelect": [
+    "ノウハウブック選択",
+    "選擇訣竅書"
+  ],
+  "header.produceIdolChoice": [
+    "プロデュースアイドル選択",
+    "選擇培育偶像"
+  ],
+  "header.produceIdolSelect": [
+    "プロデュースアイドル編成",
+    "培育偶像編成"
+  ],
+  "header.supportIdolSelect": [
+    "サポートアイドル編成",
+    "支援偶像編成"
+  ],
+  "header.profile": [
+    "プロフィール",
+    "資料"
+  ],
+  "header.produceTop": [
+    "プロデュース",
+    "Produce"
+  ],
+  "header.produceDeckInformation": [
+    "プロデュースユニット確認",
+    "Produce隊伍確認"
+  ],
+  "header.produceActivity": [
+    "スケジュール選択",
+    "日程安排選擇"
+  ],
+  "header.gasha": [
+    "ガシャ",
+    "抽卡"
+  ],
+  "header.gashaHistory": [
+    "ガシャ履歴",
+    "抽卡歷史"
+  ],
+  "header.help": [
+    "ヘルプ",
+    "幫助"
+  ],
+  "header.homeDeck": [
+    "ホームユニット",
+    "主界面隊伍"
+  ],
+  "header.homeDeckAnimationBgChange": [
+    "背景・その他設定",
+    "背景選擇"
+  ],
+  "header.homeDeckAnimationCharacterChange": [
+    "%{horizontalPosition}アイドル選択",
+    "%{horizontalPosition}偶像選擇"
+  ],
+  "header.homeDeckMemberSelect": [
+    "ホームユニットメンバー編成",
+    "主界面隊伍成員編成"
+  ],
+  "header.homeDeckMvSelect": [
+    "MV選択",
+    "MV選擇"
+  ],
+  "header.idolPortal": [
+    "アイドル",
+    "偶像"
+  ],
+  "header.idolList": [
+    "アイドル一覧",
+    "偶像一覽"
+  ],
+  "header.idolRoad": [
+    "アイドルロード",
+    "偶像之路"
+  ],
+  "header.jointFesFacility": [
+    "施設一覧",
+    "設施一覽"
+  ],
+  "header.jointFesRanking": [
+    "ランキング",
+    "排行榜"
+  ],
+  "header.knowHowBookList": [
+    "ノウハウブック一覧",
+    "訣竅書一覽"
+  ],
+  "header.musicSelect": [
+    "楽曲選択",
+    "歌曲選擇"
+  ],
+  "header.musicListen": [
+    "楽曲試聴",
+    "歌曲試聽"
+  ],
+  "header.notice": [
+    "お知らせ",
+    "通知"
+  ],
+  "header.fesMatchRanking": [
+    "ランキング",
+    "排行榜"
+  ],
+  "header.fesDeckView": [
+    "ユニット確認",
+    "隊伍確認"
+  ],
+  "header.memorialShop": [
+    "メモリアルピースショップ",
+    "回憶碎片商店"
+  ],
+  "header.titleSetting": [
+    "称号設定",
+    "稱號設定"
+  ],
+  "header.ideaNote": [
+    "アイデアノート",
+    "創想筆記"
+  ],
+  "header.workActivity": [
+    "営業",
+    "通告"
+  ],
+  "header.workActivitySelectIdol": [
+    "営業アイドル選択",
+    "選擇通告偶像"
+  ],
+  "header.workActivitySelectItem": [
+    "お手製差し入れ持ち込み",
+    "攜帶手作慰勞品"
+  ],
+  "header.workActivityTalkAndCommu": [
+    "トーク/コミュ",
+    "對話/交流"
+  ],
+  "header.idolRanking": [
+    "%{name}のランキング",
+    "%{name}的排行榜"
+  ],
+  "header.characterAlbum": [
+    "%{firstName}のアルバム",
+    "%{firstName}的相簿"
+  ],
+  "header.recycleShop": [
+    "リサイクルショップ",
+    "回收商店"
+  ],
+  "header.presentEvent": [
+    "%{year}クリスマス特設ページ",
+    "%{year}聖誕節特設頁面"
+  ],
+  "header.trueEndReport": [
+    "研修レポート",
+    "研修報告"
+  ],
+  "header.raidDeck": [
+    "コラボフェスユニット編成",
+    "COLLABO FES隊伍編成"
+  ],
+  "header.ability": [
+    "アビリティ習得",
+    "能力學習"
+  ],
+  "header.abilityViewMode": [
+    "アビリティ一覧",
+    "能力一覽"
+  ],
+  "header.produceBlock": [
+    "ブロック選択",
+    "區域選擇"
+  ],
+  "header.fesTowerDeck": [
+    "フェスユニット編成",
+    "FES隊伍編成"
+  ],
+  "header.fesTowerItem": [
+    "アイテム一覧",
+    "道具一覽"
+  ],
+  "header.fesTowerLiveItemSelect": [
+    "ライブアイテム選択",
+    "選擇演出道具"
+  ],
+  "header.produceMusicList": [
+    "楽曲一覧",
+    "歌曲列表"
+  ],
+  "header.produceMusicSelect": [
+    "シーズン%{seasonNum}の楽曲選択",
+    "選擇第%{seasonNum}個季度的歌曲"
+  ],
+  "header.produceSupporterSelect": [
+    "楽曲サポートアイドル選択",
+    "選擇歌曲的支援偶像"
+  ],
+  "header.produceMusicInfo": [
+    "楽曲情報",
+    "歌曲信息"
+  ],
+  "header.produceMusicOrder": [
+    "ライブ楽曲入れ替え",
+    "調整Live歌曲"
+  ],
+  "header.producerDeskTop": [
+    "Pデスク",
+    "P Desk"
+  ],
+  "header.producerLevel": [
+    "プロデューサーレベル",
+    "製作人等級"
+  ],
+  "header.producerDeskShop": [
+    "Pレベルショップ",
+    "P等級商店"
+  ],
+  "album.campaignOpenDateMsg": [
+    "%{openDateTime}よりコミュ解放",
+    "%{openDateTime}以後解鎖劇情"
+  ],
+  "ideaNote.confirmReplacementPop.notice1": [
+    "使用中のアイデアノートは消滅します",
+    "使用中的創想筆記將消失"
+  ],
+  "ideaNote.forceSelectPop.description": [
+    "「%{selected}」を使用しますか？",
+    "要使用「%{selected}」嗎？"
+  ],
+  "ideaNote.extraEffectsPop.title": [
+    "アイデアノートの付加効果",
+    "創想筆記的附加效果"
+  ],
+  "ideaNote.extraEffectDetailPop.title": [
+    "付加効果詳細",
+    "附加效果詳情"
+  ],
+  "ideaNote.detail.difficulty.title": [
+    "難易度",
+    "難度"
+  ],
+  "ideaNote.detail.tab.stage": [
+    "必要なアイデア",
+    "需要的創想"
+  ],
+  "ideaNote.detail.tab.extraEffect": [
+    "付加効果",
+    "附加效果"
+  ],
+  "ideaNote.detail.tab.completeBonus": [
+    "コンプリートボーナス",
+    "達成獎勵"
+  ],
+  "ideaNote.detail.emptyNotice": [
+    "アイデアノートを使用していません",
+    "未使用創想筆記"
+  ],
+  "ideaNote.detail.emptyComment": [
+    "アイデアノートを埋めることでアイドルが更に成長します",
+    "通過填寫創想筆記偶像能得到更多成長"
+  ],
+  "ideaNote.list.noteCount.title": [
+    "所持アイデアノート",
+    "所持創想筆記"
+  ],
+  "ideaNote.list.noteCount.count": [
+    "%{count}冊",
+    "%{count}本"
+  ],
+  "ideaNote.idolConfirmationDialog.title": [
+    "プロデュースアイドル確認",
+    "確認培育偶像"
+  ],
+  "ideaNote.idolConfirmationDialog.progress": [
+    "シーズン %{seasonNum} / 残り %{remainSeasonWeek}週",
+    "季度 %{seasonNum} / 剩餘 %{remainSeasonWeek}周"
+  ],
+  "homeDeckBackgroundImage": [
+    "ホームユニット背景",
+    "主界面隊伍背景"
+  ],
+  "homeDeckBGM": [
+    "ホームユニットBGM",
+    "首頁團體背景音樂"
+  ],
+  "homeDeckBackgroundEffect": [
+    "ホームユニットエフェクト",
+    "首頁團體特效"
+  ],
+  "homeDeck.displayType.illustration": [
+    "イラストモード",
+    "插畫模式"
+  ],
+  "homeDeck.displayType.animation": [
+    "アニメモード",
+    "動畫模式"
+  ],
+  "homeDeck.selectedBg": [
+    "選択中の背景",
+    "選擇中的背景"
+  ],
+  "homeDeck.verticalPositionSelectButton": [
+    "立ち位置",
+    "站立位置"
+  ],
+  "homeDeck.verticalPositionPopTitle": [
+    "立ち位置設定",
+    "站立位置設定"
+  ],
+  "homeDeck.bgSelectButton": [
+    "背景・その他",
+    "背景・其他"
+  ],
+  "homeDeck.emptyBackGroundEffectName": [
+    "なし",
+    "無特效"
+  ],
+  "homeDeck.randomSetting.title": [
+    "ホームユニットランダム表示設定",
+    "主界面隊伍隨機表示設定"
+  ],
+  "homeDeck.randomSetting.bgTypes.label": [
+    "背景・その他",
+    "背景・其他"
+  ],
+  "homeDeck.randomSetting.bgTypes.values.effect": [
+    "エフェクト",
+    "特效"
+  ],
+  "homeDeck.randomSetting.costumeTypes.label": [
+    "衣装",
+    "服裝"
+  ],
+  "homeDeck.randomSetting.costumeTypes.values.plain": [
+    "私服衣装",
+    "便服"
+  ],
+  "homeDeck.randomSetting.costumeTypes.values.concert": [
+    "ライブ衣装",
+    "演出服裝"
+  ],
+  "homeDeck.loadAlertPop.checkComment": [
+    "今後、この警告を表示しない",
+    "今後不再顯示警告"
+  ],
+  "landscapeDialog.title": [
+    "画面の向きについて",
+    "關於畫面的方向"
+  ],
+  "loginBonus.clerkComment.greeting": [
+    "プロデューサーさん、こちらは今日のログインボーナスですよ",
+    "製作人先生，這是今天的登入獎勵"
+  ],
+  "loginBonus.clerkComment.nextBonus": [
+    "明日はこちらがもらえますから、頑張っていきましょ〜",
+    "明天的獎勵是這個，加油吧〜"
+  ],
+  "loginBonus.christmasClerkComment.nextBonus": [
+    "明日はこちらがもらえますから、頑張っていきましょ〜",
+    "明天的獎勵是這個，加油吧～"
+  ],
+  "loginBonus.receive.title": [
+    "報酬受け取り",
+    "領取報酬"
+  ],
+  "loginBonus.receive.message": [
+    "以下の報酬を受け取りました",
+    "領取了以下報酬"
+  ],
+  "maintenance.title": [
+    "メンテナンス",
+    "維護"
+  ],
+  "maintenance.defaultMessage": [
+    "ただいま、メンテナンスを実施しております。\nご迷惑をおかけし、大変申し訳ございません。",
+    "目前，正在實施維護中。\n對您造成的不便，非常抱歉。"
+  ],
+  "ban.title": [
+    "利用制限",
+    "使用限制"
+  ],
+  "mypageCommunication.producerComment": [
+    "さて、仕事も一段落したし、\n少し休憩しようかな──……",
+    "好，工作已經告一段落了，\n好好休息一下吧──……"
+  ],
+  "mypageCommunication.idolComment": [
+    "だ〜れだ？",
+    "我～是誰？"
+  ],
+  "exSkill.disabled": [
+    "効果を発揮しません",
+    "技能不生效"
+  ],
+  "exSkill.produceExSkillCondition.supportIdol.evolution": [
+    "特訓%{requiredEvolutionStage}回達成",
+    "特訓%{requiredEvolutionStage}次達成"
+  ],
+  "exSkill.produceExSkillCondition.idol.trueEnd": [
+    "%{firstName}のTrue End達成",
+    "達成%{firstName}的True End"
+  ],
+  "exSkill.produceExSkillCondition.idol.tenThousandFans": [
+    "%{firstName}のファン数%{requiredFan}万達成",
+    "%{firstName}的粉絲數達到%{requiredFan}萬"
+  ],
+  "exSkill.produceExSkillCondition.idol.oneHundredMillionFans": [
+    "%{firstName}のファン数%{requiredFan}億突破",
+    "%{firstName}的粉絲數突破%{requiredFan}億"
+  ],
+  "exSkill.produceExSkillCondition.common.trueEnd": [
+    "誰か1人のTrue End達成",
+    "達成任意一人的True End"
+  ],
+  "exSkill.produceExSkillCondition.common.fesMatchGrade": [
+    "グレード%{requiredFesMatchGradeId}に到達",
+    "到達Grade %{requiredFesMatchGradeId}"
+  ],
+  "exSkill.produceExSkillCondition.balloon.oneCondition": [
+    "条件を達成すると解放",
+    "達成條件後解放"
+  ],
+  "exSkill.produceExSkillCondition.balloon.multiCondition": [
+    "どちらかの条件を達成すると解放",
+    "達成任意條件後解放"
+  ],
+  "exSkill.noExSkill": [
+    "Exスキルを\n所持していません",
+    "沒有Ex技能"
+  ],
+  "exSkill.exSkillListLabel.title": [
+    "%{name}のExスキル",
+    "%{name}的Ex技能"
+  ],
+  "exSkill.upgradeConfirmPop.title": [
+    "グレードアップ確認",
+    "升級技能確認"
+  ],
+  "exSkill.upgradeConfirmPop.notice.lackTotalNum": [
+    "現在のExスキルの所持数が不足しています",
+    "現有的Ex技能數量不足"
+  ],
+  "exSkill.upgradeConfirmPop.notice.limitOver": [
+    "グレードアップ後のExスキルが所持上限に達しています",
+    "技能升級後超出了Ex技能數上限"
+  ],
+  "exSkill.upgradeResultPopTitle": [
+    "グレードアップ",
+    "技能升級"
+  ],
+  "money": [
+    "マニー",
+    "金幣"
+  ],
+  "monthlyPassport.expireAlertPop.title": [
+    "283パス有効期限のお知らせ",
+    "283Pass有效期提示"
+  ],
+  "monthlyPassport.expireAlertPop.remainDays": [
+    "あと%{remainDays}日",
+    "還有%{remainDays}天"
+  ],
+  "monthlyPassport.expireAlertPop.remainHours": [
+    "あと%{remainHours}時間",
+    "還有%{remainHours}小時"
+  ],
+  "monthlyPassport.expireAlertPop.remainMinutes": [
+    "あと%{remainMinutes}分",
+    "還有%{remainMinutes}分鐘"
+  ],
+  "mission.headerTitle": [
+    "ミッション",
+    "任務"
+  ],
+  "mission.popMissionDetail": [
+    "ミッション詳細",
+    "任務詳情"
+  ],
+  "mission.popReceive.title": [
+    "報酬受け取り",
+    "領取報酬"
+  ],
+  "mission.popReceive.comment": [
+    "以下の報酬を受け取りました",
+    "領取了以下報酬"
+  ],
+  "mission.noLimit": [
+    "期限なし",
+    "無期限"
+  ],
+  "mission.noMissionMessage": [
+    "挑戦できるミッションはありません",
+    "沒有可以挑戰的任務"
+  ],
+  "mission.expiredMission": [
+    "ミッション挑戦期限を過ぎています",
+    "任務挑戰期限已過"
+  ],
+  "mission.remainingMinutes": [
+    "あと%{minutes}分",
+    "還有%{minutes}分"
+  ],
+  "mission.remainingHours": [
+    "あと%{hours}時間%{minutes}分",
+    "還有%{hours}小時%{minutes}分"
+  ],
+  "mission.remainingDays": [
+    "あと%{days}日%{hours}時間",
+    "還有%{days}天%{hours}小時"
+  ],
+  "mission.receiveAll.title": [
+    "ミッション報酬一括受け取り",
+    "一鍵領取任務報酬"
+  ],
+  "mission.receiveAll.message": [
+    "以下の報酬を受け取りました",
+    "領取了以下報酬"
+  ],
+  "mission.receiveAll.maxMessageFooter": [
+    "一部の報酬は最大所持数を超えているため\n受け取れませんでした",
+    "由於部分報酬超過了最大所持數\n無法領取"
+  ],
+  "mission.receiveAll.maxMessage": [
+    "最大所持数を超えるため受け取れません",
+    "由於超過最大所持數，無法領取"
+  ],
+  "mission.receiveAll.noPresentMessage": [
+    "受け取れる報酬はありませんでした",
+    "沒有可以領取的報酬"
+  ],
+  "mission.receiveDateLimit": [
+    "【受取期限】%{closeAt}まで",
+    "【領取期限】%{closeAt}截止"
+  ],
+  "mission.notJoined": [
+    "未参加です",
+    "未參加"
+  ],
+  "mission.eventEnded": [
+    "イベント終了",
+    "活動結束"
+  ],
+  "mission.shinyPassAdBanner.purchaseCount": [
+    "%{purchaseCount}回",
+    "%{purchaseCount}次"
+  ],
+  "option.saveMessage": [
+    " \n \n設定を保存しました。",
+    "您的設定已保存。"
+  ],
+  "option.volumeTitle.concertBgm": [
+    "楽曲",
+    "樂曲"
+  ],
+  "option.volumeTitle.voice": [
+    "ボイス",
+    "語音"
+  ],
+  "option.produceContentTitle.touch": [
+    "アイドルへのタッチ判定",
+    "偶像的觸摸判定"
+  ],
+  "option.produceContentTitle.newEventSpeed": [
+    "未読イベント開始時に早送り解除\n（アイドル・サポートイベント）",
+    "未讀過的事件開始時取消快進\n（偶像・支援事件）"
+  ],
+  "option.produceContentTitle.cutInEventSpeed": [
+    "サポートアイドルスキルカットイン\n発生時に早送り解除",
+    "播放支援偶像的技能動畫時\n停止快轉"
+  ],
+  "option.produceContentTitle.restConfirm": [
+    "休む選択時に確認画面を表示",
+    "選擇休息時顯示確認畫面"
+  ],
+  "option.produceContentTitle.concertConfirm": [
+    "ライブ選択時に確認画面を表示",
+    "選擇Live時顯示確認畫面"
+  ],
+  "option.homeContent.title.touch": [
+    "コミュニケーションタッチ判定",
+    "對話觸摸判定"
+  ],
+  "option.homeContent.title.conversation": [
+    "アイドル同士の会話",
+    "偶像間的對話"
+  ],
+  "option.homeContent.title.idolPrank": [
+    "アイドルからのイタズラ【目隠し】",
+    "偶像的惡作劇【蒙眼睛】"
+  ],
+  "option.homeContent.title.idolPrank2020": [
+    "アイドルからのイタズラ【ささやき】",
+    "偶像的惡作劇【悄悄話】"
+  ],
+  "option.homeContent.title.idolPrank2021": [
+    "アイドルからのイタズラ【イタズラケーキ】",
+    "偶像的惡作劇【惡作劇蛋糕】"
+  ],
+  "option.homeContent.prank.unreleased": [
+    "未解放",
+    "未解鎖"
+  ],
+  "option.homeContent.prank.sealed": [
+    "設定可能なアイドルがいません\n「%{itemName}」を使用すると\nイタズラ機能が解放されます",
+    "沒有可設定的偶像\n使用「%{itemName}」道具\n來解鎖惡作劇功能吧"
+  ],
+  "option.homeContent.itemName.joke": [
+    "2019ハロウィンのおかし",
+    "2019萬聖節玩笑"
+  ],
+  "option.homeContent.itemName.joke2020": [
+    "2020ハロウィンのおかし",
+    "2020萬聖節玩笑"
+  ],
+  "option.homeContent.itemName.joke2021": [
+    "2021ハロウィンのおかし",
+    "2021萬聖節玩笑"
+  ],
+  "option.homeContent.itemName.joke2022": [
+    "2022ハロウィンのおかし",
+    "2022萬聖節玩笑"
+  ],
+  "option.pushNotificationContentTitle.businessFinish": [
+    "営業完了通知",
+    "通告結束通知"
+  ],
+  "option.pushNotificationContentTitle.recoveredFesTicket": [
+    "フェス参加権回復通知",
+    "Fes參加權恢復通知"
+  ],
+  "option.pushNotificationContentTitle.recoveredStamina": [
+    "スタミナ回復通知",
+    "精力值恢復通知"
+  ],
+  "option.pushNotificationContentTitle.autoProduceFinish": [
+    "オートプロデュース完了通知",
+    "自動培育完成通知"
+  ],
+  "option.twitterDeAuthorizeDialog.title": [
+    "連携解除",
+    "解除綁定"
+  ],
+  "idol": [
+    "アイドル",
+    "偶像"
+  ],
+  "supportIdolDetail.fromGashaNotice": [
+    "最大まで特訓とトレーニングを行なった状態を表示しています",
+    "當前顯示為已達到最終特訓和訓練時的狀態"
+  ],
+  "idolDetail.fromGashaNotice": [
+    "最大特訓時の状態を表示しています",
+    "當前顯示為最大特訓時的狀態"
+  ],
+  "idolDetail.headerTitle.produce": [
+    "プロデュースアイドル詳細",
+    "培育偶像詳情"
+  ],
+  "idolDetail.headerTitle.support": [
+    "サポートアイドル詳細",
+    "支援偶像詳情"
+  ],
+  "idolDetail.headerTitle.fes": [
+    "フェスアイドル詳細",
+    "Fes偶像詳情"
+  ],
+  "idolDetail.holdTapHint": [
+    "※アイコンを長押しでアイドルの詳細が確認できます",
+    "※長按圖標可確認偶像詳情"
+  ],
+  "idolDetail.skill.lockPanel": [
+    "特訓%{evolutionStage}段階目",
+    "特訓第%{evolutionStage}階段"
+  ],
+  "idolDetail.skill.acquisitionLevel": [
+    "Lv.%{level}で習得",
+    "Lv.%{level}可習得"
+  ],
+  "idolDetail.supportParameter.remainingExp": [
+    "あと%{exp}",
+    "還需%{exp}"
+  ],
+  "idolDetail.totalFan.idolName": [
+    "【%{name}】累計ファン人数",
+    "【%{name}】累計粉絲人數"
+  ],
+  "idolDetail.produceDeck.detailPop.title": [
+    "プロデュースデッキアイドル詳細",
+    "Produce卡組偶像詳細"
+  ],
+  "idolDetail.canNotTradeDialog.isLocked": [
+    "保護中のため移籍できません",
+    "保護中無法移籍"
+  ],
+  "idolDetail.canNotTradeDialog.isFesIdol": [
+    "選択中のユニットにセット中のため移籍できません",
+    "由於處在選擇的隊伍中無法移籍"
+  ],
+  "idolDetail.tradeConfirmDialog.fesUnitMemberNotice": [
+    "ユニットにセット中のアイドルが含まれています",
+    "包含了處在隊伍中的偶像"
+  ],
+  "idolDetail.tradeResultDialog.comment1": [
+    "フェスアイドル",
+    "從Fes偶像"
+  ],
+  "idolDetail.tradeResultDialog.comment2": [
+    "の移籍により",
+    "的移籍之中"
+  ],
+  "idolDetail.tradeResultDialog.money": [
+    "%{money}マニー",
+    "%{money}金幣"
+  ],
+  "idolDetail.tradeResultDialog.comment3": [
+    "を獲得しました",
+    "已獲得"
+  ],
+  "idolDetail.tradeResultDialog.comment4": [
+    "フェスアイドルの移籍により",
+    "從Fes偶像的移籍中"
+  ],
+  "idolDetail.trueEndDialog.title": [
+    "True End詳細",
+    "True End詳情"
+  ],
+  "idolDetail.tradeMemorialPieceDialog.title": [
+    "メモリアルピース変換確認",
+    "回憶碎片變換確認"
+  ],
+  "idolDetail.tradeMemorialPieceDialog.maxNotice": [
+    "最大所持量を超えるため変換できません",
+    "由於超過最大所持量，無法兌換"
+  ],
+  "idolDetail.receiveMemorialPieceDialog.title": [
+    "メモリアルピース変換結果",
+    "回憶碎片兌換結果"
+  ],
+  "idolDetail.fesIdolMarkSelectDialog.title": [
+    "フェスアイドルマーク",
+    "Fes偶像標記"
+  ],
+  "idolDetail.idol": [
+    "プロデュースアイドル",
+    "培育偶像"
+  ],
+  "idolDetail.supportIdol": [
+    "サポートアイドル",
+    "支援偶像"
+  ],
+  "idolDetail.fesIdol": [
+    "フェスアイドル",
+    "Fes偶像"
+  ],
+  "idolDetail.guest": [
+    "ゲスト",
+    "Guest"
+  ],
+  "idolPiece": [
+    "メモリアルピース",
+    "回憶碎片"
+  ],
+  "idolPieceSimple": [
+    "ピース",
+    "碎片"
+  ],
+  "idolRank.txtNextFan": [
+    "あと  %{count}人",
+    "還需  %{count}人"
+  ],
+  "item.limitNum": [
+    "最大所持数: %{num}",
+    "最大所持數: %{num}"
+  ],
+  "item.headerTitle": [
+    "アイテム一覧",
+    "道具一覽"
+  ],
+  "item.noItem": [
+    "アイテムがありません。",
+    "無道具"
+  ],
+  "item.itemConfirm.commentBlack": [
+    "アイテムを使用すると",
+    "使用道具後"
+  ],
+  "item.itemConfirm.commentRed": [
+    "自然回復の上限を超えて回復できます",
+    "可以超出自然恢復上限而恢復"
+  ],
+  "item.itemConfirm.warningMessage": [
+    "%{itemName}の所持数が足りません",
+    "%{itemName}所持數不足"
+  ],
+  "item.itemResult.title": [
+    "使用結果",
+    "道具使用結果"
+  ],
+  "item.fesTicketRecoverPop.title": [
+    "フェス参加権回復",
+    "Fes參加權恢復"
+  ],
+  "item.maxStamina": [
+    "スタミナがMAXのため、これ以上回復できません。",
+    "精力值已滿，無法繼續恢復"
+  ],
+  "item.expiredItem": [
+    "期限を過ぎたため、使用できません。",
+    "期限已過，無法使用"
+  ],
+  "item.recoveryItem.type.produce.valueName": [
+    "スタミナ",
+    "精力值"
+  ],
+  "item.recoveryItem.type.fes.valueName": [
+    "参加権",
+    "參加權"
+  ],
+  "item.recoveryItem.type.fes.resultConsumeItem": [
+    "以下のアイテム",
+    "以下的道具"
+  ],
+  "item.commuReleaseItem.imageCharacterSelectTitle": [
+    "対象アイドル選択",
+    "對象偶像選擇"
+  ],
+  "item.commuReleaseItem.commuReleasedTitle": [
+    "コミュ解放",
+    "劇情解鎖"
+  ],
+  "item.releaseMypageCommunicationPop.title": [
+    "イタズラ解放",
+    "惡作劇解放"
+  ],
+  "jewel": [
+    "フェザージュエル",
+    "羽石"
+  ],
+  "billedJewel": [
+    "有償フェザージュエル",
+    "有償羽石"
+  ],
+  "musicSelect.recommendTitle": [
+    "おまかせ",
+    "自動"
+  ],
+  "musicSelect.recommendDescription": [
+    "編成しているアイドルによって、ライブ中に流れる楽曲が変化します。\n同じユニットのアイドルを3人以上（シーズは2人）編成した状態で\nライブを行うと、そのユニットの楽曲が再生されます。\n\nソロ楽曲はセンターに設定しているアイドルのソロ楽曲が\n「おまかせ」の再生条件に加えて抽選されるようになります。\n\n※詳細はヘルプ内「ライブ ＞ ライブ中の楽曲」よりご確認ください。",
+    "根據編成中的偶像不同，Live中的歌曲將會隨之變化。\n同組合3人以上編成的狀態下進行Live時\n將播放該組合的專屬歌曲。\n\n另外，若組合編成內2人以上穿著特別服裝\n則Live歌曲將會被固定。\n\n※詳情請從幫助內「Live＞Live中的歌曲」中確認。"
+  ],
+  "musicSelect.salesLinkConfirmDialog.message": [
+    "外部サイトへ接続します。\n楽曲配信情報サイトに移動してもよろしいですか？",
+    "將連接到外部網站。\n要移動到樂曲配信情報網站嗎？"
+  ],
+  "platformMenu.title": [
+    "インフォメーション",
+    "信息"
+  ],
+  "popJoinRecommend.textInvitation": [
+    "招待機能を利用するには、enzaメンバー登録が必要です。",
+    "使用招待功能時，需要註冊為enza成員"
+  ],
+  "popJoinRecommend.textTicketEntry": [
+    "チケット応募にはenzaに登録する必要があります。",
+    "Ticket應募需要註冊enza"
+  ],
+  "popPaymentLimitation.title": [
+    "年齢別購入限度額",
+    "依年齡段購買額度限制"
+  ],
+  "popPaymentLimitation.description": [
+    "アプリ専用通貨等の購入には\n年齢別に限度額が設定されています。",
+    "應用專用貨幣購買時\n依據年齡段設定限制額度"
+  ],
+  "present.headerTitle": [
+    "プレゼント",
+    "禮物"
+  ],
+  "present.noPresent.present": [
+    "受け取れるプレゼントはありません",
+    "沒有可領取的禮物"
+  ],
+  "present.noPresent.history": [
+    "受け取り済みのプレゼントはありません",
+    "沒有已領取的禮物"
+  ],
+  "present.present.noExpire": [
+    "期限なし",
+    "無期限"
+  ],
+  "present.present.expireTime": [
+    "%{expire}まで",
+    "%{expire}截止"
+  ],
+  "present.main.count.title.received": [
+    "受取済プレゼント",
+    "已領取的禮物"
+  ],
+  "present.main.count.title.unReceive": [
+    "未受取プレゼント",
+    "未領取的禮物"
+  ],
+  "present.receive.title": [
+    "プレゼント受け取り",
+    "領取禮物"
+  ],
+  "present.receive.message": [
+    "以下のプレゼントを受け取りました",
+    "已領取以下禮物"
+  ],
+  "present.receiveAllConfirm.title": [
+    "プレゼント一括受け取り",
+    "一鍵領取禮物"
+  ],
+  "present.receiveAll.title": [
+    "プレゼント一括受け取り",
+    "一鍵領取禮物"
+  ],
+  "present.receiveAll.message": [
+    "以下のプレゼントを受け取りました",
+    "已領取以下禮物"
+  ],
+  "present.receiveAll.maxMessage": [
+    "最大所持数を超えているため受け取れません",
+    "由於超過最大所持數，無法領取"
+  ],
+  "present.receiveAll.maxMessageFooter": [
+    "一部のプレゼントは最大所持数を超えているため\n受け取れませんでした",
+    "由於部分禮物超過了最大所持數\n無法領取"
+  ],
+  "present.receiveAll.noPresentMessage": [
+    "受け取れるプレゼントはありませんでした",
+    "沒有可領取的禮物"
+  ],
+  "present.valentine.title": [
+    "バレンタインプレゼント受け取り",
+    "領取情人節禮物"
+  ],
+  "present.valentine.message": [
+    "%{firstName}から\nバレンタインプレゼントを受け取りました",
+    "從%{firstName}處獲得了\n情人節禮物"
+  ],
+  "producerBirthday.homeDialog.description": [
+    "アイドルからのメッセージがあります\n%{name} に会いに行きますか？",
+    "收到了偶像發來的信息\n要去見一見%{name} 嗎？"
+  ],
+  "producerBirthday.homeDialog.notification": [
+    "誕生日のメッセージコミュを再生します",
+    "播放生日祝福劇情"
+  ],
+  "producerBirthday.homeDialog.notificationSecondLine": [
+    "本日中はホーム画面のバナーから遷移することができます",
+    "今天內可以從主界面的橫幅進入"
+  ],
+  "producerBirthday.title": [
+    "プロデューサー誕生日",
+    "製作人生日"
+  ],
+  "producerBirthday.staffComment": [
+    "お誕生日おめでとうございます♪\nみなさんからお祝いがあるそうですよ～",
+    "生日快樂♪\n大家好像有很多祝福哦～"
+  ],
+  "producerBirthday.confirmDialog.description": [
+    "%{name} に会いに行きますか？",
+    "要去見一見%{name} 嗎？"
+  ],
+  "producerBirthday.confirmDialog.notification": [
+    "誕生日のメッセージコミュを再生します",
+    "播放生日祝福劇情"
+  ],
+  "producerBirthday.notBirthdayDialog.title": [
+    "エラー",
+    "錯誤"
+  ],
+  "producerBirthday.notBirthdayDialog.description": [
+    "誕生日期間が過ぎているため\nコミュを再生することができません",
+    "由於生日時間已過\n無法播放劇情"
+  ],
+  "idolRoad.needsProduceEnd.title": [
+    "アイドルロード進行不可",
+    "無法推進偶像之路"
+  ],
+  "idolRoad.needsProduceEnd.message1": [
+    "%{idolName}は\n現在プロデュース中のため\nアイドルロードを進行する事ができません",
+    "由於%{idolName}\n處於Produce中\n無法推進偶像之路"
+  ],
+  "idolRoad.needsProduceEnd.message2": [
+    "プロデュースを完了するか\nプロデュースを終了してください",
+    "請完成或中止Produce"
+  ],
+  "idolRoad.cantReceive.title": [
+    "アイテム所持上限",
+    "所持道具上限"
+  ],
+  "idolRoad.cantReceive.message": [
+    "獲得アイテムが所持上限を超えているため\nアイドルロードを進行する事ができません",
+    "由於獲得道具超過所持上限\n無法推進偶像之路"
+  ],
+  "idolRoad.rewardDetail.rarityUp.name": [
+    "レアリティ上昇",
+    "稀有度上升"
+  ],
+  "idolRoad.rewardDetail.rarityUp.comment": [
+    "%{beforeRarityText}プロデュースアイドルのレアリティが%{rarityText}に上昇",
+    "培育偶像的稀有度從 %{beforeRarityText} 提升至 %{rarityText}"
+  ],
+  "idolRoad.rewardDetail.unlockVoice.name": [
+    "%{charName}\nホームボイス追加",
+    "新增%{charName}的首頁語音"
+  ],
+  "idolRoad.rewardDetail.unlockVoice.comment": [
+    "%{voiceName}を追加",
+    "%{voiceName}追加"
+  ],
+  "idolRoad.rewardDetail.evolutionStage.name": [
+    "特訓数＋1",
+    "特訓數＋1"
+  ],
+  "idolRoad.rewardDetail.evolutionStage.comment": [
+    "%{rarityText}プロデュースアイドルの特訓数を＋1",
+    "%{rarityText} 培育偶像的特訓次數增加 1 次"
+  ],
+  "idolRoad.rewardDetail.trustUp.name": [
+    "%{charName}の\n信頼度Lv.上限＋%{num}",
+    "%{charName}的\n信賴度Lv.上限＋%{num}"
+  ],
+  "idolRoad.rewardDetail.trustUp.comment": [
+    "%{charName} の信頼度Lv.の上限が%{num}上昇",
+    "%{charName} 的信賴度Lv.上限上升%{num}"
+  ],
+  "idolRoad.rewardDetail.title.name": [
+    "専用称号『%{titleName}』x１",
+    "專有稱號『%{titleName}』x１"
+  ],
+  "idolRoad.rewardDetail.title.comment": [
+    "%{charName} 専用称号『%{titleName}』を獲得",
+    "獲得了%{charName} 的專有稱號『%{titleName}』"
+  ],
+  "idolRoad.rewardDetail.supportIdol.comment": [
+    "%{rarityText}サポートアイドルです",
+    "%{rarityText} 支援偶像"
+  ],
+  "idolRoad.evolutionStageUnlockPop.title": [
+    "特訓数増加",
+    "特訓數增加"
+  ],
+  "idolRoad.evolutionStageUnlockPop.message": [
+    "アイドルロードの進行によって\n特訓段階が増加しました",
+    "隨著偶像之路的推進\n特訓等級增加了"
+  ],
+  "idolRoad.evolutionStageNotEnoughPop.title": [
+    "特訓数不足",
+    "特訓數不足"
+  ],
+  "idolRoad.evolutionStageNotEnoughPop.message1": [
+    "特訓数が足りていない為\nアイドルロードを進行することが出来ません",
+    "由於特訓數不足\n無法推進偶像之路"
+  ],
+  "idolRoad.evolutionStageNotEnoughPop.message2": [
+    "%{idolName}\nの特訓数を4まで上昇させる事で\nアイドルロードの進行が可能になります",
+    "%{idolName}\n的特訓數上升到4後\n可以推進偶像之路"
+  ],
+  "idolRoad.rarityUpPop.title": [
+    "レアリティ上昇",
+    "稀有度上升"
+  ],
+  "idolRoad.rarityUpPop.message": [
+    "アイドルロードの進行によって\nレアリティが上昇しました",
+    "隨著偶像之路的推進\n稀有度上升了"
+  ],
+  "idolRoad.trustLimitUpPop.title": [
+    "信頼度上限解放",
+    "信賴度上限解放"
+  ],
+  "idolRoad.trustLimitUpPop.message1": [
+    "アイドルロードの進行によって",
+    "隨著偶像之路的推進"
+  ],
+  "idolRoad.trustLimitUpPop.message2": [
+    "[%{idolName}]の信頼度Lv上限が%{limit}",
+    "[%{idolName}]的信賴度Lv%{limit}"
+  ],
+  "idolRoad.trustLimitUpPop.message3": [
+    "に上昇しました",
+    "的上限已成功解鎖"
+  ],
+  "idolRoad.roadRewardDetail.received": [
+    "獲得済み",
+    "已獲得"
+  ],
+  "idolRoad.roadRewardDetail.notReceived": [
+    "あとミッション%{count}個達成で到達",
+    "還需完成%{count}個任務才能到達"
+  ],
+  "idolRoad.popReceive.title": [
+    "アイドルロード進行報酬",
+    "推進偶像之路的報酬"
+  ],
+  "idolRoad.popReceive.comment": [
+    "アイドルロード進行の報酬として\n以下を獲得しました",
+    "作為推進偶像之路的報酬\n獲得了以下道具"
+  ],
+  "idolRoad.needsEvolution": [
+    "%{idolName}を最大まで特訓しよう",
+    "將%{idolName}特訓至最終階段吧"
+  ],
+  "idolRoad.canProcessText": [
+    "あと%{canProceedCount}歩進めます",
+    "還能前進%{canProceedCount}步"
+  ],
+  "idolRoad.recommendProcessText": [
+    "ミッションをクリアして進めよう",
+    "完成任務目標以前進吧"
+  ],
+  "releasedCommentsPop.title": [
+    "ボイス解放",
+    "語音解鎖"
+  ],
+  "filterPop.filterTitle": [
+    "絞り込み",
+    "篩選"
+  ],
+  "filterPop.filter.recoveryStamina": [
+    "体力",
+    "體力"
+  ],
+  "filterPop.filter.recoveryTension": [
+    "テンション",
+    "心情"
+  ],
+  "filterPop.filter.avoidTrouble": [
+    "トラブル",
+    "事故"
+  ],
+  "filterPop.filter.navigation": [
+    "ナビゲート",
+    "指導"
+  ],
+  "filterPop.filter.supportIdolsLottery": [
+    "サポート",
+    "Support"
+  ],
+  "filterPop.filter.memoryPointUp": [
+    "思い出",
+    "回憶"
+  ],
+  "filterPop.filter.mental": [
+    "メンタル",
+    "Mental"
+  ],
+  "filterPop.filter.limitStaminaUp": [
+    "体力",
+    "體力"
+  ],
+  "filterPop.filter.placeAppearRate": [
+    "レッスン・\nお仕事",
+    "課程・\n工作"
+  ],
+  "filterPop.filter.commu": [
+    "コミュ",
+    "劇情"
+  ],
+  "produce.header.ideaNote.emptyNotice": [
+    "使用していません",
+    "未使用"
+  ],
+  "produce.resumePop.progress": [
+    "シーズン %{season} / 残り %{restOfSeasonWeek}週",
+    "季度 %{season} /剩餘 %{restOfSeasonWeek}周"
+  ],
+  "produce.produceItemPop.titleResult": [
+    "プロデュースアイテム使用",
+    "使用Produce道具"
+  ],
+  "produce.produceItemPop.messageConfirm": [
+    "以下のアイテムを使用しますか？",
+    "要使用以下道具嗎？"
+  ],
+  "produce.produceItemPop.messageResult": [
+    "以下のアイテムを使用しました",
+    "已使用以下道具"
+  ],
+  "produceBlock.confirmPop.description": [
+    "シーズン%{seasonNum}のプロデュース先に\n%{blockName}を選択しますか？",
+    "第%{seasonNum}季度的培育目標\n要選擇%{blockName}嗎？"
+  ],
+  "produceBlock.confirmPop.notice": [
+    "選択したブロックはシーズン終了まで変更できません",
+    "已選擇的區域在季度結束前無法變更"
+  ],
+  "produceHeader.produceSeason": [
+    "シーズン %{seasonNum}",
+    "季度 %{seasonNum}"
+  ],
+  "produceHeader.concertSeason.landingPoint": [
+    "単独ライブ",
+    "單獨Live"
+  ],
+  "produceItemPreparation.filterTitle": [
+    "絞り込み",
+    "篩選"
+  ],
+  "produceItemPreparation.sortTitle": [
+    "並び替え",
+    "排序"
+  ],
+  "produceItemPreparation.description.unselected": [
+    "アイテムを選択していません",
+    "未選擇道具"
+  ],
+  "produceItemPreparation.itemList.empty": [
+    "プロデュースアイテムを所持していません",
+    "未持有Produce道具"
+  ],
+  "produceItemPreparation.isNotRestricted": [
+    "なし",
+    "無"
+  ],
+  "produceItemPreparation.isAreaRestricted": [
+    "このアイテムは選択したプロデュースに\n持ち込むことができません",
+    "該道具不可在所選Produce中攜帶"
+  ],
+  "produceItemPreparation.beforeRelease": [
+    "%{useOpenAt}以前は持ち込めません",
+    "%{useOpenAt}以前不可攜帶"
+  ],
+  "produceItemPreparation.expiredTime": [
+    "%{expiredAt}まで",
+    "%{expiredAt}截止"
+  ],
+  "produceMusicSelect.abilityDetailPop.title": [
+    "アビリティ詳細",
+    "技能詳情"
+  ],
+  "produceMusicSelect.cdInfoPop.title": [
+    "CD情報",
+    "CD信息"
+  ],
+  "produceMusicSelect.excludedCharacterPop.title": [
+    "選択不可アイドル",
+    "不能選擇的偶像"
+  ],
+  "produceMusicSelect.excludedCharacterPop.member": [
+    "編成で選択済みのアイドルと\n同一アイドルは選択できません",
+    "已在隊伍中的偶像無法選擇"
+  ],
+  "produceMusicSelect.excludedCharacterPop.alreadySelected": [
+    "このアイドルは他の楽曲サポートアイドルに\n設定中のため、選択できません",
+    "該偶像已經設定為其它歌曲的\n支援偶像，因此無法選擇"
+  ],
+  "produceMusicSelect.musicDetail.totalLevelBonus.unitLimitation": [
+    "ユニット限定",
+    "組合限定"
+  ],
+  "produceMusicSelect.selectedSupporterInfo.empty": [
+    "サポートアイドルを\n選択してください",
+    "請選擇支援偶像"
+  ],
+  "produceMusicOrder.musicListItem.order": [
+    "%{order}曲目",
+    "第%{order}首"
+  ],
+  "produceMusicOrder.musicDetail.judgeStarBonus.none": [
+    "ライブ効果なし",
+    "無Live效果"
+  ],
+  "produceMusicOrder.liveDetail.title": [
+    "%{order}曲目 ライブ詳細",
+    "第%{order}首 Live詳情"
+  ],
+  "produceTop.deadline.season": [
+    "シーズン%{seasonNum}",
+    "季度%{seasonNum}"
+  ],
+  "produceTop.restConfirmPop.message": [
+    "アイドルを休ませますか？",
+    "要讓偶像休息一下嗎？"
+  ],
+  "produceTop.concertConfirmPop.title": [
+    "確認画面",
+    "確認界面"
+  ],
+  "produceTop.concertConfirmPop.message": [
+    "ライブを開始しますか？",
+    "要開始Live嗎？"
+  ],
+  "produceTop.ideaNoteAlertPop.title": [
+    "アイデアノート確認",
+    "創想筆記確認"
+  ],
+  "produceTop.ideaNoteAlertPop.message.expired": [
+    "アイデアノートの期限が切れました。\n新たなアイデアノートを設定しますか？",
+    "創想筆記已到期。\n要設定新的創想筆記嗎？"
+  ],
+  "produceTop.produceGoalPop.title": [
+    "プロデュース目標",
+    "Produce目標"
+  ],
+  "produceTop.produceGoalPop.season1": [
+    "シーズン１ エントリー",
+    "第1季度 入門"
+  ],
+  "produceTop.produceGoalPop.season2": [
+    "シーズン２ ノービス",
+    "第2季度 新手"
+  ],
+  "produceTop.produceGoalPop.season3": [
+    "シーズン３ ミドル",
+    "第3季度 中級"
+  ],
+  "produceTop.produceGoalPop.season4": [
+    "シーズン４ エキスパート",
+    "第4季度 專家"
+  ],
+  "produceTop.produceGoalPop.goalSuffix.week": [
+    "週",
+    "周"
+  ],
+  "produceTop.produceGoalPop.goalPrefix.fan": [
+    "あと",
+    "還差"
+  ],
+  "produceTop.produceGoalPop.goalPrefix.week": [
+    "残り",
+    "還剩"
+  ],
+  "produceAction.auditionRule": [
+    "特殊ルール",
+    "特殊規則"
+  ],
+  "produceAction.auditionConditions": [
+    "出場条件",
+    "出場條件"
+  ],
+  "produceAction.eventDetailPop.title": [
+    "発動中イベント",
+    "發動中的事件"
+  ],
+  "produceAction.surplusInspirationDialog.title": [
+    "ひらめき獲得",
+    "靈感獲得"
+  ],
+  "produceAction.surplusInspirationDialog.descriptions.first": [
+    "獲得できるひらめきが上限枠を超えました",
+    "可獲得的靈感已超過上限"
+  ],
+  "produceAction.surplusInspirationDialog.descriptions.second.left": [
+    "獲得するひらめきを",
+    "請選擇"
+  ],
+  "produceAction.surplusInspirationDialog.descriptions.second.center": [
+    "%{acquirableNum}つ",
+    "%{acquirableNum}個"
+  ],
+  "produceAction.surplusInspirationDialog.descriptions.second.right": [
+    "選択してください",
+    "獲得的靈感"
+  ],
+  "produceAction.maxInspirationDialog.title": [
+    "ひらめき獲得",
+    "獲得靈感"
+  ],
+  "produceAction.maxInspirationDialog.description1": [
+    "ひらめきが最大獲得数に達しているため",
+    "由於達到靈感最大獲得數"
+  ],
+  "produceAction.maxInspirationDialog.description2": [
+    "ひらめきが獲得できません",
+    "無法再獲得靈感"
+  ],
+  "produceAction.maxInspirationDialog.descriptionActions.lesson": [
+    "「レッスン」を行いますか？",
+    "要前往「課程」嗎？"
+  ],
+  "produceAction.maxInspirationDialog.descriptionActions.work": [
+    "「お仕事」を行いますか？",
+    "要前往「工作」嗎？"
+  ],
+  "produceAction.satisfactionUpEffect.pointUp": [
+    "上昇量UP！",
+    "上升量UP！"
+  ],
+  "produceAction.musicAssignmentPopup.bonusInfo.empty": [
+    "発動中ボーナスは\nありません",
+    "沒有發動中的效果"
+  ],
+  "produceAction.musicAssignmentChangeConfirmDialog.notice1": [
+    "課題は週に1つだけ変更できます",
+    "每週可以更改1次課題"
+  ],
+  "produceAction.musicAssignmentChangeConfirmDialog.notice2": [
+    "変更される課題の達成度はリセットされます",
+    "更改課題後，完成度將會重置"
+  ],
+  "produceAction.auditionScheduleDialogTitle": [
+    "スケジュール確認",
+    "日程確認"
+  ],
+  "produceAction.auditionScheduleDialog.weekText": [
+    "%{week}週",
+    "%{week}周"
+  ],
+  "produceAction.auditionScheduleDialog.seasonText": [
+    "シーズン%{seasonNum}",
+    "第%{seasonNum}季度"
+  ],
+  "produceAction.auditionScheduleDialog.seasonTitleText.1": [
+    "エントリー",
+    "入門"
+  ],
+  "produceAction.auditionScheduleDialog.seasonTitleText.2": [
+    "ノービス",
+    "新手"
+  ],
+  "produceAction.auditionScheduleDialog.seasonTitleText.3": [
+    "ミドル",
+    "中級"
+  ],
+  "produceAction.auditionScheduleDialog.seasonTitleText.4": [
+    "エキスパート",
+    "專家"
+  ],
+  "produceAction.clearBonusDialog.title": [
+    "ボーナス確認",
+    "獎勵確認"
+  ],
+  "produceAction.clearBonusDialog.message": [
+    "「%{name}」\n\n効果\n「%{comment}」\nを解放",
+    "「%{name}」\n\n效果\n「%{comment}」\n解放"
+  ],
+  "produceAction.clearBonusDialog.passiveMessage": [
+    "%{name}\n\n%{comment}\nを解放",
+    "%{name}\n\n%{comment}\n解放"
+  ],
+  "produceAction.reservedAuditionDialog.title": [
+    "予約確認",
+    "預約確認"
+  ],
+  "produceMain.supportSkillsDialog.title": [
+    "発動中スキル",
+    "發動中的技能"
+  ],
+  "produceMain.supportSkillsDialog.noSkill": [
+    "発動中のサポートスキルはありません",
+    "沒有發動中的支援技能"
+  ],
+  "produceMain.supportSkillsDialog.helper": [
+    "お手伝い中のアイドルです",
+    "正在幫忙的偶像"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.vocalLesson": [
+    "ボーカルレッスン",
+    "聲樂課"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.danceLesson": [
+    "ダンスレッスン",
+    "舞蹈課"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.visualLesson": [
+    "ビジュアルレッスン",
+    "形象課"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.radioWork": [
+    "ラジオの収録",
+    "廣播收錄"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.talkWork": [
+    "トークイベントに出演",
+    "參加訪談節目"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.photoWork": [
+    "雑誌の撮影",
+    "雜誌攝影"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.audition": [
+    "オーディション",
+    "試鏡"
+  ],
+  "produceMain.supportSkillsDialog.placeTitle.none": [
+    "その他",
+    "其他"
+  ],
+  "produceCostume.casualCloth": [
+    "私服衣装",
+    "便服"
+  ],
+  "produceCostume.idolCloth": [
+    "ライブ衣装",
+    "演出服裝"
+  ],
+  "produceCostume.requirementsPopTitle": [
+    "衣装解放条件",
+    "服裝解鎖條件"
+  ],
+  "produceCostume.changePopTitle": [
+    "衣装変更確認",
+    "服裝變更確認"
+  ],
+  "produceSeasonResult.season": [
+    "シーズン%{seasonNum}",
+    "季度%{seasonNum}"
+  ],
+  "produceAreaSelect.openTime": [
+    "%{years}年%{months}月%{days}日%{hours}:%{minutes}以降に",
+    "%{years}年%{months}月%{days}日%{hours}:%{minutes}以後"
+  ],
+  "proficiencies.teamwork": [
+    "団結力",
+    "團結力"
+  ],
+  "growthPoints.skillGrowthPoint": [
+    "団結力",
+    "團結力"
+  ],
+  "growthTab.status": [
+    "ステータス",
+    "狀態"
+  ],
+  "growthTab.skill": [
+    "スキル",
+    "技能"
+  ],
+  "growthTab.ability": [
+    "アビリティ",
+    "能力"
+  ],
+  "growthTab.other": [
+    "その他",
+    "其它"
+  ],
+  "growthActiveSkillAlert.title": [
+    "ライブスキル選択警告",
+    "Live技能選擇警告"
+  ],
+  "fanMeeting.live.evaluation.fanMeeting.good_vocal": [
+    "ベストボーカリスト",
+    "Best Vocalist"
+  ],
+  "fanMeeting.live.evaluation.fanMeeting.good_dance": [
+    "ベストダンサー",
+    "Best Dancer"
+  ],
+  "fanMeeting.live.evaluation.fanMeeting.good_visual": [
+    "ベストモデル",
+    "Best Model"
+  ],
+  "fanMeeting.live.evaluation.fanMeeting.good_mental": [
+    "ベストMC",
+    "Best MC"
+  ],
+  "fanMeeting.live.evaluation.fanMeeting.good_skill": [
+    "ベストテクニック",
+    "Best Technique"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_performance": [
+    "グッドパフォーマンス",
+    "Best Performance"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_vocal": [
+    "グッドボーカル",
+    "Good Vocal"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_dance": [
+    "グッドダンス",
+    "Good Dance"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_visual": [
+    "グッドビジュアル",
+    "Good Visual"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_mental": [
+    "グッドメンタル",
+    "Good Mental"
+  ],
+  "fanMeeting.live.evaluation.fanMeetingRehearsal.good_skill": [
+    "グッドスキル",
+    "Good Skill"
+  ],
+  "fanMeeting.helperSupportIdolFriendShipLevel": [
+    "アイドルの絆：%{level}",
+    "偶像的羈絆：%{level}"
+  ],
+  "fanMeeting.callHelperSupportIdol": [
+    "（感謝祭の準備……\nちょっと人手が足りないみたいだったな……）",
+    "（感謝祭的準備……\n人手稍微有些不足啊……）"
+  ],
+  "fanMeeting.selectHelperSupportIdol": [
+    "（手伝いを頼めたらいいんだけど……\n……誰がいいだろう……？）",
+    "（要是能有人來幫幫忙就好了……\n……叫誰比較好呢……？）"
+  ],
+  "reporterEvent.incomingMail": [
+    "『%{name}様のご活躍を拝見し、\n是非とも、お話を伺いたいと────────』",
+    "『見到%{name}的活躍後，\n無論如何，請您給我採訪的機會——————』"
+  ],
+  "reporterEvent.answerMail": [
+    "密着取材の依頼だ\nどうしようか……",
+    "是想要跟蹤採訪啊\n該怎麼辦呢……"
+  ],
+  "reporterEvent.selectInterviewType": [
+    "よし！　それじゃあ、\nどんな記事にしてもらおうか？",
+    "好的！　那麼接下來，\n要進行什麼樣的報道呢？"
+  ],
+  "reporterEvent.declineInterview": [
+    "やめておこう。\n残念だが今回は都合がつかないな────",
+    "算了吧。\n很遺憾但目前不太方便————"
+  ],
+  "reporterEvent.goodReporter": [
+    "敏腕通信社『週刊イチオシ！』編集部の善村 良子です！\n%{name}様の魅力を伝えられるように努めます！",
+    "我是敏腕通信社『周刊首推！』編輯部的善村良子！\n我會努力傳達%{name}的魅力的！"
+  ],
+  "reporterEvent.badReporter": [
+    "阿久井 徳次郎と申します──それじゃ、\n隅から隅まで取材させていただくんで、どうぞ宜しく",
+    "在下阿久井徳次郎——那麼，\n請容許我進行全方位的採訪，請多關照了"
+  ],
+  "reporterEvent.speaker.badReporter": [
+    "悪徳記者",
+    "惡德記者"
+  ],
+  "reporterEvent.answer.acceptInterview": [
+    "取材を受ける",
+    "接受採訪"
+  ],
+  "reporterEvent.answer.declineInterview": [
+    "取材を受けない",
+    "拒絕採訪"
+  ],
+  "reporterEvent.answer.private": [
+    "プライベートの様子",
+    "私下的情況"
+  ],
+  "reporterEvent.answer.lesson": [
+    "レッスンの様子",
+    "練習的情況"
+  ],
+  "reporterEvent.answer.work": [
+    "仕事の様子",
+    "工作的情況"
+  ],
+  "reporterEvent.answer.ok": [
+    "これでOK",
+    "這樣就好"
+  ],
+  "reporterEvent.answer.rethink": [
+    "考え直す",
+    "重新考慮"
+  ],
+  "reporterEvent.eventDetailTitle.failure": [
+    "悪徳記者取材中",
+    "惡德記者取材中"
+  ],
+  "reporterEvent.eventEndCutIn.endText": [
+    "取材による効果の発動期間が終了しました",
+    "採訪效果發動時間已結束"
+  ],
+  "reporterEvent.eventEndCutIn.success": [
+    "素敵なお話をありがとうございました！\nこれからのご活躍も楽しみにしております──！",
+    "非常感謝能得到這麼棒的材料！\n我很期待偶像今後的活躍——！"
+  ],
+  "reporterEvent.eventEndCutIn.failure": [
+    "うちの記事のせいでアイドルの評判が落ちた？\n言いがかりはよしてください。偶然ですよ、偶然──",
+    "我的報道讓偶像的名譽下降了？\n請不要拿我當藉口。偶然，偶然而已哦——"
+  ],
+  "staffAssistEvent.eventDetailTitle": [
+    "はづきさんアシスト中",
+    "葉月支援中"
+  ],
+  "staffAssistEvent.greet": [
+    "プロデューサーさん、どうかしましたか～？",
+    "製作人先生，怎麼了～？"
+  ],
+  "staffAssistEvent.receivePresent": [
+    "えっ、私に差し入れですか～？",
+    "欸，給我的慰勞品嗎～？"
+  ],
+  "staffAssistEvent.openPresent": [
+    "ありがとうございます♪\n中身を見てもいいですか～？",
+    "謝謝♪\n我可以看看裡面的東西嗎～？"
+  ],
+  "staffAssistEvent.present.daifuku": [
+    "いちご大福ですか～、とっても美味しそうです♪\nお茶を淹れるので、ご一緒しませんか～？",
+    "是草莓大福啊，看起來很好吃呢♪\n我來泡茶，你也要一起嗎～？"
+  ],
+  "staffAssistEvent.present.pudding": [
+    "プリンですか～、とっても楽しみです♪\n冷蔵庫で冷やしてからいただきますね～",
+    "是布丁呀，我很喜歡♪\n把它放到冰箱冷藏一下再吃吧～"
+  ],
+  "staffAssistEvent.present.chocolate": [
+    "チョコレートですか～、疲れに良いって言いますもんね♪\n早速いただいちゃいますね～",
+    "是巧克力嗎～說是對抗疲勞很有效呢♪\n趕緊嘗一下吧～"
+  ],
+  "staffAssistEvent.workHard": [
+    "頑張っちゃいますよ～♪",
+    "已經很努力了哦～♪"
+  ],
+  "staffAssistEvent.rest": [
+    "少し休憩してきますね～……",
+    "稍微休息一會吧～……"
+  ],
+  "produceReady.idolRestrictionPop.title": [
+    "編成アイドル制限",
+    "編成偶像限制"
+  ],
+  "profile.cardEditDialogTitle": [
+    "名刺編集",
+    "名片編輯"
+  ],
+  "profile.pfRecommend": [
+    "名前を変更するには、データ連携が必要です",
+    "更改名字，需要進行數據綁定"
+  ],
+  "profile.pfRecommendTwoLines": [
+    "名前を変更するには\nデータ連携が必要です",
+    "更改名字\n需要進行數據綁定"
+  ],
+  "profile.pfAccountRecommend": [
+    "名前を変更するには、enza連携が必要です",
+    "更改名字需要進行enza綁定"
+  ],
+  "profile.pfAccountRecommendTwoLines": [
+    "名前を変更するには\nenza連携が必要です",
+    "更改名字\n需要進行enza綁定"
+  ],
+  "profile.birthdayEditDialog.title": [
+    "プロデューサー誕生日設定",
+    "製作人生日設定"
+  ],
+  "profile.birthdayEditDialog.birthday": [
+    "誕生日",
+    "生日"
+  ],
+  "profile.birthdayEditDialog.notification": [
+    "誕生日は月に1回まで変更できます",
+    "生日每月可以更改1次"
+  ],
+  "profile.birthdayEditLeapDayDialog.description": [
+    "うるう年が入力されました",
+    "輸入了閏年"
+  ],
+  "profile.birthdayEditLeapDayDialog.notification": [
+    "うるう年ではない年の場合、前日を誕生日とします",
+    "當年為非閏年時，生日變為前一天"
+  ],
+  "profile.birthdayEditReachedUpdateLimitDialog.title": [
+    "エラー",
+    "錯誤"
+  ],
+  "profile.birthdayEditReachedUpdateLimitDialog.description": [
+    "変更可能な回数が最大に達しています",
+    "修改次數已達到最大值"
+  ],
+  "profile.birthdayEditReachedUpdateLimitDialog.notification": [
+    "誕生日は月に1回まで変更できます",
+    "生日每月可以更改1次"
+  ],
+  "profile.birthdayEditSuccessDialog.title": [
+    "プロデューサー誕生日",
+    "製作人生日"
+  ],
+  "profile.birthdayEditSuccessDialog.textTop": [
+    "プロデューサー誕生日を",
+    "製作人生日"
+  ],
+  "profile.birthdayEditSuccessDialog.textBottom": [
+    "に設定しました",
+    "設定成功"
+  ],
+  "profile.error.ngWord": [
+    "\n禁止ワードが含まれています",
+    "含有禁止字詞"
+  ],
+  "profile.error.wordLength": [
+    "\n入力文字数が不正です",
+    "輸入字數不正確"
+  ],
+  "profile.commentEditDialog.title": [
+    "自己紹介編集",
+    "自我介紹編輯"
+  ],
+  "profile.commentEditDialog.commentDefault": [
+    "よろしくお願いします",
+    "請多指教"
+  ],
+  "profile.options.showUserName": [
+    "プロデューサーネーム",
+    "製作人姓名"
+  ],
+  "profile.options.showUserTitle": [
+    "称号",
+    "稱號"
+  ],
+  "profile.options.showProfileComment": [
+    "自己紹介",
+    "自我介紹"
+  ],
+  "profile.options.showFesDeckRank": [
+    "フェスユニット評価",
+    "Fes隊伍評價"
+  ],
+  "profile.options.showUserGrade": [
+    "最高到達グレード",
+    "最高到達等級"
+  ],
+  "profile.options.showCharacterFan": [
+    "ファン人数",
+    "粉絲人數"
+  ],
+  "userPolicy.title": [
+    "利用規約",
+    "使用規章"
+  ],
+  "userPolicy.warningText": [
+    "ないようがわからないときは\nおうちのひとにがめんをみせてください。",
+    "不清楚的情況下\n請讓家裡人過目。"
+  ],
+  "shop.headerTitle": [
+    "ショップ",
+    "商店"
+  ],
+  "shop.gameEventShopEvolutionNumText": [
+    "%{possession}(%{evolutionStage}回特訓済)",
+    "%{possession}(已特訓%{evolutionStage}次)"
+  ],
+  "shop.shopItem.jewel": [
+    "ジュエル",
+    "羽石"
+  ],
+  "shop.shopItem.billedJewel": [
+    "有償ジュエル",
+    "有償羽石"
+  ],
+  "shop.shopItem.freeJewel": [
+    "無償ジュエル",
+    "無償羽石"
+  ],
+  "shop.shopItem.piece": [
+    "ピース",
+    "碎片"
+  ],
+  "shop.shopItem.priceLabel": [
+    "必要%{currencyName}",
+    "需要%{currencyName}"
+  ],
+  "shop.purchaseConfirmation.title": [
+    "購入確認",
+    "購買確認"
+  ],
+  "shop.purchaseConfirmation.message": [
+    "%{currencyName}を消費して\n以下のアイテムを購入しますか？",
+    "要使用%{currencyName}\n購買以下道具嗎？"
+  ],
+  "shop.purchaseConfirmation.notice.convertMerchandise": [
+    "解放済みのコミュはアルバムの鍵に変換されます",
+    "已解鎖的劇情將變換為相簿鑰匙"
+  ],
+  "shop.purchaseConfirmation.notice.jewelMerchandise": [
+    "無償フェザージュエルから先に消費されます",
+    "將優先使用無償羽石"
+  ],
+  "shop.packageDialog.noticeLimitText": [
+    "【有効期限】%{expireDate}",
+    "【有效期限】%{expireDate}"
+  ],
+  "shop.exchangeConfirmation.title": [
+    "交換確認",
+    "兌換確認"
+  ],
+  "shop.applyCampaignConfirmation.title": [
+    "購入確認",
+    "購買確認"
+  ],
+  "shop.applyCampaignConfirmation.notices.1": [
+    "購入前に必ず応募規約をお読みください",
+    "購買前請務必閱讀應募規則"
+  ],
+  "shop.applyCampaignConfirmation.notices.2": [
+    "購入時に応募規約に同意したものとみなします",
+    "購買時將視作您已經同意應募規則"
+  ],
+  "shop.purchaseError.purchaseCountOver": [
+    "購入上限を超えています",
+    "超出購買上限"
+  ],
+  "shop.purchaseError.possessionCountOver": [
+    "所持上限を超えています",
+    "超出所持上限"
+  ],
+  "shop.purchaseError.moneyShortage": [
+    "マニーが足りません",
+    "金幣不足"
+  ],
+  "shop.exchangeCount": [
+    "交換数",
+    "兌換數"
+  ],
+  "shop.purchaseCount": [
+    "購入数",
+    "購買數"
+  ],
+  "shop.exchangeLimit": [
+    "交換上限",
+    "兌換上限"
+  ],
+  "shop.purchaseLimit": [
+    "購入上限",
+    "購買上限"
+  ],
+  "shop.purchasedCountLabelText.gameEvent.scenario_event_point": [
+    "シナリオP",
+    "劇情P"
+  ],
+  "shop.purchasedCountLabelText.gameEvent.fes_event_point": [
+    "フェスP",
+    "FesP"
+  ],
+  "shop.purchasedCountLabelText.gameEvent.box_event_point": [
+    "ボックスP",
+    "BoxP"
+  ],
+  "shop.purchasedCountLabelText.gameEvent.ranking_event_point": [
+    "ランキングP",
+    "排名P"
+  ],
+  "shop.purchasedCountLabelText.gameEvent.joint_fes_event_point": [
+    "マッチライブP",
+    "Match Live P"
+  ],
+  "shop.purchaseResult.title": [
+    "購入結果",
+    "購買結果"
+  ],
+  "shop.purchaseResult.message": [
+    "%{title}を購入しました",
+    "%{title}已購買"
+  ],
+  "shop.purchaseResult.twoLinesMessage": [
+    "%{title}を\n購入しました",
+    "%{title}已購買"
+  ],
+  "shop.purchasableText.noLimitText": [
+    "なし",
+    "無"
+  ],
+  "shop.exchangeResult.title": [
+    "交換結果",
+    "兌換結果"
+  ],
+  "shop.exchangeResult.message": [
+    "%{title}と交換しました",
+    "%{title}兌換完成"
+  ],
+  "shop.exchangeResult.twoLinesMessage": [
+    "%{title}\nと交換しました",
+    "%{title}兌換完成"
+  ],
+  "shop.expireDate": [
+    "【交換期限】%{closeAt}まで",
+    "【兌換期限】%{closeAt}截止"
+  ],
+  "shop.noShopItem": [
+    "交換可能なアイテムがありません。",
+    "沒有可兌換的道具"
+  ],
+  "shop.smallTabTitles.money.gashaTicket": [
+    "ガシャチケット",
+    "抽卡券"
+  ],
+  "shop.smallTabTitles.money.produceItem": [
+    "プロデュースアイテム",
+    "Produce道具"
+  ],
+  "shop.smallTabTitles.money.enhancementItem": [
+    "トレーニングチケット",
+    "訓練券"
+  ],
+  "shop.smallTabTitles.money.recoveryItem": [
+    "回復アイテム",
+    "恢復道具"
+  ],
+  "shop.smallTabTitles.money.others": [
+    "その他",
+    "其他"
+  ],
+  "shop.smallTabTitles.skin.shops": [
+    "衣装交換所",
+    "服裝兌換處"
+  ],
+  "shop.smallTabTitles.skin.skins": [
+    "所持衣装",
+    "所持服裝"
+  ],
+  "shop.smallTabTitles.gameEvent.coin": [
+    "グレフェスコイン",
+    "排位Fes幣"
+  ],
+  "shop.smallTabTitles.gameEvent.point": [
+    "イベントポイント",
+    "活動點數"
+  ],
+  "shop.smallTabTitles.gameEvent.ticket": [
+    "チケット交換",
+    "券兌換"
+  ],
+  "shop.smallTabTitles.idolPiece.idolEvolutionPiece": [
+    "アイドル",
+    "偶像"
+  ],
+  "shop.emptyNotice.purchase": [
+    "購入できる商品がありません",
+    "沒有可以購買的商品"
+  ],
+  "shop.emptyNotice.exchange": [
+    "交換できる商品がありません",
+    "沒有可以兌換的商品"
+  ],
+  "shop.trade.tradeConfirmation.title": [
+    "交換確認",
+    "兌換確認"
+  ],
+  "shop.monthlyPassport.limitAt": [
+    "%{limitAt}まで",
+    "%{limitAt}截止"
+  ],
+  "shop.monthlyPassport.unpurchasableBadge.outOfTerm": [
+    "%{nextOpenDate}から購入可",
+    "%{nextOpenDate}起可以購買"
+  ],
+  "raidConcert.sharedPassiveSkillDialog.title": [
+    "発動中のパッシブスキル",
+    "發動中的被動技能"
+  ],
+  "raidConcert.chain.unsupportedSkill": [
+    "チェイン対象外",
+    "非連鎖對象"
+  ],
+  "raidTop.announce.defaultMessages.opening": [
+    "ステージを選んでコラボフェスに参加してください",
+    "請選擇舞台參加COLLABO FES"
+  ],
+  "raidTop.announce.defaultMessages.closed": [
+    "コラボフェス期間は終了しました",
+    "COLLABO FES時段已結束"
+  ],
+  "raidTop.passShortageDialog.title": [
+    "コラボフェスパス",
+    "COLLABO FES通行券"
+  ],
+  "raidTop.passShortageDialog.text": [
+    "コラボフェスパスが不足しています",
+    "COLLABO FES通行券不足"
+  ],
+  "raidTop.resumeDialog.title": [
+    "コラボフェス",
+    "COLLABO FES"
+  ],
+  "raidTop.resumeDialog.text": [
+    "進行中のフェスがあります。\nフェスを再開しますか？",
+    "有進行中的FES。\n要繼續該FES嗎？"
+  ],
+  "raidTop.terminateDialog.title": [
+    "コラボフェス",
+    "COLLABO FES"
+  ],
+  "raidTop.terminateDialog.text": [
+    "進行中のフェスを終了します。",
+    "結束進行中的FES"
+  ],
+  "raidTop.terminateDialog.textWarning": [
+    "コラボフェスパスは返却されません",
+    "COLLABO FES通行券不返還"
+  ],
+  "raidTop.stageRankingDetailDialog.titles.vocal": [
+    "Vocalステージ 累計スコアランキングTOP10",
+    "Vocal舞台 累計分數排行榜TOP10"
+  ],
+  "raidTop.stageRankingDetailDialog.titles.dance": [
+    "Danceステージ 累計スコアランキングTOP10",
+    "Dance舞台 累計分數排行榜TOP10"
+  ],
+  "raidTop.stageRankingDetailDialog.titles.visual": [
+    "Visualステージ 累計スコアランキングTOP10",
+    "Visual舞台 累計分數排行榜TOP10"
+  ],
+  "raidTop.stageRankingDetailDialog.titles.all": [
+    "Centerステージ 累計スコアランキングTOP10",
+    "Center舞台 累計分數排行榜TOP10"
+  ],
+  "raidResult.raidNoAwardUser": [
+    "なし",
+    "無"
+  ],
+  "raidReady.description": [
+    "テンション決定後は前の画面には戻れません\nコラボフェスパスを1消費します",
+    "心情確定之後將無法回到之前的界面\n將消耗1張COLLABO FES通行券"
+  ],
+  "raidReady.unitSkillDetailDialog.title": [
+    "ユニット詳細",
+    "隊伍詳情"
+  ],
+  "raidReward.headerTitle": [
+    "イベント報酬",
+    "活動報酬"
+  ],
+  "raidReward.alertTexts.default": [
+    "最大100件一度に受け取ることが可能です\n受け取り済の報酬は未受け取りの報酬の下部に表示されます",
+    "一次最多可領取100件\n已領取的報酬顯示在未領取的報酬的下方"
+  ],
+  "raidReward.alertTexts.lap": [
+    "最大100件一度に受け取ることが可能です\n周数報酬は期間中に1回でもコラボフェスをプレイした場合のみ受け取れます",
+    "一次最多可領取100件\n周數報酬僅在至少參加1次COLLABO FES的情況下才可領取"
+  ],
+  "raidReward.popMissionDetail": [
+    "報酬詳細",
+    "報酬詳情"
+  ],
+  "raidReward.receiveAll.title": [
+    "報酬一括受け取り",
+    "一鍵領取報酬"
+  ],
+  "raidReward.receiveAll.message": [
+    "以下の報酬を受け取りました",
+    "獲得了以下報酬"
+  ],
+  "raidReward.receiveAll.maxMessageFooter": [
+    "一部の報酬は最大所持数を超えているため\n受け取れませんでした",
+    "由於部分報酬超過了最大所持數\n無法領取"
+  ],
+  "raidReward.receiveAll.maxMessage": [
+    "最大所持数を超えるため受け取れません",
+    "由於超過最大所持數，無法領取"
+  ],
+  "raidReward.receiveAll.noPresentMessage": [
+    "受け取れる報酬はありませんでした",
+    "沒有可以領取的報酬"
+  ],
+  "raidReward.popReceive.title": [
+    "報酬受け取り",
+    "領取報酬"
+  ],
+  "raidReward.popReceive.comment": [
+    "以下の報酬を受け取りました",
+    "領取了以下報酬"
+  ],
+  "raidExceptionPop.title": [
+    "コラボフェス",
+    "COLLABO FES"
+  ],
+  "raidExceptionPop.closeEventText": [
+    "コラボフェスは終了しました",
+    "COLLABO FES已結束"
+  ],
+  "raidExceptionPop.closeHallText": [
+    "%{name}の\n盛り上がりが最高潮に達しました\n\n他のステージを盛り上げに行ってみましょう！",
+    "%{name}的\n氣氛已達到最高潮\n\n讓其他舞台的氣氛高漲吧！"
+  ],
+  "recycleShop.tradeConfirmation.title": [
+    "交換確認",
+    "兌換確認"
+  ],
+  "recycleShop.tradeConfirmation.message": [
+    "以下のアイテムを交換しますか？",
+    "要兌換以下道具嗎？"
+  ],
+  "recycleShop.purchaseResult.title": [
+    "交換結果",
+    "兌換結果"
+  ],
+  "recycleShop.purchaseResult.message": [
+    "%{title}を交換しました",
+    "%{title}已兌換"
+  ],
+  "skillBord.header": [
+    "振り返り",
+    "回顧"
+  ],
+  "skillBord.fromDeckHeader": [
+    "スキルパネル",
+    "技能面板"
+  ],
+  "skillBord.acquireConfirmationTitle": [
+    "スキル習得確認",
+    "習得技能確認"
+  ],
+  "skillBord.acquireConfirmationMessage": [
+    "SPを%{skillPoint}消費してスキルを習得しますか？",
+    "要使用SP%{skillPoint}學習技能嗎？"
+  ],
+  "skillBord.deleteSkillConfirmationTitle": [
+    "スキル入れ替え確認",
+    "技能替換確認"
+  ],
+  "skillBord.produceAreaSkillList.title": [
+    "%{produceTitle} 限定スキル",
+    "%{produceTitle} 限定技能"
+  ],
+  "skillBord.deletePassiveSkillConfirmation.title": [
+    "スキル削除確認",
+    "確定刪除技能"
+  ],
+  "skin": [
+    "衣装",
+    "服裝"
+  ],
+  "skinKind.plain": [
+    "私服衣装",
+    "便服"
+  ],
+  "skinKind.concert": [
+    "ライブ衣装",
+    "演出服裝"
+  ],
+  "specialCommunication.confirmationTitle": [
+    "スペシャルコミュ再生確認",
+    "特殊劇情播放確認"
+  ],
+  "specialCommunication.confirmationComment": [
+    "%{title}\nが再生できます。\n\n再生しますか？",
+    "%{title}\n可播放。\n\n確認播放嗎？"
+  ],
+  "specialCommunication.achievementRewardDialogTitle": [
+    "スペシャルコミュ再生報酬",
+    "特殊劇情播放報酬"
+  ],
+  "characterSpecialCommunication.confirmationTitle": [
+    "スペシャルコミュ再生確認",
+    "特殊劇情播放確認"
+  ],
+  "characterSpecialCommunication.releaseConfirmationComment": [
+    "%{idolName} のスペシャルコミュ\n\nを解放して再生しますか？",
+    "解鎖 %{idolName} 的\n\n特殊劇情並播放？"
+  ],
+  "characterSpecialCommunication.dayLimitTitle": [
+    "エラー",
+    "錯誤"
+  ],
+  "characterSpecialCommunication.schedule": [
+    "開催期限 %{startAt}〜%{closeAt}",
+    "開放日期 %{startAt}〜%{closeAt}"
+  ],
+  "specialCommunicationSituation.confirmationTitle": [
+    "スペシャルコミュ再生確認",
+    "特殊劇情播放確認"
+  ],
+  "speaker.producer": [
+    "プロデューサー",
+    "製作人"
+  ],
+  "speaker.judge": [
+    "審査員",
+    "審查員"
+  ],
+  "spine.cb": [
+    "ちびキャラ",
+    "Q版主角"
+  ],
+  "spine.cbCostume": [
+    "ちびキャラ(ライブ)",
+    "Q版主角(Live)"
+  ],
+  "spine.cbSub": [
+    "ちびサブキャラ",
+    "Q版配角"
+  ],
+  "spine.stand": [
+    "等身キャラ",
+    "等身主角"
+  ],
+  "spine.standSub": [
+    "等身サブキャラ",
+    "等身配角"
+  ],
+  "titleSelect.result.message": [
+    "称号を設定しました",
+    "稱號已設定"
+  ],
+  "supportIdol.remaining": [
+    "あと %{remaining}",
+    "還需 %{remaining}"
+  ],
+  "topicPath.produce.areaSelect": [
+    "プロデュース選択",
+    "Produce選擇"
+  ],
+  "topicPath.produce.deckEdit": [
+    "ユニット編成",
+    "隊伍編成"
+  ],
+  "topicPath.produce.knowHowBookSelect": [
+    "ノウハウブック選択",
+    "選擇訣竅書"
+  ],
+  "topicPath.produce.itemSelect": [
+    "アイテム選択",
+    "選擇道具"
+  ],
+  "topicPath.trueEndTeaching.areaSelect": [
+    "プロデュース選択",
+    "Produce選擇"
+  ],
+  "topicPath.trueEndTeaching.idolSelect": [
+    "アイドル選択",
+    "選擇偶像"
+  ],
+  "topicPath.trueEndTeaching.deckEdit": [
+    "ユニット編成",
+    "隊伍編成"
+  ],
+  "training.skillListTitle": [
+    "習得するサポートスキル",
+    "習得的支援技能"
+  ],
+  "training.startConfirm": [
+    "トレーニング確認",
+    "訓練確認"
+  ],
+  "training.resultTitle": [
+    "トレーニング成功",
+    "訓練成功"
+  ],
+  "training.resultTitleGreat": [
+    "トレーニング大成功",
+    "訓練大成功"
+  ],
+  "training.resultTitleSuper": [
+    "トレーニング超成功",
+    "訓練超成功"
+  ],
+  "training.resultTitleFeatured": [
+    "トレーニング結果",
+    "訓練結果"
+  ],
+  "training.trainingTicketReturn.title": [
+    "トレーニングキャンペーン",
+    "訓練活動"
+  ],
+  "training.invalidRarity2": [
+    "Nのサポートアイドルには使用できません",
+    "無法用於 N 級支援偶像。"
+  ],
+  "training.invalidRarity3": [
+    "R以下のサポートアイドルには使用できません",
+    "無法用於 R 級以下的支援偶像。"
+  ],
+  "training.invalidRarity4": [
+    "SR以下のサポートアイドルには使用できません",
+    "無法用於 SR 級以下的支援偶像。"
+  ],
+  "training.invalidLevel": [
+    "Lv.%{lv}以上のため使用できません",
+    "因為Lv.大於%{lv}所以不能使用"
+  ],
+  "training.normalInvalidBlockText": [
+    "%{name}は\n他のトレーニングチケットと\n一緒に使用することはできません",
+    "%{name}\n不能和其他的訓練券\n一起使用"
+  ],
+  "training.featuredInvalidBlockText": [
+    "他のトレーニングチケットと\n一緒に使用することはできません",
+    "不能和其他的訓練券\n一起使用"
+  ],
+  "training.expireDate": [
+    "使用期限 %{expireDate}まで",
+    "有效期 %{expireDate}止"
+  ],
+  "trueEndTeaching.objectivePopupTitle.season": [
+    "シーズン%{seasonNum}目標",
+    "季度%{seasonNum}的目標"
+  ],
+  "trueEndTeaching.objectivePopupHadukiHint.season2": [
+    "目標をすべて達成したら、次のシーズンを見据えて\nレッスンやお仕事を行いましょう♪",
+    "完成所有目標後，讓我們展望下一個季度\n繼續課程和工作吧♪"
+  ],
+  "trueEndTeaching.objectivePopupHadukiHint.season3": [
+    "目標をすべて達成したら、W.I.N.G.へ向けて\nレッスンやお仕事を行いましょう♪",
+    "完成所有目標後，讓我們朝著W.I.N.G.\n進行課程和工作吧♪"
+  ],
+  "trueEndTeaching.skillGetRecommendTipsTitle": [
+    "振り返りでスキルを習得しましたか？",
+    "已經在技能回顧中學習技能了嗎？"
+  ],
+  "trueEndTeaching.allObjectiveClearedText": [
+    "目標全てクリア",
+    "已完成所有目標"
+  ],
+  "trueEndTeaching.auditionTipsTitle": [
+    "おすすめオーディション",
+    "推薦試鏡"
+  ],
+  "trueEndTeaching.auditionTipsHadukiHintText": [
+    "流行にも注目です〜♪　今週がチャンスですよ〜",
+    "也要留意這週的流行趨勢喔～♪ 現在正是好機會！"
+  ],
+  "trueEndTeaching.openPopup.title": [
+    "W.I.N.G.攻略ミッションコンプリート",
+    "W.I.N.G.攻略任務完成"
+  ],
+  "trueEndTeaching.openPopup.description": [
+    "True End研修はPデスク画面からスタートすることができます",
+    "True End研修可以從P Desk打開"
+  ],
+  "trueEndTeaching.openPopup.tipsText": [
+    "おめでとうございます♪すべてのW.I.N.G.攻略ミッションを\nクリアしましたよ〜\n次はTrue End研修達成に挑戦してみましょう",
+    "恭喜♪所有的W.I.N.G.攻略任務\n都已經完成了\n接下來挑戰True End研修吧"
+  ],
+  "trueEndTeaching.openPopup.teachingText": [
+    "True End研修へ",
+    "前往True End研修"
+  ],
+  "trend.historyText": [
+    "先週%{rank}位",
+    "上週%{rank}位"
+  ],
+  "trend.txtNextFan": [
+    "あと  %{count}人",
+    "還需  %{count}人"
+  ],
+  "tutorial.openingMessage.mes0": [
+    "「アイドル」",
+    "「偶像」"
+  ],
+  "tutorial.openingMessage.mes1": [
+    "それは",
+    "那是"
+  ],
+  "tutorial.openingMessage.mes2": [
+    "女の子達の永遠の憧れ",
+    "女孩子們永恆的嚮往"
+  ],
+  "tutorial.openingMessage.mes3": [
+    "だがアイドルの頂点に立てるのは",
+    "但是能站在偶像之巔的"
+  ],
+  "tutorial.openingMessage.mes4": [
+    "ただ、1組……",
+    "只有，1組……"
+  ],
+  "tutorial.openingMessage.mes6": [
+    "そんなサバイバルな世界に",
+    "現在"
+  ],
+  "tutorial.openingMessage.mes8": [
+    "１人のプロデューサーが",
+    "與1名製作人"
+  ],
+  "tutorial.openingMessage.mes9": [
+    "足を踏み入れる！",
+    "踏入了這個殘酷的世界！"
+  ],
+  "tutorial.dialog.idolChoice.title": [
+    "プロデュースアイドル確認",
+    "確認培育偶像"
+  ],
+  "tutorial.dialog.idolChoice.message": [
+    "%{name}で\nチュートリアルを開始しますか？",
+    "要選擇%{name}\n開始教程嗎？"
+  ],
+  "tutorial.dialog.deckEdit.message": [
+    "編成のチュートリアルを見ますか？",
+    "要學習編成教程嗎？"
+  ],
+  "tutorial.skipPop.message": [
+    "次のチュートリアルまでスキップします\nよろしいですか？",
+    "將跳過下一個教程　　　　　\n　　確認嗎？"
+  ],
+  "tutorial.skipPop.messageSkipAll": [
+    "チュートリアルをすべてスキップします\nよろしいですか？",
+    "確定要跳過全部教程嗎？"
+  ],
+  "tutorial.skipPop.warning1": [
+    "各機能の説明はチュートリアル終了後も",
+    "各功能在教程結束後在"
+  ],
+  "tutorial.skipPop.warning3": [
+    "から確認可能です。",
+    "之中可以確認"
+  ],
+  "tutorial.staffMessage": [
+    "初めにプロデュースするアイドルを選んであげてください♪\nチュートリアル後には他のアイドルもプロデュースできますよ～",
+    "請選擇初次培育的偶像吧♪\n教程結束後也可培育其他偶像哦～"
+  ],
+  "tutorial.unitDescription.1": [
+    "小さな光を宿す少女たちで結成された、新世代のアイドルユニット。\n今はまだかすかな輝きでも、時にぶつかり時に支え合いながら、\n一等星を目指して歩んでいく！",
+    "由蘊涵著微小光芒的少女們結成的新世代偶像組合。\n即使如今還只是微弱的光輝，也會在互相碰撞與支持中，\n朝著一等星前進！"
+  ],
+  "tutorial.unitDescription.2": [
+    "胸に燻る焔を「ウタ」に、孤独な泪を「ネガイ」に変える、\n新世界の革命的アイドルユニット。\nゴシックなドレスを纏い、彼女たちは希望を謳い続ける―。",
+    "將胸中的暗火變為“歌謠”，孤獨的淚水化作“願望”，\n新世界的革命性偶像組合。\n身著哥特之服，她們不斷地歌頌著希望。"
+  ],
+  "tutorial.unitDescription.3": [
+    "個性と個性がぶつかり合う全力系アイドルユニット。\n全身全霊でアイドル道を突き進む彼女達の姿こそ、\"クライマックス\"の証。\nファンもプロデューサーも世界も巻き込んでアイドル界のてっぺんを目指す！！",
+    "個性與個性相互衝擊的全力系偶像組合。\n她們全心全意在偶像之路上突進的身姿，正是“CLIMAX”的證明。\n連同粉絲與製作人與世界都席捲其中，奔往偶像界的頂點！！"
+  ],
+  "tutorial.unitDescription.4": [
+    "ポップでハッピーな3人組アイドルユニット。\nアルストロメリアの花言葉「未来への憧れ」を胸に抱き、\n今日もシアワセなパフォーマンスで会場に笑顔を咲かせます！",
+    "流行又歡快的三人偶像組合。\n懷抱著六出花的花語“對未來的嚮往”，\n今天也要以洋溢著幸福的演出讓笑容在會場綻放！"
+  ],
+  "tutorial.unitDescription.5": [
+    "実在と非実在を行き来するカリスマ的アイドルユニット。\nアイドルというアバターを身に纏い、歌うは真実か、狂気か。\n解き放たれた迷光が、今日も世界を奔る。",
+    "往復於實在與非實在之間，擁有超凡魅力的偶像組合。\n身纏名為偶像的化身，所歌唱的是真實，抑或是瘋狂。\n被解放的迷光，今天也馳騁於世間"
+  ],
+  "tutorial.unitDescription.6": [
+    "幼なじみ４人で結成された、透明感あふれるアイドルユニット\n誰かになる必要なんてない――\n走り出す波を追って、少女たちは碧い風になる",
+    "由四位兒時玩伴結成，充滿透明感的偶像組合\n沒有必要去成為誰——\n追逐著湧動的波浪，少女們化為了清風"
+  ],
+  "trueEndTeachingTipsText.areaSelect.clearedTrueEnd": [
+    "プロデューサーさん、お疲れ様です♪\n初心にかえって研修を受けてみませんか？",
+    "製作人，辛苦了♪\n要不要回頭複習一下，重新參加培訓呢？"
+  ],
+  "trueEndTeachingTipsText.areaSelect.notClearedTrueEnd": [
+    "プロデューサーさん、お疲れ様です♪\nお仕事には慣れてきましたか？\n難関ミッションの達成にはコツが必要なんですよ～",
+    "製作人，辛苦了♪\n工作還習慣嗎？\n碰到難度高的任務，可是有訣竅的喔～"
+  ],
+  "trueEndTeachingTipsText.produceIdolSelect.text1": [
+    "まずはプロデュースするアイドルを選択してください♪",
+    "首先請選擇要培育的偶像吧♪"
+  ],
+  "trueEndTeachingTipsText.produceIdolSelect.text2": [
+    "プロデュースしたアイドルがTrue Endの条件を\n達成すると、ミッションクリアになります♪",
+    "培育的偶像達成True End\n條件後，任務即可完成"
+  ],
+  "trueEndTeachingTipsText.deckEdit.text1": [
+    "特別に%{name}さんのサポートに適したアイドルのみなさんに\nお手伝いしてもらいますね～",
+    "特別適合%{name}的偶像們\n也會來幫忙哦～"
+  ],
+  "trueEndTeachingTipsText.deckEdit.text2": [
+    "便利なアイテムを持ち込んで\nプロデュースに役立ててくださいね～\n今回は特別に2つのアイテムをプレゼントします♪",
+    "攜帶便利的道具\n在Produce中好好利用吧～\n本次特別贈送兩種道具作為禮物♪"
+  ],
+  "trueEndTeachingTipsText.trend": [
+    "流行1位と得意ジャンルが一致していないようですね～\nそんな時は『流行雑誌』を使ってみましょう",
+    "流行1位與擅長的類型似乎不一致了呀～\n這種時候就請使用“流行雜誌”試試吧"
+  ],
+  "trueEndTeachingTipsText.skillBoard": [
+    "おすすめのスキルをご紹介しますね～\n強力なスキルを優先して習得することが\nTrue Endへの近道ですよ♪",
+    "介紹一下推薦的技能吧～\n優先學習強力的技能\n是通往True End的捷徑♪"
+  ],
+  "tv.appearance": [
+    "テレビ出演を果たした。\n",
+    "TV出演最終大獲成功。"
+  ],
+  "tv.appearanceAfter": [
+    "アイドル達の魅力が引き出されたように感じる。",
+    "大家也感受到了偶像們所散發的魅力。"
+  ],
+  "tv.performanceComment": [
+    "今話題のアイドルが登場！圧巻のパフォーマンスを披露！",
+    "目前大熱的偶像登場！帶來精彩絕倫的演出！"
+  ],
+  "twitter.illustrationSelectDialog.title": [
+    "イラスト選択",
+    "插畫選擇"
+  ],
+  "twitter.illustrationSelectDialog.description": [
+    "どちらのイラストを使用しますか？",
+    "要選哪一幅插畫呢？"
+  ],
+  "twitter.illustrationSelectDialog.illustrationType.card": [
+    "私服衣装",
+    "便服"
+  ],
+  "twitter.illustrationSelectDialog.illustrationType.fesCard": [
+    "ライブ衣装",
+    "演出服裝"
+  ],
+  "userOnlyMessagePopup.title": [
+    "専用メッセージ",
+    "專屬消息"
+  ],
+  "workActivityTop.motivationLevel": [
+    "モチベーションボーナス %{motivationLevel}",
+    "幹勁加成 %{motivationLevel}"
+  ],
+  "workActivityTop.createItemTitle": [
+    "お手製差し入れ作成",
+    "製作手作慰勞品"
+  ],
+  "workActivityTop.createItemResultTitle": [
+    "作成結果",
+    "製作結果"
+  ],
+  "workActivityTop.purchaseSlotDescription": [
+    "営業枠を１つ解放します\nよろしいですか？",
+    "要解鎖 1 個通告欄位嗎？"
+  ],
+  "workActivityTop.purchaseBilledOnlyNotice": [
+    "有償フェザージュエルでのみ購入可能",
+    "僅能使用有償羽石購買"
+  ],
+  "workActivityTop.possessedJewelShortMessage": [
+    "所持フェザージュエルが不足しています",
+    "所持羽石不足"
+  ],
+  "workActivityTop.checkUnitDialogTitle": [
+    "営業編成確認",
+    "確認通告陣容"
+  ],
+  "workActivityReady.startDialogTitle": [
+    "営業開始確認",
+    "確認開始通告"
+  ],
+  "workActivityReady.motivationLevel": [
+    "モチベーションボーナス %{motivationLevel}",
+    "幹勁加成 %{motivationLevel}"
+  ],
+  "workActivityReady.motivationBonusDetail": [
+    "獲得経験値とファン数が%{bonusRate}倍",
+    "獲得經驗值與粉絲數%{bonusRate}倍"
+  ],
+  "workActivityReady.motivationBonusNone": [
+    "モチベーションボーナスはありません",
+    "沒有幹勁加成"
+  ],
+  "workActivityReady.selectedBusinessNone": [
+    "未選択",
+    "未選擇"
+  ],
+  "workActivityReady.autoSelectedDialog.title": [
+    "おまかせ編成",
+    "自動編成"
+  ],
+  "workActivityReady.autoSelectedDialog.text": [
+    "おまかせ編成が完了しました",
+    "自動編成完成"
+  ],
+  "workActivityReady.startErrorDialog.confirmationText": [
+    "営業を行うには\n「アイドルの編成」「営業先の選択」が必要です",
+    "請先編組偶像並選擇地點，\n就能開始通告。"
+  ],
+  "workActivityResult.skillListTitle": [
+    "習得したサポートスキル",
+    "已習得的支援技能"
+  ],
+  "workActivityResult.totalFan.idolName": [
+    "【%{name}】累計ファン人数",
+    "【%{name}】累計粉絲人數"
+  ],
+  "individualRanking.heldAt": [
+    "%{time}まで",
+    "%{time}截止"
+  ],
+  "individualRanking.tallyAt": [
+    "%{time}まで",
+    "%{time}截止"
+  ],
+  "individualRanking.rewardAt": [
+    "%{time}から",
+    "%{time}開始"
+  ],
+  "individualRanking.outOfRanking": [
+    "圏外",
+    "榜外"
+  ],
+  "individualRanking.popup.title": [
+    "ランキング報酬",
+    "排行榜報酬"
+  ],
+  "individualRanking.popup.headingBorder": [
+    "順位",
+    "排名"
+  ],
+  "individualRanking.accumulatedPresentListPop.title": [
+    "累計ファン数達成報酬一覧",
+    "累計粉絲數達成報酬一覽"
+  ],
+  "individualRanking.accumulatedPresentGetPopup.title": [
+    "累計ファン数達成報酬",
+    "累計粉絲數達成報酬"
+  ],
+  "individualRanking.accumulatedPresentGetPopup.text": [
+    "以下のアイテムがプレゼントBOXに送られました",
+    "以下道具已經送入禮物盒中"
+  ],
+  "individualRanking.characterRankingOutOfTermPop.title": [
+    "集計期間外",
+    "統計時段外"
+  ],
+  "individualRanking.characterRankingOutOfTermPop.text": [
+    "現在は\n「%{name}」\nのランキング集計期間外です\n\nお休み時間　%{openTime} 〜 %{closeTime}\n\n集計期間外にプロデュースや営業を達成しても\nイベントランキングのファン数には加算されません",
+    "目前是「%{name}」排行榜的休息時間。\n\n休息時間　%{openTime} ～ %{closeTime}\n\n這段期間完成培育或通告所獲得的粉絲，\n不會計入活動排名。"
+  ],
+  "individualRanking.breakTimePop.title": [
+    "お休み時間設定",
+    "休息時間設定"
+  ],
+  "individualRanking.changeBreakTimePop.title": [
+    "お休み時間変更",
+    "休息時間修改"
+  ],
+  "pushNotification.title": [
+    "シャニマス",
+    "偶像大師 閃耀色彩"
+  ],
+  "autoPlay.produceConfirmPop.produceTitle.fan_meeting": [
+    "ファン感謝祭",
+    "粉絲感謝祭"
+  ],
+  "autoPlay.produceFinishConfirmPop.title": [
+    "オートプロデュース終了確認",
+    "自動培育結束確認"
+  ],
+  "downLoad.confirmComment": [
+    "ゲームデータを一括でダウンロードし、端末に保存します\r\rゲーム中の読み込み時間が減るため、より快適にプレイすることができます\r最大約 %{gb} GB のデバイスの空き容量が必要となります",
+    "遊戲數據一次性下載後，遊戲中保存到終端的的讀取時間減少，以便於遊玩更加流暢，至少需要%{gb} GB的空餘容量"
+  ],
+  "common.useItemToReleaseSomething": [
+    "%{itemName}を使用して\r%{releasedThingName}を解放しました",
+    "%{itemName}使用後%{releasedThingName}解鎖了"
+  ],
+  "common.nicknameChangedForRanking.message": [
+    "ランキング上の表示は\r次回集計時に反映されます",
+    "排行榜上的顯示將在下次統計時反映出來"
+  ],
+  "deck.memberShortageNotice": [
+    "アイドルがセットされていないので\rスタートできません",
+    "由於偶像未配置完成無法開始Produce"
+  ],
+  "deck.swapCharacterWarning": [
+    "ユニット内の同一のアイドルが外れてしまいますが\r本当によろしいですか？",
+    "確認要將隊伍內同一偶像排除到隊伍之外嗎？"
+  ],
+  "ending.fesIdolCheckPop.comment": [
+    "フェスアイドルの誕生を行います。\rよろしいですか？",
+    "確認要進行Fes偶像誕生嗎？"
+  ],
+  "ending.fesIdolRewardPop.maxMessage": [
+    "所持枠を超えているものはプレゼント\rボックスに送られました",
+    "超過所持數上限的部分已送入禮物盒中"
+  ],
+  "ending.presidentComment": [
+    "ご苦労だったな\r次回も頑張ってもらうぞ！\r期待しているからな",
+    "辛苦了，下回也請加油！\n畢竟我可是很看好你的啊"
+  ],
+  "extraCampaign.application.notice": [
+    "必ず応募規約をお読みいただき\r内容に同意した上でご応募ください",
+    "請務必閱讀應募規則\n並同意內容後進行應募"
+  ],
+  "extraCampaign.application.receiveTicketsResultDialog.text": [
+    "%{ticketName}を\r%{ticketCount}枚獲得しました",
+    "%{ticketName}\n已獲得%{ticketCount}枚"
+  ],
+  "extraCampaign.application.receiveTicketsErrorDialog.text": [
+    "受取期間が終了しているため\r応募券を受け取れませんでした",
+    "由於應募時段已結束\n已無法再領取應募券"
+  ],
+  "extraCampaign.application.applyResultDialog.comment": [
+    "応募券の使用先設定を保存しました\r\r抽選は応募期間終了時点での内容で処理されます",
+    "應募券使用目標已保存\n\n抽選將由應募結束時的內容進行處理"
+  ],
+  "extraCampaign.application.applyResultDialog.notice": [
+    "応募期間中はいつでも\r何度でも応募先を変更することができます",
+    "應募時段內任意時刻\n可任意更換應募目標"
+  ],
+  "extraCampaign.application.applyErrorDialog.text": [
+    "応募期間が終了しているため\r応募できませんでした",
+    "由於應募時段已結束\n無法應募"
+  ],
+  "evolution.confirm.notice": [
+    "特訓はづきさんが含まれています\r本当によろしいですか？",
+    "包含了特訓葉月　　　　\n　　確認要使用嗎？"
+  ],
+  "evolution.confirm.maxStaffNotice": [
+    "1回以上特訓しているアイドルが選択されています\r特訓を開始した場合、余剰分の特訓回数は消失します",
+    "由於選擇了特訓過1次以上的偶像\n特訓開始之後，多餘的特訓次數將會被捨棄"
+  ],
+  "evolution.confirm.maxStaffNoticeLevel": [
+    "Lv.2以上のサポートアイドルが選択されています\r特訓を開始した場合、余剰分のExpは消失します",
+    "由於選擇了Lv.2以上的偶像\n訓練開始之後，多餘的Exp將會被捨棄"
+  ],
+  "evolution.featuredTrainingResultComment": [
+    "%{name}の\r使用により、レベルが最大になりました",
+    "%{name}\n使用後，已升至最大等級"
+  ],
+  "fes.fesGradeEvaluationReward.comment.newRecord": [
+    "初めてのグレードLv%{gradeId}到達、おめでとうございます\rミッション報酬を忘れずに受け取ってくださいね♪",
+    "恭喜您，首次到達等級Lv%{gradeId}。請不要忘了拿取任務獎勵"
+  ],
+  "fes.fesGradeEvaluationReward.comment.gradeUp": [
+    "グレードアップです\rプロデューサーさん、良い調子ですね♪",
+    "等級晉升成功\n製作人先生，狀態很不錯呢♪"
+  ],
+  "fes.fesGradeEvaluationReward.comment.gradeKeep": [
+    "グレードキープです、今回も頑張りましょう\r私も応援していますね♪",
+    "等級維持，這次也請加油吧\n我也會為你應援的♪"
+  ],
+  "fes.fesGradeEvaluationReward.comment.gradeDown": [
+    "今回はLv%{gradeId}のグレードになります\r引き続き、グレードアップを目指していきましょうね",
+    "本次的等級為Lv%{gradeId}\n接下來，請以等級晉升為目標努力吧"
+  ],
+  "fes.fesGradeRewardPop.gradeReward.description": [
+    "所属グレードは基本的に「フェス流行の更新」と同じタイミングで更新されます。\rグレード更新後、フェス画面にて所属グレード報酬がプレゼントに送られます。\r最新の所属グレード以外の報酬は受け取ることができませんので、ご注意ください。",
+    "所屬等級基本上與「Fes流行」同時更新。\n等級更新後，在Fes界面依所屬等級將報酬送入禮物盒。\n請注意，最新所屬等級以外的報酬無法獲得。"
+  ],
+  "fes.fesGradeRewardPop.missionReward.description": [
+    "初めてLv.2以上の各グレードに昇格した際、特別な報酬を入手できます。\r報酬は「ミッション」からお受け取りください。",
+    "初次Lv.2以上各等級晉升時，能夠獲得特殊報酬。\n請從「任務」處領取報酬。"
+  ],
+  "gameEvent.resumeSpecialCommunicationsDialog.message": [
+    "進行中のシナリオがあります\r再開しますか？",
+    "要繼續正在進行的劇本嗎？"
+  ],
+  "gameEvent.boxGasha.completedComment": [
+    "%{boxName}のアイテムは\rすべて引き終わりました\r次のボックスへ移動してください",
+    "%{boxName}內的道具已全部抽取完畢\n請移動至下一個BOX"
+  ],
+  "idolList.leaveEditModeDialog.text": [
+    "まだ%{editType}は確定していません\r選択状態を解除して移動しますか？",
+    "%{editType}還未確定\n要解除選擇狀態並移動嗎？"
+  ],
+  "gasha.popTicketDesc.quantity": [
+    "消費してガシャを%{quantity}回引きます。\rよろしいですか？",
+    "進行%{quantity}回抽卡。\n確認嗎？"
+  ],
+  "gasha.popJewelDesc": [
+    "フェザージュエルを%{price}個消費して\rガシャを%{quantity}回引きます。\rよろしいですか？",
+    "將使用%{price}個羽石\n進行%{quantity}回抽卡。\n確認嗎？"
+  ],
+  "ideaNote.confirmReplacementPop.description": [
+    "「%{current}」を使用中です。\r「%{selected}」を使用しますか？",
+    "正在使用「%{current}」，\n要用「%{selected}」替換嗎？"
+  ],
+  "ideaNote.confirmReplacementPop.notice2": [
+    "新たに使用するアイデアノートの付加効果は\r次の週から反映されます",
+    "新使用的創想筆記的附加效果\n將在下週反映出來"
+  ],
+  "ideaNote.forceSelectPop.notice": [
+    "新たなアイデアノートに切り替える際\r使用中のアイデアノートは消滅します",
+    "在替換新的創想筆記時\n使用中的創想筆記將會消失"
+  ],
+  "homeDeck.loadAlertPop.comment": [
+    "５人表示を行う場合\r「ホームユニット」および「ホーム画面」での\r描画に負荷がかかります",
+    "顯示5人的情況下\n「主界面隊伍」以及「主界面」的渲染\n將會消耗更多時間"
+  ],
+  "landscapeDialog.text": [
+    "このゲームは画面を横向きにして\rお楽しみください。",
+    "本遊戲適宜採用橫向畫面遊玩"
+  ],
+  "loginBonus.clerkComment.totalBonus": [
+    "今日はプロデューサー就任%{totalLoginDays}日記念ですね！\rこれはみんなからのお祝いです！受け取ってください！",
+    "今天是製作人就任%{totalLoginDays}天紀念日！\n這是來自大家的祝福！請收下吧！"
+  ],
+  "loginBonus.christmasClerkComment.greeting": [
+    "プロデューサーさん、メリークリスマス！\rこちらは今日のログインボーナスですよ",
+    "製作人，聖誕快樂！\n這是今天的登入獎勵哦"
+  ],
+  "loginBonus.christmasClerkComment.totalBonus": [
+    "今日はプロデューサー就任%{totalLoginDays}日記念ですね！\rこれはみんなからのお祝いです！受け取ってください！",
+    "今天是製作人就任%{totalLoginDays}天紀念日！\n這是大家的祝福！請收下吧！"
+  ],
+  "exSkill.notSelectedSlot": [
+    "Exスキル枠を\r選択してください",
+    "請選擇Ex技能框"
+  ],
+  "mission.receiveAllConfirm.text": [
+    "ミッション報酬を新しいものから\r100件まで受け取ります。\rよろしいですか？",
+    "從最新的任務報酬開始至多領取100件。\n確認嗎？"
+  ],
+  "idolDetail.tradeConfirmDialog.comment.default": [
+    "このフェスアイドルとはお別れすることになります。\r 移籍を確定してよろしいですか？",
+    "即將與該Fes偶像分別。\n確認進行移籍嗎？"
+  ],
+  "idolDetail.tradeConfirmDialog.comment.fesUnitMember": [
+    "ユニットにセット中のアイドルとお別れすることになります。\r移籍を行うと、自動的にユニットから外れます。\r移籍を確定してもよろしいですか？",
+    "即將與處在隊伍中的該偶像分別。\n移籍之後將自動從隊伍中離開。\n確認進行移籍嗎？"
+  ],
+  "idolDetail.trueEndDialog.condition": [
+    "・ファン数50万人達成\r・W.I.N.G.優勝",
+    "・偶像等級A達成\n・W.I.N.G.優勝"
+  ],
+  "idolDetail.tradeMemorialPieceDialog.comment": [
+    "このアイドルとはお別れすることになります。\r変換を確定してよろしいですか？",
+    "即將與該偶像分別。確定進行兌換嗎？"
+  ],
+  "idolDetail.receiveMemorialPieceDialog.comment": [
+    "%{idolType}\r%{idolName}\rを変換して%{pieceName}を受け取りました",
+    "%{idolType}%{idolName}兌換後獲得了%{pieceName}"
+  ],
+  "item.itemConfirm.effect": [
+    "以下のアイテムを使用して\r%{valueName}を回復しますか？",
+    "要使用以下道具恢復%{valueName}嗎？"
+  ],
+  "item.itemResult.effect": [
+    "%{itemName}を\r使用して%{valueName}を%{gainValue}回復しました",
+    "%{itemName}使用後%{valueName}已恢復%{gainValue}"
+  ],
+  "item.maxFesTicket": [
+    "回復後の参加権がMAXを超えるため、\rこれ以上回復できません。",
+    "參加權已滿，無法繼續恢復"
+  ],
+  "item.evolutionNotice": [
+    "アイドルやアイドルピース、他の特訓はづきさんと\r一緒に使うことはできません",
+    "偶像與其他特訓葉月無法一同使用"
+  ],
+  "item.evolutionNotice2": [
+    "すでに1回以上特訓しているアイドルに使用した場合\r余剰分の特訓回数は消失します",
+    "對特訓過1次以上的偶像使用的情況下\n多餘的特訓次數將會被捨棄"
+  ],
+  "item.evolutionNoticeLevel": [
+    "すでにLv.2以上トレーニングしているアイドルに使用した場合\r余剰分のExpは消失します",
+    "對訓練至Lv.2以上的偶像使用的情況下\n多餘的Exp將會被捨棄"
+  ],
+  "item.commuReleaseItem.giveItemToCharacterConfirmation": [
+    "%{characterName}に\r以下のアイテムを使用しますか？",
+    "要對%{characterName}\n使用以下道具嗎？"
+  ],
+  "present.main.notice": [
+    "期限が切れたプレゼントは自動的に削除されます。\rまた、一度に受け取れるプレゼントは100件までです。",
+    "到期的禮物將被自動刪除。\n一次最多可領取100件禮物。"
+  ],
+  "present.receiveAllConfirm.text": [
+    "プレゼントを新しいものから\r100件まで受け取ります。\rよろしいですか？",
+    "從最新的禮物開始最多領取100件。\n確認嗎？"
+  ],
+  "releasedCommentsPop.message": [
+    "を解放しました\r\rホーム画面にて聞くことができます\rアイドルアルバムで再生のON/OFFが可能です",
+    "已解鎖\n\n可在主界面聽取\n偶像相簿中的播放ON/OFF也已解鎖"
+  ],
+  "produceItemPreparation.itemList.tips": [
+    "プロデュースアイテムは、\r2つまで持っていくことができますよ〜",
+    "Produce道具最多可以攜帶兩個"
+  ],
+  "produceItemPreparation.sameEffectType": [
+    "同じ効果のプロデュースアイテムを複数持ち込む\rことはできません",
+    "無法攜帶複數同效果的Produce道具"
+  ],
+  "produceTop.ideaNoteAlertPop.message.default": [
+    "アイデアノートが設定されていません。\r新たなアイデアノートを設定しますか？",
+    "創想筆記未設定。\n要設定新的創想筆記嗎？"
+  ],
+  "produceTop.ideaNoteAlertPop.message.complete": [
+    "アイデアノートをコンプリートしました。\r新たなアイデアノートを設定しますか？",
+    "創想筆記已完成。\n要設定新的創想筆記嗎？"
+  ],
+  "produceCostume.requirements": [
+    "を\r最大まで特訓する",
+    "特訓至最終階段"
+  ],
+  "produceSeasonResult.ideaNote.emptyNotice": [
+    "獲得できるアイデアノートが\rありません",
+    "沒有可獲得的創想筆記"
+  ],
+  "profile.birthdayEditDialog.description": [
+    "誕生日を設定すると\rアイドルから誕生日を祝ってもらえます",
+    "設定生日後\n可以收到偶像的祝賀"
+  ],
+  "profile.birthdayEditInvalidParamterDialog.description": [
+    "日付の入力が不正です\r正しい日付を入力してください",
+    "日期輸入錯誤\n請輸入正確的日期"
+  ],
+  "shop.trade.tradeConfirmation.message": [
+    "以下のアイテムと\r「%{title}」を交換しますか？",
+    "要使用以下道具\n兌換「%{title}」嗎？"
+  ],
+  "shop.trade.tradeConfirmation.shortageMessage": [
+    "「%{title}」の\r交換に必要なアイテムが不足しています",
+    "兌換「%{title}」\n所需的道具不足"
+  ],
+  "raidReward.receiveAllConfirm.text": [
+    "報酬を新しいものから\r100件まで受け取ります。\rよろしいですか？",
+    "從最新的報酬開始\n至多領取100件。\n確認領取嗎？"
+  ],
+  "recycleShop.purchaseResult.twoLinesMessage": [
+    "%{title}を\r交換しました",
+    "%{title}\n已兌換"
+  ],
+  "skillBord.acquiredMessage": [
+    "既に習得済みのスキルです。\r\n\r\nスキルポイントを消費せず、\r\nパネルの解放のみを行います。",
+    "已習得的技能。\n\n不消耗技能點，\n僅解鎖技能盤。"
+  ],
+  "skinDetail.plainOnlyNotice": [
+    "衣装変更対象は私服衣装のみとなり、\rライブ衣装は変更されません。",
+    "這次只會更換便服，演出服裝會維持原樣。"
+  ],
+  "skinDetail.concertOnlyNotice": [
+    "衣装変更対象はライブ衣装のみとなり、\r私服衣装は変更されません。",
+    "這次只會更換演出服裝，便服會維持原樣。"
+  ],
+  "training.trainingTicketReturn.message": [
+    "%{type}ボーナスの余剰Exp分を\rブロンズトレーニングチケットに変換して\rプレゼントに送りました",
+    "%{type}加成獎勵的剩餘Exp\n已兌換成青銅訓練券\n並送入禮物盒中"
+  ],
+  "training.confirm.comment": [
+    "以下のチケットを使って、\rアイドルをトレーニングしますか？",
+    "要使用以下的券 　　\n　　　　 來訓練偶像嗎？"
+  ]
+}

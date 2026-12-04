@@ -1,0 +1,369 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+
+const script = fs.readFileSync(path.join(__dirname,
+  'ShinyColors-enza-userscript-Traditional-Mandarin.user.js'), 'utf8');
+
+test('一般與偶像祭任務保留門檻數字，並統一上游繁簡譯文', () => {
+  const convert = vm.runInNewContext(section('const S_CHARS','const typingLines')
+    + section('const missingTranslations','// 排序選項')
+    + section('const trainingTickets','const TW_FONT_FAMILY') + '\ns2t');
+  for (const [input,expected] of [
+    ['进行营业','參加通告'],['進行50次營業','參加 50 次通告'],
+    ['进行10次营业','參加 10 次通告'],['進行15次Fes','參加 15 次偶像祭'],
+    ['グレードフェスまたは参加3次Fes彩排','參加分級賽或偶像祭彩排，共 3 次'],
+    ['参加Fes彩排并达成1次Link Appeal','在偶像祭彩排中使出 1 次連結表現'],
+    ['參加HARD以上的Fes彩排並達成1次「Perfect Live」','在 HARD 或以上難度的偶像祭彩排中達成 1 次「完美演出」'],
+    ['参加VERYHARD的Fes彩排并取得3次第1位','在 VERY HARD 難度的偶像祭彩排中取得第 1 名，共 3 次'],
+    ['プチセレクションチケット\n[1/2]','迷你自選券\n[1/2]'],
+    ['FesP x1000','偶像祭點數 x1000'],
+    ['参加排位Fes累计获得10个星星','在分級賽中累計獲得 10 顆星'],
+    ['參加排位Fes累計獲得75個星星','在分級賽中累計獲得 75 顆星']
+  ]) assert.equal(convert(input),expected);
+});
+
+test('對戰商店僅重畫上方標籤，保留下半部點數列', () => {
+  const copies = [];
+  const captions = [];
+  const ctx = {save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(...args){ copies.push(args); },measureText(){ return {width:30}; },
+    fillText(text){ captions.push(text); }};
+  const document = {createElement:()=>({getContext:()=>ctx})};
+  const cache = {};
+  const Texture = {fromCanvas:canvas=>canvas,addToCache(texture,id){cache[id]=texture;}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + '\ninstallButtonFrames(pixi)', {document,TW_FONT_FAMILY:'sans-serif',pixi:{Texture,utils:{TextureCache:cache}}});
+  const frame = {x:0,y:0,width:100,height:80};
+  Texture.addToCache({frame,orig:frame,baseTexture:{source:{}}},'joint_fes_shop_button.png');
+  assert.deepEqual(captions,['商店']);
+  assert.equal(copies.length,2);
+  const [, , , , , , y, , height] = copies[1];
+  assert.ok(y + height <= frame.height * .55);
+});
+test('舞台模式卡重畫兩處文字，保留獨立的角色、體力及鎖定圖層', () => {
+  const frame = {x:0,y:0,width:480,height:340};
+  const original = {frame,orig:frame,baseTexture:{source:{}}};
+  const cache = {'poker_produce_button_base.png':original,'poker_top_closed_time_display_base.png':original};
+  const writes = [], labels = [];
+  const ctx = {save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(...args){writes.push(args)},measureText(){return {width:90}},strokeText(){},
+    fillText(text){labels.push(text)}};
+  const Texture = {fromCanvas:canvas=>canvas,addToCache(texture,key){cache[key]=texture}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + '\ninstallButtonFrames(pixi)',{document:{createElement:()=>({getContext:()=>ctx})},
+    pixi:{Texture,utils:{TextureCache:cache}},TW_FONT_FAMILY:'sans-serif'});
+  Texture.addToCache(original,'poker_fes_button_base.png');
+  assert.deepEqual(labels,['偶像培育','培育舞台偶像','舞台演出','與舞台偶像一起挑戰更高排名']);
+  assert.equal(cache['poker_top_closed_time_display_base.png'],original);
+  for (const [, , , , , , y, , height] of writes.filter(args=>args[0]!==original.baseTexture.source)) {
+    const gaugeY = frame.height/2+71;
+    assert.ok(y+height < gaugeY || y > gaugeY+30);
+  }
+});
+
+function section(start, end) {
+  const from = script.indexOf(start);
+  const to = script.indexOf(end, from);
+  assert.ok(from >= 0 && to > from);
+  return script.slice(from, to);
+}
+
+test('服裝卡名在清單與解鎖詳情採用同一譯名，重畫時可依原文命中快取', () => {
+  const {convert, cache} = vm.runInNewContext(section('const S_CHARS','const typingLines')
+    + section('const missingTranslations','// 排序選項')
+    + section('const trainingTickets','const TW_FONT_FAMILY')
+    + '\n({convert:s2t,cache:s2tCache})');
+  const title = '【メイドインナツハ】';
+  assert.equal(convert(title), '【夏葉製造】');
+  for (const suffix of [' 有栖川 夏葉', ' 有栖川 夏葉\n特訓至最終階段']) {
+    const original = title + suffix;
+    assert.equal(convert(original), '【夏葉製造】' + suffix);
+    assert.equal(cache.get(original), '【夏葉製造】' + suffix);
+  }
+  assert.equal(convert('【cheer+】有栖川 夏葉'), '【cheer+】有栖川 夏葉');
+  assert.equal(convert('【永遠の方程式】風野 灯織'), '【永恆的方程式】風野 燈織');
+  assert.equal(convert('【夜になって】\n斑鳩 ルカ'),'【入夜後】\n斑鳩 路加');
+  assert.equal(convert('2024年5月開催のシナリオイベント\n「THE（CoMETIK）EPISODE」の\nイベント報酬S-SSRアイドルです'),
+    '2024 年 5 月劇情活動「THE（CoMETIK）EPISODE」\n可獲得的 SSR 支援偶像。');
+});
+
+test('通告獎勵清單保留每種道具的數量、稀有度及團體名稱', () => {
+  const convert = vm.runInNewContext(section('const S_CHARS','const typingLines')
+    + section('const missingTranslations','// 排序選項')
+    + section('const trainingTickets','const TW_FONT_FAMILY') + '\ns2t');
+  for (const [input,expected] of [
+    ['秘密のメモ帳 x10','秘密筆記本 x10'],
+    ['こんがりモーニングコミュパン x1','香烤晨間交流吐司 x1'],
+    ['SSR or SR確定ガシャチケット x2','SSR 或 SR 必得轉蛋券 x2'],
+    ['イルミネーションスターズ　營業稱號 x1','illumination STARS 通告稱號 x1'],
+    ['283プロのキーホルダー ×１','283 事務所 鑰匙圈 ×１'],
+    ['羽石 x300','羽翼寶石 x300'],['はづきさんシール×10','葉月貼紙×10'],
+    ['x10','x10'],['Lv.2','Lv.2']
+  ]) assert.equal(convert(input),expected);
+});
+
+test('支援卡技能保留倍率、回合數、技能階級及雙屬性', () => {
+  const convert = vm.runInNewContext(section('const S_CHARS','const typingLines')
+    + section('const missingTranslations','// 排序選項')
+    + section('const trainingTickets','const TW_FONT_FAMILY') + '\ns2t');
+  for (const [input,expected] of [
+    ['Vocal2.8倍Appeal/\nVocal30%UP[4回合]','2.8 倍歌唱表現/\n歌唱提升 30%（持續 4 回合）'],
+    ['Dance＆Visual最大1.5～3倍アピール','最高 1.5～3 倍舞蹈與視覺表現'],
+    ['ボーカルアピールⅣ＋＋＋','歌唱表現 Ⅳ＋＋＋'],
+    ['Produce開始時羈絆＋25','開始培育時，羈絆增加 25']
+  ]) assert.equal(convert(input),expected);
+});
+
+test('首頁劇情載入後使用審定的對白與選項，保留分支及預覽譯文', async () => {
+  const file = 'mypage_communications/490102501.json';
+  const scenario = {load:async()=>[{select:'左を食べる',nextLabel:'1'},
+    {text:'──では、\r\n次へ',voice:'v1'},{text:'未知の台詞'}]};
+  const preview = new Map();
+  const ctx = {location:{pathname:'/home'}, T:{}, Wa:{preview}, Ja:true,
+    Oa:async()=>scenario, Ua(){}, ls:new Map(), ps:async()=>new Map(),
+    ei:async tracks=>{for (const r of tracks) r[r.select?'select':'text']='上游譯文'},
+    qa:tracks=>{for (const r of tracks) r[r.select?'select':'text']='預覽譯文'},
+    fillStoryGaps:async()=>{}, Ia:async()=>{}, J:error=>{throw error},
+    missingTranslations:new Map([['左を食べる','吃左邊的蛋糕'],['──では、\n次へ','──那就繼續吧。']])};
+  await vm.runInNewContext(section('const typingLines','const phraseTranslations')
+    +'\nconst '+section('Ga=async()=>{const e=await Oa("SCENARIO")',';let Ka,Va')+';Ga()',ctx);
+  assert.deepEqual(await scenario.load('/assets/json/'+file),[{select:'吃左邊的蛋糕',nextLabel:'1'},
+    {text:'──那就繼續吧。',voice:'v1'},{text:'上游譯文'}]);
+  preview.set(file,new Map());
+  assert.equal((await scenario.load('/assets/json/'+file))[0].select,'預覽譯文');
+});
+
+test('舞台技能圖框首次載入便使用圖集對應的繁中標籤', () => {
+  const cache={},labels=[];
+  const ctx={save(){},restore(){},beginPath(){},rect(){},roundRect(){},clip(){},translate(){},drawImage(){},
+    measureText(){return {width:30}},fillText(text){labels.push(text)}};
+  const Texture={fromCanvas:canvas=>canvas,addToCache(texture,id){cache[id]=texture}};
+  class Spritesheet {
+    _parseComplete(callback) { return callback(this.textures); }
+  }
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')+'\ninstallButtonFrames(pixi)',
+    {pixi:{Texture,Spritesheet,utils:{TextureCache:cache}},document:{createElement:()=>({getContext:()=>ctx})},TW_FONT_FAMILY:'sans-serif'});
+  const frame={x:1,y:1,width:64,height:22},texture={orig:frame,frame,baseTexture:{source:{}}};
+  for(const key of ['add_multiplier','multiply_base_multiplier','double_card','money','unknown']){
+    Texture.addToCache(texture,'card_effect_label_'+key+'.png');
+  }
+  assert.deepEqual(labels,['＋靈感','×靈感','雙重卡','經驗']);
+  assert.equal(cache['card_effect_label_unknown.png'],texture);
+  const sheet=new Spritesheet();
+  const badge='card_effect_label_add_multiplier.png',other='untranslated.png';
+  sheet._frameKeys=[badge,other];
+  sheet.textures={[badge]:{...texture},[other]:texture};
+  Texture.addToCache(sheet.textures[badge],badge);
+  const parsed=sheet._parseComplete(frames=>frames);
+  assert.equal(parsed[badge],cache[badge]);
+  assert.notEqual(parsed[badge],texture);
+  assert.equal(parsed[other],texture);
+});
+
+test('首頁劇情重排換行時優先使用該場景的語氣，其餘台詞沿用共用譯文', () => {
+  const src='あいにく、今は────……持っていないんだ';
+  const track={text:src};
+  const common={text:'遠くで\r\n鳴っている'};
+  const context={T:{},Wa:{preview:new Map()},missingTranslations:new Map([
+    [src,'共用說法'],['遠くで鳴っている','遠處傳來聲響。']
+  ])};
+  const review=vm.runInNewContext(section('const typingLines','const phraseTranslations')+'\nreviewedStoryFields',context);
+  const fields=review([track,common],'/assets/json/mypage_communications/490160001.json');
+  assert.equal(fields[0][2],'真不巧，我現在──\n……手邊沒有餅乾。');
+  assert.equal(fields[1][2],'遠處傳來聲響。');
+  assert.equal(review([track],'/assets/json/mypage_communications/490160002.json')[0][2],'共用說法');
+});
+
+test('對白晚載入或新增歧義時，重畫同一句仍依目前詞庫取值', () => {
+  const upstream=new Map([['また\n明日','明天見。']]);
+  const context={xi:upstream,missingTranslations:new Map(),Si:new Map()};
+  const find=vm.runInNewContext(section('const typingLines','const phraseTranslations')+'\nfindDialogue',context);
+  assert.equal(find('こんにちは\r\n！'),undefined);
+  upstream.set('こんにちは！','你好！');
+  assert.equal(find('こんにちは\r\n！'),'你好！');
+  upstream.set('こんにちは\n！','午安！');
+  assert.equal(find('こんにちは\r\n！'),undefined);
+  context.Si=new Map([['こんにちは！','哈囉！']]);
+  assert.equal(find('こんにちは\r\n！'),'哈囉！');
+});
+
+test('首頁真乃台詞在逐字動畫及靜態文字中，都能跨換行格式取得同一譯文', () => {
+  const lines = require('./story_tw.json');
+  const source = Object.keys(lines).find(line=>line.startsWith('プロデューサーさんと一緒に過ごす'));
+  const context = {missingTranslations:new Map(Object.entries(lines)),xi:new Map(),Si:new Map(),
+    performance:{now:()=>0},s2t:text=>text,Ai:(text,table)=>table.get(text)||text};
+  context.xi.set('ほわぁ！\\n夢みたい！','哇！像做夢一樣！');
+  const render = vm.runInNewContext(section('const typingLines','const phraseTranslations')
+    + '\ntranslateRenderedText',context);
+  for (const separator of ['', '\r\n', '\\n']) {
+    const input = source.split('\n').join(separator);
+    assert.equal(render(input,true),lines[source]);
+    assert.equal(render(input,false),lines[source]);
+    const displayed = input.replace('出会えて','出會えて');
+    assert.equal(render(displayed,true),lines[source]);
+    assert.equal(render(displayed,false),lines[source]);
+  }
+  context.Si.set('おはようございます','早安');
+  assert.equal(render('おはようございます',true),'早安');
+  assert.equal(render('ほわぁ！夢みたい！',false),'哇！像做夢一樣！');
+});
+
+test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', () => {
+  const context = {location:{pathname:'/283StageHome'}, xi:new Map(), Si:new Map(),
+    missingTranslations:new Map(), performance:{now:()=>0}, s2t:text=>text, Ai:text=>text};
+  const render = vm.runInNewContext(section('const typingLines','const phraseTranslations')
+    + '\ntranslateRenderedText',context);
+  assert.equal(render('何も　遺せない',true),'什麼也留不下。');
+  assert.equal(render('モノローグ②'),'獨白②');
+  assert.equal(render('フルハウス　センス+1.6'),'葫蘆的靈感 +1.6');
+  assert.equal(render('ワンペア センス＋2'),'一對的靈感 +2');
+  context.location.pathname = '/283StageProduceReady';
+  assert.equal(render('すべての心得が裏向きになり\nシャッフルされる'),'將所有心得翻至背面，再打亂順序。');
+  assert.equal(render('ステージ'),'舞台');
+  assert.equal(render('チャージ：フルハウスを7回確定する\n確定時、センス＋6'),'充能：打出葫蘆 7 次\n確認牌型時，靈感 +6');
+  assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、経験250獲得'),'充能：打出一對 11 次\n發動時，獲得 250 點經驗');
+  assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、メンタル40回復'),'充能：打出一對 11 次\n發動時，恢復 40 點精神');
+  assert.equal(render('[条件:フルハウスを累計7回確定]フルハウス　センス+4.8'),'【條件】累計打出葫蘆 7 次\n葫蘆的靈感 +4.8');
+  const tutorial = 'シーズン中のステージ効果を選択できますよ～\r\n編成したユニットに有利な効果を選びましょう～';
+  assert.equal(render(tutorial,true),'可以選擇這一季的舞台效果喔～\n挑個適合目前隊伍的效果吧～');
+  context.location.pathname = '/home';
+  assert.equal(render('私は',true),'私は');
+});
+
+test('舞台獨白從劇情檔取得譯文，保留語音指令及其他場景的短句', async () => {
+  const source = '砂は　両の手から　容易く零れてしまう';
+  const scenario = {load:async()=>[{speaker:'なみ',text:source,voice:'voice-1'},
+    {command:'fadeOut',duration:300},{text:'はい'}]};
+  const context = {location:{pathname:'/album'},T:{},Wa:{preview:new Map()},Ja:true,
+    Oa:async()=>scenario,Ua(){},ls:new Map(),ps:async()=>new Map(),
+    ei:async()=>{},Ia:async()=>{},missingTranslations:new Map(),J:e=>{throw e}};
+  await vm.runInNewContext(section('const typingLines','const phraseTranslations')
+    +'\nconst '+section('Ga=async()=>{const e=await Oa("SCENARIO")',';let Ka,Va')+';Ga()',context);
+  const load=id=>scenario.load('/assets/json/produce_events/'+id+'.json');
+  const lines=await load('3000000103');
+  assert.deepEqual(lines,[{speaker:'なみ',text:'雙手捧著的沙，輕易便從指縫間流走，',voice:'voice-1'},
+    {command:'fadeOut',duration:300},{text:'はい'}]);
+  assert.equal((await load('3000000105'))[2].text,'嗯。');
+  assert.equal((await load('unrelated'))[0].text,source);
+});
+
+test('首頁在載入前後註冊的圖框都保留原尺寸、圖示和繁中標籤', () => {
+  const frame = {width:80,height:84};
+  const original = {orig:frame,frame,baseTexture:{source:{}}};
+  const cache = {'common_menu_notice_button.png':original};
+  const draws = [];
+  const captions = [];
+  const ctx = {save(){},beginPath(){},rect(){},clip(){},translate(){},restore(){},
+    drawImage(image){draws.push(image)},measureText(){return {width:200}},fillText(text){
+      assert.equal(arguments.length,3);
+      assert.ok(parseFloat(this.font)<20);
+      assert.match(this.font,/px "SCZH Huninn", sans-serif$/);
+      captions.push(text);
+    }};
+  const Texture = {fromCanvas:canvas=>canvas, addToCache(texture,id){cache[id]=texture}};
+  const document = {createElement:()=>({getContext:()=>ctx})};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + '\ninstallButtonFrames(pixi)', {document,TW_FONT_FAMILY:'"SCZH Huninn", sans-serif',
+      pixi:{Texture,utils:{TextureCache:cache}}});
+  Texture.addToCache(original,'common_menu_idol_button.png');
+  Texture.addToCache(original,'unrelated.png');
+  assert.equal(cache['unrelated.png'],original);
+  assert.deepEqual(captions,['公告','偶像']);
+  assert.deepEqual(draws,[original.baseTexture.source,cache['common_menu_notice_button.png'],
+    original.baseTexture.source,cache['common_menu_idol_button.png']]);
+  for (const id of ['common_menu_notice_button.png','common_menu_idol_button.png']) {
+    assert.equal(cache[id].width,frame.width);
+    assert.equal(cache[id].height,frame.height);
+  }
+});
+
+test('尺寸不符時保留原圖，重入後並行請求共用成功的譯圖', async () => {
+  const url = '/data/image/idol_list_parts.png?v=3b7e04d';
+  let attempts = 0;
+  const translate = vm.runInNewContext(section('const translatedAtlases','async function renderTranslatedAtlas')
+    + '\ntranslateCommonButtons', {URL,document:{baseURI:'https://example.test/'},
+    renderTranslatedAtlas:async()=> (++attempts === 1 ? undefined : 'data:image/png,translated')});
+  const first = {url};
+  await translate(first);
+  assert.equal(first.url,url);
+  const batch = Array.from({length:50},()=>({url}));
+  await Promise.all(batch.map(translate));
+  const again = {url};
+  await translate(again);
+  assert.equal(attempts,2);
+  assert.ok(batch.every(resource=>resource.url === again.url));
+  assert.equal(again.url,'data:image/png,translated');
+});
+
+test('賽季開場四字以相同字級對齊，季數保留獨立動畫', () => {
+  const glyphs=[];
+  const cache={};
+  const Texture={fromCanvas:canvas=>canvas,addToCache(texture,id){cache[id]=texture}};
+  const anchors=[327,327,318,328];
+  const frames=[[112,122],[128,55],[118,139],[110,116]];
+  const document={createElement(){
+    const ctx={measureText:()=>({width:88}),strokeText(){},
+      fillText(text,x,y){glyphs.push([text,this.font,x,y])}};
+    return {getContext:()=>ctx};
+  }};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')+'\ninstallButtonFrames(pixi)',
+    {pixi:{Texture,utils:{TextureCache:cache}},document,TW_FONT_FAMILY:'粉圓'});
+  frames.forEach(([width,height],index)=>{
+    const id='season_effect_text_'+(index+1)+'.png';
+    Texture.addToCache({orig:{width,height}},id);
+    const canvas=cache[id];
+    assert.equal(glyphs[index][3]+anchors[index]-canvas.height/2,327);
+    assert.deepEqual(glyphs[index].slice(0,3),['舞台賽季'[index],'88px 粉圓',canvas.width/2]);
+  });
+  const number={orig:{width:48,height:93}};
+  Texture.addToCache(number,'season_effect_number_1.png');
+  assert.equal(cache['season_effect_number_1.png'],number);
+});
+
+test('通告長短標籤使用相同字級、正常字重和左右留白', () => {
+  const samples = [];
+  const ctx = {save(){},beginPath(){},rect(){},clip(){},translate(){},restore(){},drawImage(){},
+    measureText(text){return {width:parseFloat(this.font)*text.length}},
+    fillText(text,x,y){assert.equal(arguments.length,3); samples.push({text,font:this.font,x,y})}};
+  const frame = {width:148,height:68};
+  const original = {orig:frame,frame,baseTexture:{source:{}}};
+  const Texture = {fromCanvas:c=>c,addToCache(){}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + '\ninstallButtonFrames(pixi)',{document:{createElement:()=>({getContext:()=>ctx})},
+    TW_FONT_FAMILY:'"SCZH Huninn", sans-serif',pixi:{Texture,utils:{TextureCache:{}}}});
+  for (const id of ['business_select_button.png','user_business_unlock_button.png','all_finish_button.png']) {
+    Texture.addToCache(original,id);
+  }
+  assert.deepEqual(samples.map(s=>s.text),['選擇通告地點','解鎖通告欄位','批次完成']);
+  assert.equal(new Set(samples.map(s=>s.font)).size,1);
+  for (const sample of samples) {
+    assert.match(sample.font,/^[\d.]+px "SCZH Huninn"/);
+    assert.ok(parseFloat(sample.font)*sample.text.length <= frame.width*.82);
+    assert.equal(sample.x,frame.width/2);
+    assert.equal(sample.y,frame.height/2);
+  }
+});
+
+test('通告評級翻譯只覆蓋原字，留下左側圖示和右側音符', () => {
+  const draws=[], labels=[];
+  const ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(...args){draws.push(args)},measureText(){return {width:64}},
+    fillText(label){labels.push(label)}};
+  const canvas={getContext:()=>ctx};
+  const Texture={fromCanvas:c=>c,addToCache(){}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    +'\ninstallButtonFrames(pixi)',{document:{createElement:()=>canvas},TW_FONT_FAMILY:'sans-serif',
+    pixi:{Texture,utils:{TextureCache:{}}}});
+  const frame={x:645,y:981,width:374,height:190};
+  Texture.addToCache({orig:frame,frame,baseTexture:{source:{}}},'level_base.png');
+  assert.deepEqual(labels,['經驗值','道具','粉絲數','EX 技能']);
+  const strokes=draws.filter(([source])=>source===canvas);
+  assert.equal(strokes.length,4);
+  for(const [,sx,,,,x,,width] of strokes){
+    assert.equal(sx,178);
+    assert.ok(x>=48 && x+width<=180);
+  }
+});

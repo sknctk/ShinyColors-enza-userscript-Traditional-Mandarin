@@ -40,8 +40,8 @@
 - 安裝後無需其他設定，腳本會自動讀取並套用。
 
 ### 步驟 3：安裝腳本
-1. 打開 Tampermonkey 的「新增腳本」頁面。
-2. 複製本專案中的 `ShinyColors-enza-userscript-Traditional-Mandarin.user.js` 全部內容並貼上儲存。
+1. 在已啟用 Tampermonkey 的瀏覽器開啟 [sknctk 版繁中腳本](https://raw.githubusercontent.com/sknctk/ShinyColors-enza-userscript-Traditional-Mandarin/main/ShinyColors-enza-userscript-Traditional-Mandarin.user.js)。
+2. 確認版本後按「安裝」或「更新」。後續更新由此 fork 提供。
 3. 進入 [偶像大師 Shiny Colors enza 平台](https://shinycolors.enza.fun/) 即可開始遊玩。
 
 ---

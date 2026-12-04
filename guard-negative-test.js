@@ -25,7 +25,7 @@ const BUILDER = 'builder.js';
 function resetSandbox() {
   fs.rmSync(SANDBOX, { recursive: true, force: true });
   fs.mkdirSync(SANDBOX, { recursive: true });
-  for (const f of [DICT, USERJS, BUILDER]) {
+  for (const f of [DICT, USERJS, BUILDER, 'phrase_tw.json', 'phrase_fallback_tw.json', 'story_tw.json', 'story_scenes_tw.json', 'common_tw.json']) {
     fs.copyFileSync(path.join(REPO, f), path.join(SANDBOX, f));
   }
 }
@@ -44,9 +44,15 @@ const writeDict = d => fs.writeFileSync(dictPath(), JSON.stringify(d), 'utf8');
 
 const cases = [
   {
-    name: 'A. 基準組（未注入任何錯誤）',
+    name: 'A. 基準組與重複建置的逐位元組一致性',
     expect: 0,
     mutate: () => {},
+    verify: () => {
+      const target = path.join(SANDBOX, USERJS);
+      const first = fs.readFileSync(target);
+      const second = runBuilder();
+      return second.code === 0 && first.equals(fs.readFileSync(target));
+    },
   },
   {
     name: 'B. sChars 與 tChars 長度不一致（平行陣列錯位，b4d5be1 的真實事故形態）',
@@ -80,6 +86,16 @@ const cases = [
       fs.writeFileSync(p, fs.readFileSync(p, 'utf8').split('Wi=async()=>').join('WiRenamed=async()=>'), 'utf8');
     },
   },
+  {
+    name: 'F. 顯示中的翻譯提示會攔截點擊時，建置必須失敗',
+    expect: 1,
+    mutate: () => {
+      const p = path.join(SANDBOX, USERJS);
+      const source = fs.readFileSync(p, 'utf8');
+      fs.writeFileSync(p, source.replace('#sczh-aitrans-hint {\\n    pointer-events: none;',
+        '#sczh-aitrans-hint {\\n    pointer-events: auto;'));
+    },
+  },
 ];
 
 let fail = 0;
@@ -87,7 +103,7 @@ for (const c of cases) {
   resetSandbox();
   c.mutate();
   const r = runBuilder();
-  const ok = r.code === c.expect;
+  const ok = r.code === c.expect && (!c.verify || c.verify());
   if (!ok) fail++;
   console.log(`${ok ? '通過  ' : '未通過'}  ${c.name}（期望 exit=${c.expect}，實際 exit=${r.code}）`);
   if (!ok) console.log(`        輸出：${r.out.slice(0, 300)}`);
