@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.59
+// @version      1.13.60
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -36,7 +36,7 @@
  * =========================================================================
  */
 !function(){"use strict";
-console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.59');
+console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.60');
 
 // =========================================================================
 // 內建完整繁簡轉換引擎 (含 OpenCC 4000+ 字符對照與 2500+ 高頻詞庫，體積輕巧秒加載)
@@ -137,6 +137,7 @@ const stageGivenNames = new Map(Object.entries({
 for (const name of stagePositionNames) stageSuits.set(name,name);
 const stageLines = new Map(Object.entries({
   'ステージアイドル一覧':'舞台偶像一覽','舞臺偶像一覽':'舞台偶像一覽',
+  '選擇舞臺':'選擇舞台','选择舞台':'選擇舞台','選擇舞台':'選擇舞台',
   'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
   '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
   '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
@@ -204,7 +205,7 @@ const stageLines = new Map(Object.entries({
   'Nova得点時、センス＋4':'每當新星牌計分，靈感 +4。',
   '残り変更回数0以下でセンス＋10':'換牌次數用完時，靈感 +10。',
   '居残りもう一回！':'留下來再練一次！',
-  'センス＋3、自主練に行く度1回無料でリロードできる':'靈感 +3。每次自主練習都能免費刷新一次。',
+  'センス＋3、自主練に行く度1回無料でリロードできる':'靈感 +3。每次自主練習可免費重新整理一次。',
   'アンコール':'安可',
   '確定した役がこのレッスン・ステージで既に得点済みの場合、センス×1.4':'若這堂課或這場演出已用相同牌型得分，靈感 ×1.4。',
   'フルポジション':'全員就位',
@@ -216,7 +217,7 @@ const stageLines = new Map(Object.entries({
   'カーテンコールの奇跡':'謝幕的奇蹟',
   'レッスン・ステージ最後のターンで、センス×2':'課程或舞台的最後一回合，靈感 ×2。',
   '弱点の克服':'克服弱點',
-  '確定した後、残りの手札にある一番低いランク×2をセンスに加える':'出牌後，將剩餘手牌中的最低點數乘以 2，加到靈感上。',
+  '確定した後、残りの手札にある一番低いランク×2をセンスに加える':'出牌後，靈感增加剩餘手牌最低點數的 2 倍。',
   '溢れる星と月':'滿天星月',
   '確定した後、残りの手札全てがStellaまたはLunaを含む場合、センス×1.8':'出牌後，若剩餘的每張手牌都含有星辰或明月，靈感 ×1.8。',
   '眩い新星と太陽':'耀眼的新星與太陽',
@@ -226,7 +227,7 @@ const stageLines = new Map(Object.entries({
   'ふたつの共鳴':'雙重共鳴',
   '☆☆の習得心得数×0.5をセンスに乗算する':'靈感乘以「已學會的二星心得數 × 0.5」。',
   '過去からのエール':'來自過去的喝采',
-  'レッスン・ステージ開始時のフォトライブラリーの枚数が初期枚数を下回っている場合、下回った枚数×2をセンスに加える':'課程或演出開始時，牌庫比初始張數少幾張，就獲得幾份靈感加成（每張 +2）。',
+  'レッスン・ステージ開始時のフォトライブラリーの枚数が初期枚数を下回っている場合、下回った枚数×2をセンスに加える':'課程或演出開始時，牌庫張數比起始值每少 1 張，靈感 +2。',
   '流麗メロディ':'流暢的旋律',
   '確定した役にストレートを含む場合、センス×1.8':'打出的牌型包含順子時，靈感 ×1.8。',
   '完璧な統一感':'完美一致',
@@ -326,7 +327,7 @@ const stageLines = new Map(Object.entries({
   '満身創痍':'遍體鱗傷','所持のみ表示':'只顯示已取得','レアリティ順':'依稀有度',
   'オープニング':'序章','選択中の背景設定':'目前選用的背景','タッチして編成':'點擊編成',
   '初期設定':'預設','初期設定の背景':'預設背景',
-  'フォトライブラリーにボーナス効果のついたフォトカードが8枚以上ある場合、センス×1.5':'牌庫中有至少 8 張附帶加成效果的相片卡時，靈感 ×1.5'
+  'フォトライブラリーにボーナス効果のついたフォトカードが8枚以上ある場合、センス×1.5':'牌庫中至少有 8 張相片卡帶有加成效果時，靈感 ×1.5。'
 }));
 // The client mixes full-width and ASCII notation in skill values and examples.
 // The score restriction interpolates the hand name from game data after translating the template.
@@ -436,9 +437,11 @@ function translateRenderedText(text,typing=false) {
   }
   if (/283stage/i.test(globalThis.location?.pathname || '')) {
     if (text==='位' && globalThis.location.pathname==='/283StageFesTop') return '名';
-    const key = dialogueKey(text).replace(/[　 ]/g,'');
-    const stageText = stageDialogue(key);
+    const compact = dialogueKey(text).replace(/[　 ]/g,'');
+    const stageText = stageDialogue(compact);
     if (stageText) return stageText;
+    // Only fold full-width notation in rules; keep circled chapter numbers and dialogue intact.
+    const key = /[０-９＋－，．［］％]/.test(compact) ? compact.normalize('NFKC') : compact;
     const debuff = /^すべての(.+?)を含むフォトカードにデバフがかかる$/.exec(key);
     if (debuff) return '所有含有「'+(stageSuits.get(debuff[1]) || stageGivenNames.get(debuff[1]) || s2t(debuff[1]))+'」的相片卡都會受到削弱。';
     const drain = /^ターン毎に全ての(.+?)を含むフォトカードから得られるテクニックが減少していく$/.exec(key);
@@ -747,6 +750,14 @@ function installButtonFrames(pixi) {
   }).map(([key,label])=>['card_effect_label_'+key+'.png',label]));
   // Normalized bounds of baked captions. The game's numbers and icons sit outside these areas.
   const stageCaptions = new Map();
+  stageCaptions.set('screen_action_stage_effect_base.png',{
+    size:[304,92],rows:[[28,24,60,15,'舞台效果','#fff',10]]
+  });
+  for (const [kind,label,color] of [
+    ['vocal','聲樂課','#dd498c'],['dance','舞蹈課','#277fc7'],['visual','形象課','#de801c']
+  ]) stageCaptions.set('action_'+kind+'_title.png',{
+    bounds:[0,0,1,1],label,color,outline:'#fff',transparent:true,fontSize:31
+  });
   stageCaptions.set('to_reflection_button.png',{
     bounds:[.14,.27,.72,.45],label:'技能回顧',color:'#514958',blendEdges:true,fontSize:21
   });
