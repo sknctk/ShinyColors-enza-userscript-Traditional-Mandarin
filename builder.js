@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.49';
+const scriptVersion = '1.13.50';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -275,6 +275,8 @@ const stageLines = new Map(Object.entries({
   '引くフォトカードが可能な限り別々のポジションになる':'抽到的相片卡會盡量分屬不同位置。',
   'このステージでは、1種類の役しか適用されない':'本舞台只採計一種牌型。',
   'すべての心得が裏向きになりシャッフルされる':'將所有心得翻至背面，再打亂順序。',
+  '変更回数が0でスタートする':'換牌次數從 0 次開始。',
+  '最初の手札が裏向きで配られる':'起手牌會以背面朝上發出。',
   'ステージ':'舞台',
   '選んだフォトカードと同ランクのフォトカードは強制的に選択される':'所有與所選相片卡點數相同的牌都會一併選取。',
   'アイドルをプロデュースし、自分だけのステージアイドルを育成！フォトカードと心得を組み合わせ、最高の輝きを引き出そう！':'培育專屬於你的舞台偶像！\\n搭配相片卡與心得，讓偶像在舞台上大放光彩！',
@@ -413,7 +415,7 @@ function translateRenderedText(text,typing=false) {
     const stageText = stageDialogue(key);
     if (stageText) return stageText;
     const debuff = /^すべての(.+?)を含むフォトカードにデバフがかかる$/.exec(key);
-    if (debuff && stageSuits.has(debuff[1])) return '所有含有「'+stageSuits.get(debuff[1])+'」的相片卡都會受到弱化。';
+    if (debuff) return '所有含有「'+(stageSuits.get(debuff[1]) || stageGivenNames.get(debuff[1]) || s2t(debuff[1]))+'」的相片卡都會受到削弱。';
     const drain = /^ターン毎に全ての(.+?)を含むフォトカードから得られるテクニックが減少していく$/.exec(key);
     if (drain && stageSuits.has(drain[1])) return '含有「'+stageSuits.get(drain[1])+'」的相片卡，每回合獲得的技巧都會減少。';
     const damage = /^毎ターンメンタルダメージが([0-9]+)発生する$/.exec(key);
@@ -785,6 +787,10 @@ function installButtonFrames(pixi) {
   stageCaptionGroup([0,0,1,1],'#b95200',{no_products_available:'目前沒有可學習的心得'},true);
   stageCaptionGroup([0,0,1,1],'#216ca6',{unpossessed_card:'尚未持有任何心得'},true);
   stageCaptionGroup([0,0,1,1],'#584f60',{organization_text:'點選以編成隊伍'},true);
+  stageCaptions.set('joker_slot_count_up_text.png',{
+    bounds:[78/609,0,531/609,1],transparent:true,label:'心得持有上限提升',
+    color:'#fff5b9',outline:'#8244a1',fontSize:56
+  });
   stageCaptionGroup([.065,.09,.87,.82],'#fff',{attack_setting_label:'挑戰成員',defense_setting_label:'防守成員'});
   for (const state of ['off','on']) {
     const entries = {};
