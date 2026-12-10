@@ -1,4 +1,6 @@
 {
+  "skillBord.header": "技能回顧",
+  "trueEndTeaching.skillGetRecommendTipsTitle": "你在技能回顧裡學過技能了嗎？",
   "header.produceTop": "培育",
   "header.produceActivity": "選擇行程",
   "countdown.season": "距離第 %{seasonNum} 季結束還有",

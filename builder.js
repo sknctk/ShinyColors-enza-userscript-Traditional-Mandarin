@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.57';
+const scriptVersion = '1.13.58';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -733,6 +733,53 @@ function installButtonFrames(pixi) {
   }).map(([key,label])=>['card_effect_label_'+key+'.png',label]));
   // Normalized bounds of baked captions. The game's numbers and icons sit outside these areas.
   const stageCaptions = new Map();
+  stageCaptions.set('to_reflection_button.png',{
+    bounds:[.14,.27,.72,.45],label:'技能回顧',color:'#514958',blendEdges:true,fontSize:21
+  });
+  stageCaptions.set('produce_top_btn_reflection.png',{reflectionNotebook:true});
+  stageCaptions.set('produce_idol_detail_button.png',{
+    size:[148,38],rows:[[9,4,99,29,'持有技能','#514958',18]]
+  });
+  stageCaptions.set('delete_passive_skill_check_box_base.png',{
+    bounds:[.19,.12,.78,.76],label:'允許移除被動技能',color:'#306d9c',tabPattern:true,patternX:50,fontSize:18
+  });
+  for (const [key,label,color] of [
+    ['deleted','已移除','#386dce'],['disabled_learn','無法習得','#737078'],
+    ['lacking_sp','SP 不足','#ed3473'],['learned','已習得','#ed3473'],['locked','未解鎖','#ed3473']
+  ]) stageCaptions.set('text_'+key+'.png',{bounds:[0,0,1,1],label,color,outline:'#fff',transparent:true,fontSize:20});
+  for (const [key,label] of [['acquire','即將習得的技能'],['delete','將忘記的技能']]) {
+    stageCaptions.set('title_'+key+'_skill.png',{size:[494,30],rows:[[26,2,218,26,label,'#fff',18]]});
+  }
+  for (const [id,top,icons] of [
+    ['tab_1_on_lesson_work',173,[[40,205,23],[65,242,18]]],
+    ['tab_2_on_lesson_work',59,[[39,91,23],[65,130,18]]],
+    ['tab_1_off_lesson_work',0,[[27,27,22],[55,63,17]]],
+    ['tab_2_off_lesson_work',0,[[27,27,22],[55,63,17]]]
+  ]) stageCaptions.set(id+'.png',{lessonTab:true,top,icons});
+  stageCaptions.set('conditions_base.png',{
+    size:[256,66],rows:[[8,3,101,24,'參加條件','#fff',17]]
+  });
+  stageCaptions.set('recommendation_params_audition_content_base.png',{
+    size:[672,283],rows:[[398,96,67,25,'難度','#fff',17],[34,197,106,35,'建議能力值','#fff',16]]
+  });
+  stageCaptions.set('audition_carousel_base_audition.png',{
+    size:[873,406],rows:[[86,8,197,41,'試鏡','#fff',26]]
+  });
+  stageCaptions.set('produce_header_wing_base.png',{
+    size:[849,64],rows:[[344,4,127,24,'距離粉絲目標還差','#615365',15],[566,28,87,27,'心情','#615365',16]]
+  });
+  stageCaptions.set('text_week_remaining.png',{
+    bounds:[0,0,1,1],label:'剩下',color:'#fff',outline:'#615365',transparent:true,fontSize:18
+  });
+  stageCaptions.set('trouble_rate_base.png',{
+    bounds:[.17,.245,.66,.165],label:'失誤率',color:'#fff',blendEdges:true,fontSize:16
+  });
+  stageCaptions.set('off_audition.png',{
+    bounds:[.28,0,.72,1],label:'試鏡',color:'#fff',outline:'#e54c91',transparent:true,fontSize:28
+  });
+  stageCaptions.set('on_audition.png',{
+    bounds:[.266,.38,.63,.22],label:'試鏡',color:'#fff',outline:'#e54c91',blendEdges:true,fontSize:28
+  });
   ['聲樂課','舞蹈課','形象課','廣播錄音','座談活動','拍攝雜誌'].forEach((label,index)=>{
     for (const suffix of ['','_no_gauge']) {
       stageCaptions.set('action_table_action_button_'+(index+1)+suffix+'.png',{
@@ -1818,6 +1865,54 @@ function installButtonFrames(pixi) {
         ctx.textBaseline='middle';
         const size=Math.min(21,h*.37);
         lines.forEach((line,index)=>drawLabel(ctx,line,labelWidth/2,h*.55+(index-.5)*size,labelWidth-4,size,true));
+      } else if (stageCaption?.reflectionNotebook) {
+        // The disabled notebook uses the same illustration without lettering.
+        const clean=cache['produce_top_btn_reflection_disabled.png'];
+        const matchingSheet=scale===1 && base.source.width===1395 && base.source.height===1395 &&
+          frame.x===527 && frame.y===679 && w===297 && h===93;
+        const background=clean?.baseTexture===base && !clean.rotate && clean.frame?.width===w && clean.frame.height===h
+          ? clean.frame : matchingSheet ? {x:783,y:543} : null;
+        if (!background) return texture;
+        ctx.drawImage(base.source,(background.x+110)*scale,(background.y+23)*scale,153*scale,58*scale,110,23,153,58);
+        ctx.fillStyle='#a539dc';
+        ctx.strokeStyle='#fff';
+        ctx.lineWidth=4;
+        ctx.lineJoin='round';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        drawLabel(ctx,'技能回顧',185,52,139,28,true);
+      } else if (stageCaption?.lessonTab) {
+        const {top,icons}=stageCaption;
+        const original=document.createElement('canvas');
+        original.width=w;
+        original.height=h;
+        original.getContext('2d').drawImage(canvas,0,0);
+        if (top) {
+          // The selected tab has a gradient and a curved outer edge. Keep its original alpha mask.
+          const area=ctx.getImageData(0,top,w,102);
+          const above=ctx.getImageData(0,top-1,w,1).data;
+          const below=ctx.getImageData(0,top+102,w,1).data;
+          for (let y=0;y<102;y++) for (let x=0;x<w;x++) {
+            const pos=(y*w+x)*4, src=Math.min(x,194)*4, t=(y+1)/103;
+            for (let c=0;c<3;c++) area.data[pos+c]=above[src+c]*(1-t)+below[src+c]*t;
+          }
+          ctx.putImageData(area,0,top);
+        } else ctx.clearRect(0,0,w,h);
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        ctx.lineJoin='round';
+        ctx.lineWidth=4;
+        icons.forEach(([x,y,r],index)=>{
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x,y,r,0,Math.PI*2);
+          ctx.clip();
+          ctx.drawImage(original,0,0);
+          ctx.restore();
+          ctx.fillStyle='#fff';
+          ctx.strokeStyle=index?'#299744':'#9949ca';
+          drawLabel(ctx,index?'工作':'課程',x+r+39,y,72,27,true);
+        });
       } else if (stageCaption?.rows) {
         if (w!==stageCaption.size[0] || h!==stageCaption.size[1]) return texture;
         ctx.textAlign='center';
@@ -2875,6 +2970,14 @@ function s2t(text) {
   }
   if (/^[0-9 :.,%/+−-]+$/.test(text)) return text;
   if (s2tCache.has(text)) return s2tCache.get(text);
+  if (text.startsWith('メンタルキュア')) {
+    const cure=/^メンタルキュア[ 　]*([Ⅰ-ⅩIVX]+)([＋+]*)$/.exec(text);
+    if (cure) return cacheConversion(source,'精神療癒 '+cure[1]+cure[2]);
+  }
+  if (text.startsWith('Mental') || text.startsWith('メンタル')) {
+    const recovery=/^(?:Mental|メンタル)(?:恢復|恢复|回復) *([0-9]+(?:[.][0-9]+)?)%$/.exec(text.normalize('NFKC'));
+    if (recovery) return cacheConversion(source,'恢復 '+recovery[1]+'% 精神');
+  }
   if (text.includes('マスタリー') || text.includes('滞在率') || text.startsWith('行動した場所に') ||
       text.startsWith('「休む」を選択時に') || text.startsWith('レッスンかお仕事を選択する時に')) {
     const effect=translateSupportTraining(text.normalize('NFKC').replace(/[ 　]/g,''));
