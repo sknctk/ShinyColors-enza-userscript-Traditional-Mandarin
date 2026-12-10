@@ -303,8 +303,22 @@ const stageLines = new Map(Object.entries({
   'フォトライブラリーにボーナス効果のついたフォトカードが8枚以上ある場合、センス×1.5':'牌庫中有至少 8 張附帶加成效果的相片卡時，靈感 ×1.5'
 }));
 // The client mixes full-width and ASCII notation in skill values and examples.
+// The score restriction interpolates the hand name from game data after translating the template.
+for (const hand of ['ハイカード','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ','シックスストレート','ファイブカード','フラッシュハウス','フラッシュファイブ']) {
+  const label=stageLines.get(hand);
+  const message='只有打出「'+label+'」才能得分。';
+  stageLines.set('只有打出「'+hand+'」才能得分。',message);
+  for (const name of [hand,label]) stageLines.set('このステージでは['+name+']しか得点されません',message);
+}
 for (const [key,value] of [...stageLines]) {
   if (/[０-９＋－！：（）]/.test(key)) stageLines.set(key.normalize('NFKC'),value);
+}
+// The client may insert localized position names into a still-Japanese effect.
+for (const [position,label] of stageSuits) {
+  if (position === label) continue;
+  for (const [key,value] of stageLines) {
+    if (key.includes(position)) stageLines.set(key.replaceAll(position,label),value);
+  }
 }
 function stageDialogue(key) {
   if (/^[―—─]+私は貴方を愛していたの？$/.test(key)) return stageLines.get('──私は貴方を愛していたの？');
@@ -393,6 +407,7 @@ function translateRenderedText(text,typing=false) {
     if (anniversary) return anniversary[1]+' 週年當天特別劇情';
   }
   if (/283stage/i.test(globalThis.location?.pathname || '')) {
+    if (text==='位' && globalThis.location.pathname==='/283StageFesTop') return '名';
     const key = dialogueKey(text).replace(/[　 ]/g,'');
     const stageText = stageDialogue(key);
     if (stageText) return stageText;
@@ -800,6 +815,12 @@ function installButtonFrames(pixi) {
     }
     ctx.putImageData(patch,x-1,y-1);
   }
+  // Half-width of each original caption including its outline on the 168 x 70 dialog buttons.
+  const dialogCaptionWidths=new Map(Object.entries({
+    append:48,back:24,buy_jewel:58,cancel:54,change:48,clear:34,clear_setting:73,
+    close:34,decide:28,decision:28,ok:24,recovery:48,reset:45,resume:28,
+    save:28,terminate:28,transfer:48
+  }).map(([key,halfWidth])=>['poker_pop_'+key+'_button.png',halfWidth]));
   // Only the caption on the pink tab is opaque. Keep the transparent selection frame intact.
   stageCaptionGroup([43/136,161/182,50/136,17/182],'#fff',{poker_pop_card_custom_select_frame:'已選取'});
   stageCaptionGroup([16/69,76/89,37/69,11/89],'#fff',{poker_pop_suit_select_frame:'已選取'});
@@ -977,6 +998,81 @@ function installButtonFrames(pixi) {
       size:[1003,104],rows:[[10,8,108,24,'第 '+stage+' 場演出','#fff',17]]
     });
   }
+  stageCaptions.set('idol_count_base.png',{
+    size:[270,40],rows:[[16,10,133,20,'符合條件的偶像','#fff',15]]
+  });
+  stageCaptions.set('knowhow_book_count_base.png',{
+    size:[270,40],rows:[[16,10,163,20,'符合條件的訣竅書','#fff',15]]
+  });
+  stageCaptions.set('group_setting_deck_base.png',{
+    size:[820,112],rows:[
+      [546,15,74,22,'群組 1','#de55a8',15],
+      [638,15,75,22,'群組 2','#c58300',15],
+      [732,15,74,22,'群組 3','#407fb6',15]
+    ]
+  });
+  stageCaptions.set('poker_fes_layer_base.png',{
+    size:[294,99],rows:[[8,42,81,22,'最常用牌型','#fff',14],[7,77,42,20,'張數','#fff',15]]
+  });
+  stageCaptions.set('attack_deck_setting_dialog_base.png',{
+    size:[1136,635],rows:[
+      [78,542,268,40,'挑戰成員','#706573',27],
+      [846,546,151,28,'剩餘演出次數','#706573',19]
+    ]
+  });
+  stageCaptions.set('season_round_turn_genre_base.png',{
+    size:[1044,48],rows:[0,1,2].map(index=>[
+      3+348*index,11,43,26,'第'+(index+1)+'場','#fff',14
+    ])
+  });
+  stageCaptions.set('poker_fes_defense_deck_idol_base_1row.png',{
+    size:[1116,635],rows:[[125,543,247,42,'防守成員','#706573',27]]
+  });
+  stageCaptions.set('poker_fes_deck_container_blank.png',{
+    size:[420,129],rows:[[130,50,159,31,'點擊編成','#615365',19]]
+  });
+  stageCaptions.set('poker_fes_deck_container_base.png',{
+    size:[420,132],rows:[[125,55,54,23,'最常用牌型','#fff',11],[124,93,74,22,'心得資訊','#fff',15]]
+  });
+  stageCaptions.set('poker_deck_detail_pop_stage_idol_base.png',{
+    size:[459,166],rows:[[6,3,144,21,'舞台偶像','#fff',17],[326,122,55,22,'心得數','#fff',15]]
+  });
+  stageCaptions.set('poker_deck_detail_pop_support_idol_base.png',{
+    size:[459,128],rows:[[6,2,144,22,'支援偶像','#fff',17]]
+  });
+  stageCaptions.set('hands_and_deck_count_base.png',{
+    size:[434,26],rows:[[6,3,55,20,'最常用牌型','#fff',11],[292,3,39,20,'張數','#fff',14]]
+  });
+  stageCaptions.set('poker_fes_binder_base.png',{
+    size:[1126,563],rows:[[453,36,418,31,'請選擇這場演出的挑戰對手','#55495b',21]]
+  });
+  stageCaptions.set('poker_fes_player_info_base.png',{
+    size:[364,332],rows:[
+      [10,149,134,27,'演出總評價','#5188b1',18],
+      [27,212,106,21,'排名維持獎勵','#fff',16],
+      [34,257,104,22,'可領取','#fff',16],
+      [23,307,116,24,'剩餘演出次數','#fff',16]
+    ]
+  });
+  stageCaptions.set('poker_fes_rival_candidate_base.png',{
+    size:[195,446],rows:[
+      [28,294,140,25,'演出總評價','#685871',17],
+      [17,373,80,19,'最常用牌型','#fff',15],
+      [16,407,81,20,'相片卡張數','#fff',15]
+    ]
+  });
+  stageCaptions.set('poker_fes_season_banner_base.png',{
+    size:[286,53],rows:[[13,9,61,36,'賽季期間','#fff',14],[231,17,41,21,'截止','#fff',16]]
+  });
+  stageCaptions.set('fes_ranking_record_ranking_base_common.png',{
+    size:[190,118],rows:[[151,47,31,29,'名','#fff',20]]
+  });
+  stageCaptions.set('fes_ranking_record_ranking_base_out_of_ranking.png',{
+    size:[190,118],rows:[[18,36,159,47,'未上榜','#fff',33]]
+  });
+  stageCaptions.set('poker_fes_no_ranking.png',{
+    size:[319,64],rows:[[69,9,185,49,'未上榜','#286eb7',33]]
+  });
   stageCaptions.set('poker_fes_ranking_season_base.png',{
     size:[368,34],rows:[[32,4,136,26,'賽季期間','#fff',18]]
   });
@@ -1472,6 +1568,21 @@ function installButtonFrames(pixi) {
       ctx.drawImage(base.source,frame.x*scale,frame.y*scale,frame.width*scale,frame.height*scale,
         0,0,texture.rotate ? trim.height : trim.width,texture.rotate ? trim.width : trim.height);
       ctx.restore();
+      if (w===168 && h===70 && dialogCaptionWidths.has(id)) {
+        const halfWidth=dialogCaptionWidths.get(id);
+        if (id==='poker_pop_buy_jewel_button.png') {
+          // This two-line orange caption sits on a horizontal colour band at each row.
+          ctx.drawImage(canvas,25,10,1,50,26,10,116,50);
+        } else {
+          const top=id==='poker_pop_clear_setting_button.png'?21:18;
+          restoreButtonFace(ctx,84-halfWidth,top,2*halfWidth,70-2*top);
+        }
+        ctx.fillStyle=/poker_pop_(back|cancel|clear|clear_setting|close)_button/.test(id)?'#514b5a':'#fff';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        drawLabel(ctx,stageCaption?.label || labels.get(id),84,35,144,22);
+        return Texture.fromCanvas(canvas);
+      }
       if (missionCount) {
         if (w !== 244 || h !== 40) return texture;
         ctx.drawImage(canvas,180,10,1,30,30,10,132,30);
@@ -1562,6 +1673,9 @@ function installButtonFrames(pixi) {
             // Carry the dotted header background through the title, preserving the stars on either side.
             for (let offset=0;offset<height;offset+=8)
               ctx.drawImage(canvas,x,81,width,8,x,y+offset,width,8);
+          } else if (id==='poker_fes_deck_container_blank.png') {
+            ctx.clearRect(x,y,width,height);
+            ctx.drawImage(canvas,x-1,y,1,height,x,y,width,height);
           } else if (id==='achievements_progress_base.png') {
             ctx.drawImage(canvas,240,y,width,height,x,y,width,height);
           } else ctx.drawImage(canvas,x,y,1,height,x,y,width,height);
@@ -2899,7 +3013,7 @@ if (dictProblems.length) {
 const header = `// ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.44
+// @version      1.13.45
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -2942,6 +3056,6 @@ const dest1 = path.join(__dirname, 'ShinyColors-enza-userscript-Traditional-Mand
 
 fs.writeFileSync(dest1, finalScript, 'utf8');
 
-console.log('Successfully compiled lightweight ShinyColors-tw.user.js!');
+console.log('Successfully compiled', path.basename(dest1));
 const scriptBytes = Buffer.byteLength(finalScript, 'utf8');
 console.log('File size:', scriptBytes, 'bytes (~', Math.round(scriptBytes / 1024), 'KiB)');

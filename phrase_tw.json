@@ -1144,7 +1144,7 @@
   "pokerFesDeckList.achievementPop.noAchievement": "尚未取得成就。",
   "pokerCommon.ownedJokersDialog.title": "持有的心得",
   "fes.trophy.count": "持有數量：%{count}",
-  "idolList.emptyMessages.pokerFesDeckList": "尚未持有任何舞台偶像。",
+  "idolList.emptyMessages.pokerFesDeckList": "目前清單中沒有舞台偶像。",
   "parallelSceneNoticePop.comment1": "即將開始分割畫面。",
   "parallelSceneLayoutPop.text": "請選擇畫面配置。",
   "daifugo.resumeConfirmPopup.message": "有已儲存的遊戲進度。\n要繼續嗎？",
