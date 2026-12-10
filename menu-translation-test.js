@@ -9,9 +9,20 @@ const script = fs.readFileSync(path.join(__dirname,
 
 test('一般與偶像祭任務保留門檻數字，並統一上游繁簡譯文', () => {
   const convert = vm.runInNewContext(section('const S_CHARS','const typingLines')
+    + section('function dialogueKey','const renderedDialogueKeys')
     + section('const missingTranslations','// 排序選項')
     + section('const trainingTickets','const TW_FONT_FAMILY') + '\ns2t');
   for (const [input,expected] of [
+    ['ショーコイン','演出代幣'],
+    ['デザイナーズノート\nVol.1 ～灯織～','設計師筆記 Vol.1 ～燈織～'],
+    ['エスペランルトゥール・ミルク\r\n千雪についてのデザイナーコメントを見ることができます\n[限1人1個]','可閱讀設計師對千雪的「希望薄紗・牛奶」服裝所寫的設計筆記。\n每人限換 1 個。'],
+    ['裏面「星降るステージ」','牌背「星光灑落的舞台」'],
+    ['稱號「大舞臺の常連\n名プロデューサー」','稱號「大舞台的常客・名製作人」'],
+    ['キャッチコピー「はなまるアイドル」です\n[限1人1個]','可獲得宣傳標語「滿分偶像」。\n每人限換 1 個。'],
+    ['マニー×１００','金幣 ×100'],
+    ['每月上限 兌換上限','每月限換'],
+    ['每月上限 購買上限','每月限購'],
+    ['每月上限 2','每月上限 2'],
     ['进行营业','參加通告'],['進行50次營業','參加 50 次通告'],
     ['进行10次营业','參加 10 次通告'],['進行15次Fes','參加 15 次偶像祭'],
     ['グレードフェスまたは参加3次Fes彩排','參加分級賽或偶像祭彩排，共 3 次'],
@@ -289,6 +300,8 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('ワンペア センス＋2'),'一對的靈感 +2');
   context.location.pathname = '/283StageFesTop';
   assert.equal(render('283 舞臺演出'),'283 舞台演出');
+  assert.equal(render('再発動'),'再次發動');
+  assert.equal(render('再發動'),'再次發動');
   context.location.pathname = '/283StageProduceReady';
   assert.equal(render('【◎もちもちよこ◎】園田 智代子'),'【◎軟綿綿的智代子◎】園田 智代子');
   assert.equal(render('這裡顯示隊長舞臺技能升到滿級時的效果。'),'此處顯示隊長舞台技能滿級時的效果。');

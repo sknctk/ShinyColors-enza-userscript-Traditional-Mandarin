@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.65
+// @version      1.13.66
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -36,7 +36,7 @@
  * =========================================================================
  */
 !function(){"use strict";
-console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.65');
+console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.66');
 
 // =========================================================================
 // 內建完整繁簡轉換引擎 (含 OpenCC 4000+ 字符對照與 2500+ 高頻詞庫，體積輕巧秒加載)
@@ -139,6 +139,7 @@ const stageLines = new Map(Object.entries({
   'ステージアイドル一覧':'舞台偶像一覽','舞臺偶像一覽':'舞台偶像一覽',
   '選擇舞臺':'選擇舞台','选择舞台':'選擇舞台','選擇舞台':'選擇舞台',
   '283舞臺演出':'283 舞台演出',
+  '再発動':'再次發動','再發動':'再次發動',
   'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
   '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
   '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
@@ -592,6 +593,13 @@ async function fillStoryGaps(tracks, translations, common) {
   }
 }
 const missingTranslations = new Map([
+  ['ショーコイン','演出代幣'],
+  ['背景「星降るステージ」','背景「星光灑落的舞台」'],
+  ['裏面「星降るステージ」','牌背「星光灑落的舞台」'],
+  ['金の羽根','金色羽毛'],
+  ['リカバリーソーダ100','恢復汽水 100'],
+  ['フェスエントリーチケット','偶像祭入場券'],
+  ['ヒーリングタルト(2個入り)','療癒蛋撻（2 個裝）'],
   ...[
     ['風野 灯織','風野 燈織'], ['八宮 めぐる','八宮 巡'],
     ['月岡 恋鐘','月岡 戀鐘'], ['田中 摩美々','田中 摩美美'],
@@ -3031,6 +3039,43 @@ function s2t(text) {
   }
   if (/^[0-9 :.,%/+−-]+$/.test(text)) return text;
   if (s2tCache.has(text)) return s2tCache.get(text);
+  if (text.includes('上限') && text.startsWith('每月')) {
+    const monthly = /^每月上限[ 　]*(兌換|購買)上限$/.exec(text);
+    if (monthly) return cacheConversion(source,monthly[1]==='兌換'?'每月限換':'每月限購');
+  }
+  if (text.startsWith('マニー')) {
+    const money = /^マニー[ 　]*[×x][ 　]*([0-9][0-9,]*)$/.exec(text.normalize('NFKC'));
+    if (money) return cacheConversion(source,'金幣 ×'+money[1]);
+  }
+  if (text.startsWith('キャッチコピー') || /^[称稱][号號]/.test(text)) {
+    const key = dialogueKey(text).replace(/[ 　]/g,'').normalize('NFKC');
+    const item = /^(キャッチコピー|[称稱][号號])「([^」]+)」(です)?(?:\[(限1人1個|お1人様1個まで)\])?$/.exec(key);
+    if (item) {
+      const names = {
+        'わたしが世界一!':'我是世界第一！',
+        '大舞台の常連名プロデューサー':'大舞台的常客・名製作人',
+        'はなまるアイドル認定!':'滿分偶像認證！',
+        'はなまるアイドル':'滿分偶像',
+        'イケてるアイドル':'超有型偶像'
+      };
+      const label = names[item[2].replace('大舞臺','大舞台')];
+      if (label) {
+        const kind = item[1]==='キャッチコピー'?'宣傳標語':'稱號';
+        return cacheConversion(source,(item[3]?'可獲得':'')+kind+'「'+label+'」'+(item[3]?'。':'')+(item[4]?'\n每人限換 1 個。':''));
+      }
+    }
+  }
+  if (text.startsWith('デザイナーズノート') || text.startsWith('エスペランルトゥール')) {
+    const key = dialogueKey(text).replace(/[ 　]/g,'');
+    const note = /^デザイナーズノートVol\.([0-9]+)[〜～~](?:灯織|燈織|千雪)[〜～~]$/.exec(key);
+    if (note) return cacheConversion(source,'設計師筆記 Vol.'+note[1]+' ～'+(key.includes('千雪')?'千雪':'燈織')+'～');
+    const design = /^エスペランルトゥール[・･](ココア|ミルク)(灯織|燈織|千雪)についてのデザイナーコメントを見ることができます(?:[\[［](?:限1人1個|お1人様1個まで)[\]］])?$/.exec(key);
+    if (design) {
+      const idol=design[2]==='千雪'?'千雪':'燈織';
+      const colour=design[1]==='ココア'?'可可':'牛奶';
+      return cacheConversion(source,'可閱讀設計師對'+idol+'的「希望薄紗・'+colour+'」服裝所寫的設計筆記。'+(/[\[［]/.test(key)?'\n每人限換 1 個。':''));
+    }
+  }
   if (text.startsWith('メンタルキュア')) {
     const cure=/^メンタルキュア[ 　]*([Ⅰ-ⅩIVX]+)([＋+]*)$/.exec(text);
     if (cure) return cacheConversion(source,'精神療癒 '+cure[1]+cure[2]);
