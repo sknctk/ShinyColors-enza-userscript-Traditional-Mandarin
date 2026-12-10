@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.52
+// @version      1.13.53
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -36,7 +36,7 @@
  * =========================================================================
  */
 !function(){"use strict";
-console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.52');
+console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.53');
 
 // =========================================================================
 // 內建完整繁簡轉換引擎 (含 OpenCC 4000+ 字符對照與 2500+ 高頻詞庫，體積輕巧秒加載)
@@ -886,6 +886,17 @@ function installButtonFrames(pixi) {
     boss_action_note_title:'這場舞台演出有特殊規則，來挑戰吧！'
   });
   stageCaptionGroup([.10,.16,.80,.48],'#fff',{poker_blind_action_tutorial_balloon:'推薦類型！'});
+  stageCaptions.set('poker_deck_edit_tutorial_balloon.png',{
+    bounds:[13/315,6/55,288/315,26/55],label:'不知道怎麼選？試試「自動編成」！',
+    color:'#fff',fontSize:18,tabPattern:true,patternX:298
+  });
+  stageCaptionGroup([19/124,14/58,76/124,25/58],'#615569',{
+    poker_boss_blind_select_effect_info_base:'效果詳情'
+  });
+  stageCaptions.set('poker_fes_deck_possession_release_btn.png',{
+    bounds:[12/134,7/42,110/134,26/42],label:'擴充持有欄位',
+    color:'#fff',outline:'#a85a0b',fontSize:16,tabPattern:true,patternX:9
+  });
   stageCaptionGroup([.18,.02,.67,.20],'#477dc3',{season_base:'賽季'});
   stageCaptionGroup([.09,.27,.82,.27],'#fff47e',{poker_stage_objective_display_base:'挑戰舞台目標！'});
   stageCaptionGroup([.012,.016,.22,.23],'#fff',{action_stage_effect_base:'舞台效果'});
@@ -936,6 +947,10 @@ function installButtonFrames(pixi) {
   stageCaptionGroup([.23,.28,.54,.45],'#fff',{poker_blind_strong_play_applied_mult_label:'專注狀態 ×1.5'});
   stageCaptionGroup([.12,.28,.76,.45],'#fff',{poker_blind_strong_play_unused_label:'尚未使用專注'});
   stageCaptionGroup([.067,.15,.51,.71],'#fff',{poker_blind_strong_play_open_button_base:'出牌'});
+  stageCaptions.set('poker_pause_tips_button.png',{
+    bounds:[58/224,14/70,95/224,37/70],label:'提示',fontSize:26,
+    color:'#138020',outline:'#fff'
+  });
   gradientCaptions([.08,.24,.84,.52],'#514b5a',{
     poker_fes_defense_setting_button:'防守隊伍',poker_fes_match_history_button:'演出紀錄',
     poker_fes_ranking_button:'演出排名',poker_fes_increase_button:'恢復次數',
@@ -1761,6 +1776,23 @@ function installButtonFrames(pixi) {
         const [left,top,width,height] = stageCaption.bounds;
         const x=Math.round(w*left), y=Math.round(h*top), bw=Math.round(w*width), bh=Math.round(h*height);
         if (stageCaption.transparent) ctx.clearRect(x,y,bw,bh);
+        else if (id==='poker_pause_tips_button.png') {
+          // The face changes colour across its width. Sample above and below each column.
+          const patch=ctx.getImageData(x,y-1,bw,44);
+          const stride=bw*4;
+          for (let row=1;row<patch.height-1;row++) {
+            const glow=Math.pow(1-row/(patch.height-1),2.5);
+            for (let col=0;col<bw;col++) {
+              // The character's hand enters the bottom-right corner of the caption.
+              if (col>=92 && row>=35) continue;
+              for (let c=0;c<3;c++) {
+                const i=col*4+c, base=patch.data[(patch.height-1)*stride+4*Math.min(col,90)+c];
+                patch.data[row*stride+i]=base+(patch.data[i]-base)*glow;
+              }
+            }
+          }
+          ctx.putImageData(patch,x,y-1);
+        }
         else if (id==='poker_blind_strong_play_open_button_base.png') {
           // Separate the multiplier from the shorter action label so the rounded rim stays visible.
           ctx.drawImage(canvas,107,10,1,5,16,10,92,5);
