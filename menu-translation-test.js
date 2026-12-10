@@ -270,6 +270,12 @@ test('首頁真乃台詞在逐字動畫及靜態文字中，都能跨換行格�
   context.Si.set('おはようございます','早安');
   assert.equal(render('おはようございます',true),'早安');
   assert.equal(render('ほわぁ！夢みたい！',false),'哇！像做夢一樣！');
+  context.location = {pathname:'/home'};
+  const wrapped = source.replaceAll('\n','\r\n');
+  context.xi.set(wrapped,'和制作人一起度過的毎日');
+  context.Si.set(wrapped,'和制作人一起度過的毎日');
+  assert.equal(render(wrapped,true),lines[source]);
+  assert.equal(render(wrapped,false),lines[source]);
 });
 
 test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', () => {

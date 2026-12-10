@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.62';
+const scriptVersion = '1.13.63';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -419,6 +419,10 @@ function reviewedStoryFields(tracks,path) {
 }
 function translateRenderedText(text,typing=false) {
   if (typeof text !== 'string' || !text.trim()) return text;
+  if (globalThis.location?.pathname==='/home' && /[ぁ-ヿ]/.test(text)) {
+    const reviewed = missingTranslations.get(text) || indexedDialogue(dialogueKey(text),missingTranslations);
+    if (reviewed) return reviewed;
+  }
   if (globalThis.location?.pathname==='/album') {
     const day=/^シャイニーの日[ 　]*([0-9]{4})[ 　]*特別コミュ$/.exec(text);
     if (day) return day[1]+' 閃耀之日特別劇情';
