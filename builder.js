@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.61';
+const scriptVersion = '1.13.62';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -317,11 +317,15 @@ const stageLines = new Map(Object.entries({
 }));
 // The client mixes full-width and ASCII notation in skill values and examples.
 // The score restriction interpolates the hand name from game data after translating the template.
+const stageHandNames = new Map();
 for (const hand of ['ハイカード','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ','シックスストレート','ファイブカード','フラッシュハウス','フラッシュファイブ']) {
   const label=stageLines.get(hand);
   const message='只有打出「'+label+'」才能得分。';
   stageLines.set('只有打出「'+hand+'」才能得分。',message);
-  for (const name of [hand,label]) stageLines.set('このステージでは['+name+']しか得点されません',message);
+  for (const name of [hand,label]) {
+    stageHandNames.set(name,label);
+    stageLines.set('このステージでは['+name+']しか得点されません',message);
+  }
 }
 for (const [key,value] of [...stageLines]) {
   if (/[０-９＋－！：（）]/.test(key)) stageLines.set(key.normalize('NFKC'),value);
@@ -336,7 +340,7 @@ for (const [position,label] of stageSuits) {
 function stageDialogue(key) {
   if (/^[―—─]+私は貴方を愛していたの？$/.test(key)) return stageLines.get('──私は貴方を愛していたの？');
   if (/^[―—ー─…]*今なら、貴方のことを[―—ー─…]*$/.test(key)) return stageLines.get('────────……今なら、貴方のことを──……');
-  return stageLines.get(key) || (/[０-９＋－−！：（）]/.test(key) && stageLines.get(key.normalize('NFKC').replaceAll('−','-')));
+  return stageLines.get(key) || (/[０-９＋－−！：（）［］．]/.test(key) && stageLines.get(key.normalize('NFKC').replaceAll('−','-')));
 }
 function stageEffect(text) {
   const draw = /^フォトライブラリーからフォトカードを([0-9]+)枚引き手札に加える$/.exec(text);
@@ -358,7 +362,7 @@ function stageEffect(text) {
 }
 function stageSkill(key) {
   const charge = /^チャージ[：:](.+?)を([0-9]+)回確定する/.exec(key);
-  const hand = charge && stageLines.get(charge[1]);
+  const hand = charge && stageHandNames.get(charge[1]);
   const effect = stageEffect(hand ? key.slice(charge[0].length) : key);
   if (charge && !hand) return;
   const condition = hand ? '充能：打出' + hand + ' ' + charge[2] + ' 次' : '';
@@ -441,9 +445,9 @@ function translateRenderedText(text,typing=false) {
     const unit = /^ユニット([1-9]|10)$/.exec(key);
     if (unit) return '隊伍' + unit[1];
     const leader = /^(?:\\[条件[:：](.+?)を累計([0-9]+)回確定\\])?(.+?)センス[＋+]([0-9]+(?:[.][0-9]+)?)$/.exec(key);
-    if (leader && stageLines.has(leader[3]) && (!leader[1] || stageLines.has(leader[1]))) {
-      const condition = leader[1] ? '【條件】累計打出' + stageLines.get(leader[1]) + ' ' + leader[2] + ' 次\\n' : '';
-      return condition + stageLines.get(leader[3]) + '的靈感 +' + leader[4];
+    if (leader && stageHandNames.has(leader[3]) && (!leader[1] || stageHandNames.has(leader[1]))) {
+      const condition = leader[1] ? '【條件】累計打出' + stageHandNames.get(leader[1]) + ' ' + leader[2] + ' 次\\n' : '';
+      return condition + stageHandNames.get(leader[3]) + '的靈感 +' + leader[4];
     }
     const chapter = /^モノローグ([①-⑳0-9]+)$/.exec(key);
     if (chapter) return '獨白' + chapter[1];
@@ -467,8 +471,8 @@ function translateRenderedText(text,typing=false) {
       if (experience) return '283 舞台培育結束時，累計獲得'+(experience[3]?' '+experience[1]+' 至 '+experience[3]:'至少 '+experience[1])+' 點經驗';
     }
     const achievement = /^(.+)の成立数が([0-9]+)回以上$/.exec(key);
-    if (achievement && stageLines.has(achievement[1])) {
-      return '組成「' + stageLines.get(achievement[1]) + '」至少 ' + achievement[2] + ' 次';
+    if (achievement && stageHandNames.has(achievement[1])) {
+      return '組成「' + stageHandNames.get(achievement[1]) + '」至少 ' + achievement[2] + ' 次';
     }
   }
   const now = performance.now();
@@ -802,6 +806,21 @@ function installButtonFrames(pixi) {
   stageCaptions.set('support_skill_button.png',{
     bounds:[.08,.10,.84,.80],label:'支援技能',color:'#514958',blendEdges:true,fontSize:22
   });
+  stageCaptions.set('skip_button.png',{
+    bounds:[5/70,36/70,60/70,24/70],label:'跳過',color:'#514958',fontSize:19
+  });
+  stageCaptions.set('skip_all_movie_button.png',{size:[70,70],rows:[
+    [12,16,46,17,'全部影片','#fff',12],
+    [5,36,60,24,'跳過','#514958',19]
+  ]});
+  for (const [kind,label,outline,start,end,width] of [
+    ['produce','培育事件','#a32970',40,294,333],['idol','偶像事件','#77368b',53,263,318],
+    ['support','支援事件','#196e9e',45,270,316]
+  ]) {
+    stageCaptions.set('event_type_'+kind+'.png',{
+      bounds:[start/width,0,(end-start)/width,1],label,color:'#fff',outline,transparent:true,fontSize:30
+    });
+  }
   for (const [action,label,outline] of [
     ['produce','安排行程','#d34c98'],['rest','休息','#568cbb'],
     ['semi_final','準決賽','#d34c98'],['final','決賽','#d34c98']
