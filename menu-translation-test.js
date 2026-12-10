@@ -226,6 +226,17 @@ test('繼續培育標題及賽季格式可覆蓋上游舊譯', async () => {
   assert.equal(phrases[progress],'第 %{season} 季／剩餘 %{restOfSeasonWeek} 週');
 });
 
+test('遊戲錯誤提示保留查詢編號與代碼，並依視窗寬度換行', async () => {
+  const key='errorDialog.other';
+  const phrases={[key]:'エラーが発生しました。'};
+  await vm.runInNewContext(section('const phraseTranslations','async function fillStoryGaps')+
+    section('const vi=new Map','let Ei=')+'\nbi()', {
+    Oa:async()=>({_polyglot:{phrases}}),nn:async()=>[],U:value=>value,s2t:value=>value
+  });
+  assert.match(phrases[key],/「公告」\n選擇「聯絡客服」。/);
+  assert.match(phrases[key],/查詢編號：%\{requestId\}\n錯誤代碼：%\{errorCode\}$/);
+});
+
 test('舞台技能圖框首次載入便使用圖集對應的繁中標籤', () => {
   const cache={},labels=[],cleared=[];
   const ctx={save(){},restore(){},beginPath(){},rect(){},roundRect(){},clip(){},translate(){},drawImage(){},
@@ -330,6 +341,7 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
     + '\ntranslateRenderedText',context);
   assert.equal(render('何も　遺せない',true),'什麼也留不下。');
   assert.equal(render('モノローグ②'),'獨白②');
+  assert.equal(render('283 舞臺劇情'),'283 舞台劇情');
   assert.equal(render('フルハウス　センス+1.6'),'葫蘆的靈感 +1.6');
   assert.equal(render('ワンペア センス＋2'),'一對的靈感 +2');
   context.location.pathname = '/283StageFesTop';
@@ -337,6 +349,13 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('283 舞臺演出'),'283 舞台演出');
   assert.equal(render('再発動'),'再次發動');
   assert.equal(render('再發動'),'再次發動');
+  assert.equal(render('現在設定中の称号'),'目前使用的稱號');
+  assert.equal(render('獲得方法'),'取得方式');
+  assert.equal(render('白いツバサ'),'白色羽翼');
+  assert.equal(render('283プロで最初の一歩を踏み出した証'),'在 283 事務所踏出第一步的證明。');
+  assert.equal(render('獲得数'),'獲得數量');
+  assert.equal(render('無償ジュエル'),'免費羽翼寶石');
+  assert.equal(render('有償ジュエル'),'付費羽翼寶石');
   context.location.pathname = '/283StageProduceReady';
   assert.equal(render('SELECT 1'),'方案 1');
   assert.equal(render('ステージ内容選択'),'選擇舞台內容');
@@ -346,6 +365,8 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('実績を\r獲得していません'),'尚未取得成就。');
   assert.equal(render('ページ ３/１２'),'第 3／12 頁');
   assert.equal(render('1,500マニー'),'1,500 金幣');
+  assert.equal(render('の移籍により'),'移籍後，');
+  assert.equal(render('を獲得しました'),'已入帳。');
   assert.equal(render('選擇舞臺內容'),'選擇舞台內容');
   assert.equal(render('1ランク開きがあっても、ストレートを作ることができる（例: 2,4,6,8,10）'),
     '組成順子時，相鄰兩張牌之間可以跳過一個點數，例如 2、4、6、8、10。');
@@ -377,8 +398,19 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、経験250獲得'),'充能：打出一對 11 次\n發動時，獲得 250 點經驗');
   assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、メンタル40回復'),'充能：打出一對 11 次\n發動時，恢復 40 點精神');
   assert.equal(render('[条件:フルハウスを累計7回確定]フルハウス　センス+4.8'),'【條件】累計打出葫蘆 7 次\n葫蘆的靈感 +4.8');
+  assert.equal(render('隊長舞臺技能'),'隊長舞台技能');
+  assert.equal(render('【ほわっとスマイル】櫻木 眞乃'),'【暖暖的微笑】櫻木 真乃');
+  assert.equal(render('【はじけてスマイル】櫻木 真乃'),'【綻放笑容】櫻木 真乃');
+  assert.equal(render('ワンペア　テクニック+7'),'一對的技巧 +7');
+  assert.equal(render('[条件:ワンペアを累計4回確定]ワンペア　テクニック+14'),'【條件】累計打出一對 4 次\n一對的技巧 +14');
+  assert.equal(render('[条件:ワンペアを累計8回確定]ワンペア　テクニック+21'),'【條件】累計打出一對 8 次\n一對的技巧 +21');
+  assert.equal(render('［條件：葫蘆を累計７回確定］フルハウス　テクニック＋\n６０'),'【條件】累計打出葫蘆 7 次\n葫蘆的技巧 +60');
+  assert.equal(render('[条件:不明を累計4回確定]ワンペア　テクニック+14'),'[条件:不明を累計4回確定]ワンペア　テクニック+14');
   const tutorial = 'シーズン中のステージ効果を選択できますよ～\r\n編成したユニットに有利な効果を選びましょう～';
   assert.equal(render(tutorial,true),'可以選擇這一季的舞台效果喔～\n挑個適合目前隊伍的效果吧～');
+  context.location.pathname = '/283StageProduce';
+  assert.equal(render('レッスンでアイドルの基礎能力を成長させましょう',true),'上課可以提升偶像的基礎能力。');
+  assert.equal(render('育成したいジャンルを選んでレッスンを開始しましょう',true),'選擇想加強的項目，開始上課吧。');
   context.location.pathname = '/home';
   assert.equal(render('私は',true),'私は');
 });
@@ -600,4 +632,32 @@ test('舞台活動任務與商店按鈕保留左側圖示，使用白色標籤',
   assert.deepEqual(labels.map(([label,,color])=>[label,color]),[['活動任務','#fff'],['舞台商店','#fff']]);
   assert.ok(labels.every(([,x])=>x>=100));
   assert.deepEqual(patches.map(([x])=>x),[53,60]);
+  const errorFrame={x:0,y:0,width:148,height:70};
+  for (const key of ['inquiry_button_l','to_title_button']) {
+    Texture.addToCache({orig:errorFrame,frame:errorFrame,baseTexture:{source:{}}},key+'.png');
+  }
+  assert.deepEqual(labels.slice(2),[['聯絡客服',74,'#514b5a'],['回到標題',74,'#fff']]);
+});
+
+test('培育詳情只重畫技能標題與精神圖示內的文字', () => {
+  const labels=[], patches=[];
+  const ctx={
+    save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(...args){if(args.length===9) patches.push(args.slice(5));},
+    fillRect(...args){patches.push(args);},
+    fillText(label,x,y){labels.push([label,x,y]);},measureText(){return {width:14};},
+    getImageData(x,y,width,height){return {data:new Uint8ClampedArray(width*height*4)};},
+    createLinearGradient(){return {addColorStop(){}};}
+  };
+  const Texture={fromCanvas:canvas=>canvas,addToCache(){}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    +'\ninstallButtonFrames(pixi)',{document:{createElement:()=>({getContext:()=>ctx})},
+    TW_FONT_FAMILY:'sans-serif',pixi:{Texture,utils:{TextureCache:{}}}});
+  for (const [id,width,height] of [['poker_idol_detail_pop_skill_base.png',423,31],['icon_status_mental.png',28,28]]) {
+    const frame={x:0,y:0,width,height};
+    Texture.addToCache({orig:frame,frame,baseTexture:{source:{}}},id);
+  }
+  assert.deepEqual(labels,[['技能',42,15.5],['精神',14,14]]);
+  assert.ok(patches.some(rect=>rect.join() === '9,4,66,23'));
+  assert.ok(patches.some(rect=>rect.join() === '4,5,20,18'));
 });

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.70';
+const scriptVersion = '1.13.71';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -138,25 +138,36 @@ const stageLines = new Map(Object.entries({
   '選擇舞臺':'選擇舞台','选择舞台':'選擇舞台','選擇舞台':'選擇舞台',
   '選擇舞臺內容':'選擇舞台內容','ステージ内容選択':'選擇舞台內容',
   '283舞臺演出':'283 舞台演出',
+  '283舞臺劇情':'283 舞台劇情',
   '再発動':'再次發動','再發動':'再次發動',
   'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
   '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
   '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
   '【◎もちもちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
   '【白いツバサ】西城樹里':'【白色羽翼】西城 樹里',
+  '【ほわっとスマイル】櫻木真乃':'【暖暖的微笑】櫻木 真乃',
+  '【ほわっとスマイル】櫻木眞乃':'【暖暖的微笑】櫻木 真乃',
+  '【はじけてスマイル】櫻木真乃':'【綻放笑容】櫻木 真乃',
+  '【はじけてスマイル】櫻木眞乃':'【綻放笑容】櫻木 真乃',
   '選択中の称号が表示されます':'顯示目前選用的稱號。','称号は選択されていません':'尚未選用稱號。',
+  '現在設定中の称号':'目前使用的稱號','獲得方法':'取得方式','白いツバサ':'白色羽翼',
+  '283プロで最初の一歩を踏み出した証':'在 283 事務所踏出第一步的證明。',
   'ミッション達成数':'已完成任務數',
   '実績を獲得していません':'尚未取得成就。',
   'スキルLv.':'技能等級','最大レベルの状態を表示しています':'顯示滿級時的效果。',
   '移籍後マニー':'移籍可獲得的金幣','移籍するアイドル':'即將移籍的偶像',
+  'の移籍により':'移籍後，','を獲得しました':'已入帳。',
   'レアリティの高いフェスアイドルが選択されています':'已選取稀有度較高的 Fes 偶像。',
   '以下のアイドルの移籍を確定してよろしいですか？':'確定要讓以下偶像移籍嗎？',
   'アイドルのキャッチコピー':'偶像的宣傳標語','該当のコメントはありません':'沒有符合條件的留言。',
   '次回消費ジュエル':'下次消耗的羽翼寶石','消費ジュエル':'消耗羽翼寶石',
+  '獲得数':'獲得數量','無償':'免費','有償':'付費',
+  '無償ジュエル':'免費羽翼寶石','有償ジュエル':'付費羽翼寶石',
   '※最新50件・30日':'※顯示最近 30 天內的最新 50 筆紀錄。',
   '必要ジュエル':'所需羽翼寶石','必要ジュエル詳細':'所需羽翼寶石明細','アイテム所持数':'道具持有數量',
   '這裡顯示隊長舞臺技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   '這裡顯示隊長舞台技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
+  '隊長舞臺技能':'隊長舞台技能',
   'スキル':'技能',
   'ワンカラー・セッション':'同色合奏',
   '日課のトレーニング':'每日訓練',
@@ -325,6 +336,8 @@ const stageLines = new Map(Object.entries({
   'コミュのスキップ':'略過劇情','予定選択時の選択確認':'選擇行程時再次確認',
   'デザインを変更する面を選択してください':'請選擇要更換設計的牌面。',
   'シーズン中のステージ効果を選択できますよ～編成したユニットに有利な効果を選びましょう～':'可以選擇這一季的舞台效果喔～\\n挑個適合目前隊伍的效果吧～',
+  'レッスンでアイドルの基礎能力を成長させましょう':'上課可以提升偶像的基礎能力。',
+  '育成したいジャンルを選んでレッスンを開始しましょう':'選擇想加強的項目，開始上課吧。',
   'スタミナ':'體力','補正値':'修正值',
   'の情報で上書きしますよろしいですか？':'的資料覆寫。確定嗎？',
 
@@ -494,10 +507,15 @@ function translateRenderedText(text,typing=false) {
     }
     const unit = /^ユニット([1-9]|10)$/.exec(key);
     if (unit) return '隊伍' + unit[1];
-    const leader = /^(?:\\[条件[:：](.+?)を累計([0-9]+)回確定\\])?(.+?)センス[＋+]([0-9]+(?:[.][0-9]+)?)$/.exec(key);
-    if (leader && stageHandNames.has(leader[3]) && (!leader[1] || stageHandNames.has(leader[1]))) {
-      const condition = leader[1] ? '【條件】累計打出' + stageHandNames.get(leader[1]) + ' ' + leader[2] + ' 次\\n' : '';
-      return condition + stageHandNames.get(leader[3]) + '的靈感 +' + leader[4];
+    const leader = /^(?:\\[(?:条件|條件)[:：](.+?)を累計([0-9]+)回確定\\])?(.+?)(センス|テクニック|靈感|技巧)[＋+]([0-9]+(?:[.][0-9]+)?)$/.exec(key);
+    if (leader) {
+      const [,requiredHand,count,bonusHand,stat,amount] = leader;
+      const required = stageHandNames.get(requiredHand);
+      const hand = stageHandNames.get(bonusHand);
+      if (hand && (!requiredHand || required)) {
+        const condition = required ? '【條件】累計打出' + required + ' ' + count + ' 次\\n' : '';
+        return condition + hand + '的' + (stageLines.get(stat) || stat) + ' +' + amount;
+      }
     }
     const chapter = /^モノローグ([①-⑳0-9]+)$/.exec(key);
     if (chapter) return '獨白' + chapter[1];
@@ -1232,11 +1250,19 @@ function installButtonFrames(pixi) {
     poker_pop_append_button:'新增',poker_pop_decide_button:'確定',
     poker_pop_save_button:'儲存',poker_support_idol_detail_skill_button:'發動技能'
   },true);
+  gradientCaptions([.06,.23,.88,.54],'#514b5a',{inquiry_button_l:'聯絡客服'},true);
+  gradientCaptions([.06,.23,.88,.54],'#fff',{to_title_button:'回到標題'},true);
   gradientCaptions([.065,.26,.87,.48],'#514b5a',{poker_pop_clear_setting_button:'還原預設'},true);
   gradientCaptions([.23,.18,.54,.64],'#514b5a',{poker_detail_button:'詳情'},true);
   gradientCaptions([.085,.15,.83,.70],'#514b5a',{
     poker_idol_detail_pop_correction_value_label:'修正值',poker_idol_detail_pop_skill_gauge_label:'充能進度'
   },true);
+  stageCaptions.set('poker_idol_detail_pop_skill_base.png',{
+    size:[423,31],rows:[[9,4,66,23,'技能','#fff',19]]
+  });
+  stageCaptions.set('icon_status_mental.png',{
+    bounds:[.14,.18,.72,.64],label:'精神',color:'#fff',fontSize:10,gradient:true
+  });
   stageCaptions.set('poker_idol_deck_result_achievement_base.png',{
     size:[230,123],rows:[[98,58,72,30,'成就','#ca370a',24]]
   });
