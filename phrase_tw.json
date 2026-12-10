@@ -1,4 +1,11 @@
 {
+  "header.produceTop": "培育",
+  "header.produceActivity": "選擇行程",
+  "countdown.season": "距離第 %{seasonNum} 季結束還有",
+  "header.produceItemPreparation": "準備培育道具",
+  "header.produceAreaSelect": "選擇培育劇本",
+  "topicPath.produce.areaSelect": "選擇培育劇本",
+  "topicPath.trueEndTeaching.areaSelect": "選擇培育劇本",
   "announce.noticeLabel.topics": "近期活動",
   "loginBonus.clerkComment.greeting": "製作人，這是今天的登入獎勵喔。",
   "loginBonus.clerkComment.nextBonus": "明天可以領這個喔。一起加油吧～",

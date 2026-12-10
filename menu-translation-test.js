@@ -89,6 +89,13 @@ test('舞台篩選與群組圖框使用繁中標籤，保留人數與勾選區',
       else assert.ok(y+h<=45);
     }
   }
+  Object.assign(ctx,{createLinearGradient:()=>({addColorStop(){}}),arc(){},fill(){}});
+  const frame={x:97,y:145,width:44,height:44};
+  const original={frame,orig:frame,baseTexture:{source:{}}};
+  Texture.addToCache(original,'poker_fes_deck_mark/icon/2013.png');
+  assert.deepEqual(labels.splice(0),['技巧','＋靈感']);
+  Texture.addToCache(original,'unrelated/icon/2013.png');
+  assert.equal(cache['unrelated/icon/2013.png'],original);
 });
 
 test('舞台玩法四頁各自載入對應的繁中標題與規則', async () => {
@@ -284,6 +291,7 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('このステージでは[葫蘆]しか得点されません'),'只有打出「葫蘆」才能得分。');
   assert.equal(render('ステージ'),'舞台');
   assert.equal(render('チャージ：フルハウスを7回確定する\n確定時、センス＋6'),'充能：打出葫蘆 7 次\n確認牌型時，靈感 +6');
+  assert.equal(render('チャージ：ツーペアを9回確定する\nフォトライブラリーからフォトカードを1枚引き手札に加える'),'充能：打出兩對 9 次\n從牌庫抽 1 張相片卡加入手牌');
   assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、経験250獲得'),'充能：打出一對 11 次\n發動時，獲得 250 點經驗');
   assert.equal(render('チャージ：ワンペアを11回確定する\n発動時、メンタル40回復'),'充能：打出一對 11 次\n發動時，恢復 40 點精神');
   assert.equal(render('[条件:フルハウスを累計7回確定]フルハウス　センス+4.8'),'【條件】累計打出葫蘆 7 次\n葫蘆的靈感 +4.8');

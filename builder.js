@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.56';
+const scriptVersion = '1.13.57';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -122,6 +122,11 @@ const stageGivenNames = new Map(Object.entries({
 }));
 for (const name of stagePositionNames) stageSuits.set(name,name);
 const stageLines = new Map(Object.entries({
+  'ステージアイドル一覧':'舞台偶像一覽','舞臺偶像一覽':'舞台偶像一覽',
+  'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
+  '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
+  '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
+  'スキル':'技能',
   'ワンカラー・セッション':'同色合奏',
   '日課のトレーニング':'每日訓練',
   'テクニック＋30、レッスン・ステージ終了時に経験100獲得':'技巧 +30。每次課程或舞台結束時，獲得 100 點經驗。',
@@ -300,6 +305,10 @@ const stageLines = new Map(Object.entries({
   'フラッシュファイブ':'同花五條','センスの芽生え':'靈感萌芽','センスの急成長':'靈感飛躍',
   '天性のセンス':'與生俱來的靈感','ボーナスシナジー':'加成連動','すべて':'全部',
   '実績獲得状況':'成就進度','トップアイドル':'頂尖偶像','基本に忠実':'基本功紮實','勉強熱心':'勤學不倦',
+  'クアドラプル・ロック':'四重搖滾','メジャーアイドル':'知名偶像',
+  '満員のコール＆レスポンス':'全場齊聲應援','満員のコール&レスポンス':'全場齊聲應援',
+  '滿員のコール＆レスポンス':'全場齊聲應援','滿員のコール&レスポンス':'全場齊聲應援',
+  'マイペース':'自有步調','のんびりやさん':'慢悠悠','大歓声':'歡聲雷動','大歡聲':'歡聲雷動',
   '満身創痍':'遍體鱗傷','所持のみ表示':'只顯示已取得','レアリティ順':'依稀有度',
   'オープニング':'序章','選択中の背景設定':'目前選用的背景','タッチして編成':'點擊編成',
   '初期設定':'預設','初期設定の背景':'預設背景',
@@ -329,6 +338,8 @@ function stageDialogue(key) {
   return stageLines.get(key) || (/[０-９＋－−！：（）]/.test(key) && stageLines.get(key.normalize('NFKC').replaceAll('−','-')));
 }
 function stageEffect(text) {
+  const draw = /^フォトライブラリーからフォトカードを([0-9]+)枚引き手札に加える$/.exec(text);
+  if (draw) return '從牌庫抽 '+draw[1]+' 張相片卡加入手牌';
   const match = /^(発動時|確定時)、(変更回数|センス|テクニック|手札数|メンタル|経験)([＋+]?)([0-9]+(?:[.][0-9]+)?)(回復|獲得)?$/.exec(text);
   if (!match) return;
   const [,timing,kind,plus,amount,verb] = match;
@@ -420,7 +431,7 @@ function translateRenderedText(text,typing=false) {
     if (drain && stageSuits.has(drain[1])) return '含有「'+stageSuits.get(drain[1])+'」的相片卡，每回合獲得的技巧都會減少。';
     const damage = /^毎ターンメンタルダメージが([0-9]+)発生する$/.exec(key);
     if (damage) return '每回合受到 '+damage[1]+' 點精神傷害。';
-    if (/^(チャージ|発動時|確定時)/.test(key)) {
+    if (/^(チャージ|発動時|確定時|フォトライブラリーから)/.test(key)) {
       const skill = stageSkill(key);
       if (skill) return skill;
     }
@@ -722,6 +733,62 @@ function installButtonFrames(pixi) {
   }).map(([key,label])=>['card_effect_label_'+key+'.png',label]));
   // Normalized bounds of baked captions. The game's numbers and icons sit outside these areas.
   const stageCaptions = new Map();
+  ['聲樂課','舞蹈課','形象課','廣播錄音','座談活動','拍攝雜誌'].forEach((label,index)=>{
+    for (const suffix of ['','_no_gauge']) {
+      stageCaptions.set('action_table_action_button_'+(index+1)+suffix+'.png',{
+        bounds:[.055,.49,.89,.18],label,color:'#fff',outline:['#c82d8c','#3964ad','#cc7415','#9540b8','#b54b38','#51863a'][index],
+        blendEdges:true,fontSize:16
+      });
+    }
+  });
+  stageCaptions.set('support_skill_button.png',{
+    bounds:[.08,.10,.84,.80],label:'支援技能',color:'#514958',blendEdges:true,fontSize:22
+  });
+  for (const [action,label,outline] of [
+    ['produce','安排行程','#d34c98'],['rest','休息','#568cbb'],
+    ['semi_final','準決賽','#d34c98'],['final','決賽','#d34c98']
+  ]) {
+    stageCaptions.set('produce_top_btn_text_'+action+'.png',{
+      bounds:[0,0,1,1],label,color:'#fff',outline,transparent:true,fontSize:38
+    });
+  }
+  for (const [action,label] of [['unit','隊伍'],['item','道具'],['option','選項']]) {
+    stageCaptions.set('produce_top_btn_'+action+'.png',{
+      bounds:[0,.68,1,.32],label,color:'#fff',outline:'#574e61',transparent:true,fontSize:18
+    });
+  }
+  stageCaptions.set('deck_edit_chara_base.png',{size:[1106,354],rows:[
+    [28,2,107,20,'培育偶像'],[477,2,106,20,'支援偶像'],[974,2,49,20,'嘉賓']
+  ]});
+  for (const locked of [false,true]) {
+    const rows=[[92,6,73,17,'道具 1'],[92,91,73,17,'道具 2']];
+    if (locked) rows.push([52,204,122,41,'持 283 通行證解鎖','#514b5a',12]);
+    const name=locked?'produce_item_selected_base_monthly_passport_locked.png':'produce_item_selected_base.png';
+    stageCaptions.set(name,{size:[180,256],rows});
+  }
+  stageCaptions.set('staff_tips.png',{size:[640,80],rows:[
+    [99,4,528,22,'最多可攜帶兩件道具。','#514b5a',16],
+    [99,26,528,22,'提高體力消耗倍率，就能獲得更多獎勵喔～','#514b5a',16]
+  ]});
+  stageCaptions.set('staff_tips_2.png',{size:[652,66],rows:[
+    [108,3,536,23,'最多可攜帶兩件道具喔～','#514b5a',16],
+    [108,26,536,24,'常用的道具可以標上星號，下次就更容易找到了。','#514b5a',16]
+  ]});
+  stageCaptions.set('stamina_change_base.png',{size:[220,70],rows:[[42,2,136,19,'體力消耗倍率']]});
+  for (let number=1;number<=20;number++) {
+    const filename='movie_'+String(number).padStart(2,'0')+'_button.png';
+    stageCaptions.set(filename,{size:[228,38],bounds:[.145,.16,.83,.68],color:'#fff',
+      label:'攻略影片 '+number+'（外部網站）',fontSize:15,gradient:true});
+  }
+  for (const [id,lines,top,bottom] of [
+    [2007,['數字'],'#ef5154','#aa171c'],[2008,['字母'],'#ef5154','#aa171c'],
+    [2009,['＋技巧'],'#f78739','#c14b0d'],[2010,['×技巧'],'#7fc948','#307817'],
+    [2011,['＋靈感'],'#ed59b4','#ae207a'],[2012,['×靈感'],'#cc62e0','#821799'],
+    [2013,['技巧','＋靈感'],'#e77f28','#ba298c'],[2014,['技巧','×靈感'],'#e77f28','#82209e'],
+    [2018,['手牌數'],'#ac63e6','#6824ab'],[2020,['精神'],'#3abdbb','#137e85'],
+    [2021,['加成','效果'],'#eb65bc','#b0257c'],[2022,['防禦'],'#3bb9e4','#1488b2'],
+    [2023,['牌型'],'#4eb985','#16845a'],[2024,['自主','練習'],'#68c52b','#308709']
+  ]) stageCaptions.set('poker_fes_deck_mark/icon/'+id+'.png',{disc:lines,top,bottom});
   for (const [key,label] of Object.entries({
     skill_panel:'技能',unique_skill:'持有技能',event:'事件',profile:'個人資料',skill_learned:'已習得技能'
   })) {
@@ -761,6 +828,9 @@ function installButtonFrames(pixi) {
       stageCaptions.set(key+'.png',{bounds,color,label,gradient:true,blendEdges});
     }
   }
+  gradientCaptions([.035,.15,.93,.70],'#514b5a',{
+    deck_edit_bounus_button:'支援技能',unit_copy_button:'複製其他隊伍'
+  });
   for (const group of ['footer_toggle','poker_option_setting']) {
     for (const [value,label] of [['on','開啟'],['off','關閉']]) {
       for (const selected of [false,true]) {
@@ -1618,6 +1688,22 @@ function installButtonFrames(pixi) {
       ctx.drawImage(base.source,frame.x*scale,frame.y*scale,frame.width*scale,frame.height*scale,
         0,0,texture.rotate ? trim.height : trim.width,texture.rotate ? trim.width : trim.height);
       ctx.restore();
+      if (stageCaption?.disc) {
+        if (w!==44 || h!==44) return texture;
+        const face=ctx.createLinearGradient(0,3,0,41);
+        face.addColorStop(0,stageCaption.top);
+        face.addColorStop(1,stageCaption.bottom);
+        ctx.beginPath();
+        ctx.arc(22,22,19,0,2*Math.PI);
+        ctx.fillStyle=face;
+        ctx.fill();
+        ctx.fillStyle='#fff';
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        const lines=stageCaption.disc;
+        lines.forEach((line,i)=>drawLabel(ctx,line,22,22+(i-(lines.length-1)/2)*13,35,lines.length===1?14:12));
+        return Texture.fromCanvas(canvas);
+      }
       if (w===168 && h===70 && dialogCaptionWidths.has(id)) {
         const halfWidth=dialogCaptionWidths.get(id);
         if (id==='poker_pop_buy_jewel_button.png') {
@@ -1895,16 +1981,22 @@ function installButtonFrames(pixi) {
       if (stageMode) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        // The game layers the idol, gauges and availability notice above this sprite.
-        for (const [label,left,top,width,height,size] of [
-          [stageMode[0],.052,.425,.62,.25,.109], [stageMode[1],.035,.81,.93,.14,.066]
+        // The portrait is baked into the 474 × 384 card. Stop before its silhouette.
+        const live = id === 'poker_fes_button_base.png';
+        for (const [label,x,y,width,height,sampleY,size] of [
+          live ? [stageMode[0],35,150,254,113,264,42]
+            : [stageMode[0],30,165,273,91,259,42],
+          live ? [stageMode[1],48,311,381,48,309,25]
+            : [stageMode[1],114,322,250,33,313,25]
         ]) {
-          ctx.drawImage(canvas,w*left,h*top,1,h*height,w*left,h*top,w*width,h*height);
+          const left=x*w/474, top=y*h/384, span=width*w/474, tall=height*h/384;
+          ctx.drawImage(canvas,left,sampleY*h/384,span,1,left,top,span,tall);
           ctx.fillStyle = '#fff';
           ctx.strokeStyle = id === 'poker_fes_button_base.png' ? '#934e35' : '#963f79';
           ctx.lineJoin = 'round';
-          ctx.lineWidth = Math.max(1,h*size*.10);
-          drawLabel(ctx,label,w*(left+width/2),h*(top+height/2),w*width*.94,h*size,true);
+          const fontSize=h*size/384;
+          ctx.lineWidth = Math.max(1,fontSize*.10);
+          drawLabel(ctx,label,left+span/2,top+tall/2,span*.96,fontSize,true);
         }
       }
       if (handTable) {
@@ -2757,6 +2849,21 @@ for (const [jp,tw] of [
     for (const title of ['営業称号','營業稱號']) rewardNames.set(jp+space+title,tw+' 通告稱號');
   }
 }
+const trainingKinds={ボーカル:'歌唱',ダンス:'舞蹈',ビジュアル:'魅力',ユニット:'團隊'};
+const trainingStats={Vo:'Vo',Da:'Da',Vi:'Vi',Vocal:'Vo',Dance:'Da',Visual:'Vi',SP:'SP',体力:'體力',體力:'體力'};
+function translateSupportTraining(text) {
+  const mastery=/^(ボーカル|ダンス|ビジュアル|ユニット)(滞在)?マスタリー(Vo|Da|Vi|SP|体力|體力)?(上限)?$/.exec(text);
+  if (mastery) return trainingKinds[mastery[1]]+(mastery[2]?'出席':'')+'精通'+
+    (mastery[3]?'（'+trainingStats[mastery[3]]+(mastery[4]||'')+'）':'');
+  const attendance=/^(ボーカル|ダンス|ビジュアル)レッスン滞在率が(小|中|大)UP$/.exec(text);
+  if (attendance) return ({小:'小幅',中:'適度',大:'大幅'})[attendance[2]]+'提高出現在'+trainingKinds[attendance[1]]+'課程的機率';
+  const party=/^行動した場所に自分以外のユニットメンバーがいると1人につき(Vocal|Dance|Visual|SP|体力|體力)(上限)?[+＋]?([0-9]+)(回復)?$/.exec(text);
+  if (party) return '同一地點每多一位同組成員，'+(party[4]?'恢復 '+party[3]+' 點體力':trainingStats[party[1]]+(party[2]||'')+' +'+party[3]);
+  const rest=/^「休む」を選択時に([0-9]+)%の確率で[体體]力回復量[+]([0-9]+)$/.exec(text);
+  if (rest) return '選擇休息時，有 '+rest[1]+'% 機率額外恢復 '+rest[2]+' 點體力';
+  const save=/^レッスンかお仕事を選択する時に([0-9]+)%の確率で[体體]力消費量[-−]([0-9]+)%$/.exec(text);
+  if (save) return '上課或工作時，有 '+save[1]+'% 機率減少 '+save[2]+'% 體力消耗';
+}
 function s2t(text) {
   if (!text || typeof text !== 'string') return text;
   const source = text;
@@ -2768,6 +2875,11 @@ function s2t(text) {
   }
   if (/^[0-9 :.,%/+−-]+$/.test(text)) return text;
   if (s2tCache.has(text)) return s2tCache.get(text);
+  if (text.includes('マスタリー') || text.includes('滞在率') || text.startsWith('行動した場所に') ||
+      text.startsWith('「休む」を選択時に') || text.startsWith('レッスンかお仕事を選択する時に')) {
+    const effect=translateSupportTraining(text.normalize('NFKC').replace(/[ 　]/g,''));
+    if (effect) return cacheConversion(source,effect);
+  }
   if (text.includes('Appeal') || text.includes('アピール') || text.includes('UP') || text.includes('DOWN')) {
     text = translateSkillEffects(text);
   }
