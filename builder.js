@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.50';
+const scriptVersion = '1.13.51';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -761,6 +761,15 @@ function installButtonFrames(pixi) {
       stageCaptions.set(key+'.png',{bounds,color,label,gradient:true,blendEdges});
     }
   }
+  for (const group of ['footer_toggle','poker_option_setting']) {
+    for (const [value,label] of [['on','開啟'],['off','關閉']]) {
+      for (const selected of [false,true]) {
+        const id=group+'_'+value+'_button'+(selected?'_on':'')+'.png';
+        stageCaptions.set(id,{label,bounds:[.23,.18,.54,.64],color:selected?'#fff':'#615365',
+          tabPattern:selected,patternX:16,fontSize:group==='footer_toggle'?18:24});
+      }
+    }
+  }
   gradientCaptions([.075,.22,.85,.54],'#514b5a',{play_deck_button_white:'隊伍詳情'},true);
   gradientCaptions([.16,.1,.68,.79],'#514b5a',{to_idol_detail_button:'偶像詳情'},true);
   gradientCaptions([.10,.17,.80,.66],'#615365',{
@@ -1077,6 +1086,10 @@ function installButtonFrames(pixi) {
   stageCaptions.set('poker_fes_season_banner_base.png',{
     size:[286,53],rows:[[13,9,61,36,'賽季期間','#fff',14],[231,17,41,21,'截止','#fff',16]]
   });
+  stageCaptions.set('rank_down_label_number_rank_unit.png',{
+    bounds:[0,0,1,1],transparent:true,label:'名',color:'#e0fcff',outline:'#478ce5',fontSize:40
+  });
+  stageCaptions.set('poker_blind_result_stamp_failed.png',{endStamp:true});
   stageCaptions.set('fes_ranking_record_ranking_base_common.png',{
     size:[190,118],rows:[[151,47,31,29,'名','#fff',20]]
   });
@@ -1665,6 +1678,21 @@ function installButtonFrames(pixi) {
         ctx.textAlign='center';
         ctx.textBaseline='middle';
         drawLabel(ctx,stageCaption.ribbon,239,39,350,30);
+      } else if (stageCaption?.endStamp) {
+        if (w!==147 || h!==141) return texture;
+        ctx.save();
+        ctx.translate(w/2,h/2);
+        ctx.rotate(-Math.PI/10);
+        // Keep the upper and lower arcs of the original red seal around the new lettering.
+        ctx.clearRect(-w,-40,w*2,80);
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        ctx.fillStyle='#ee3737';
+        ctx.strokeStyle='#fff';
+        ctx.lineWidth=6;
+        ctx.lineJoin='round';
+        drawLabel(ctx,'結束',0,0,133,62,true);
+        ctx.restore();
       } else if (stageCaption?.stamp) {
         const {lines,color}=stageCaption.stamp;
         let labelWidth=w;
@@ -1756,7 +1784,7 @@ function installButtonFrames(pixi) {
         } else if (stageCaption.tabPattern || id.includes('_tab_button_on')) {
           // The selected tabs have a two-pixel halftone pattern.
           const patch=ctx.getImageData(x,y,bw,bh);
-          const sample=ctx.getImageData(stageCaption.tabPattern?3:4,y,2,bh).data;
+          const sample=ctx.getImageData(stageCaption.patternX ?? (stageCaption.tabPattern?3:4),y,2,bh).data;
           for (let row=0;row<bh;row++) for (let col=0;col<bw;col++) {
             const start=(row*2+(x+col)%2)*4;
             patch.data.set(sample.subarray(start,start+4),(row*bw+col)*4);
