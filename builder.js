@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.68';
+const scriptVersion = '1.13.69';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -58,9 +58,13 @@ const typingLines = new Map();
 const homeDialogue = new Map([
   ['お姉さんも、小学生？','姊姊也是小學生嗎？'],
   ['お姉さんも、小學生？','姊姊也是小學生嗎？'],
+  ['そうだよ！6年生！小学生ってわかったのスゴいね！','對呀！我六年級！\\n妳居然看得出我是小學生，好厲害！'],
+  ['そうだよ！6年生！小學生ってわかったのスゴいね！','對呀！我六年級！\\n妳居然看得出我是小學生，好厲害！'],
   ['おでかけ楽しみだなぁ宿題やっておかなくっちゃ…！','好期待出去玩呀。\\n得先把作業寫完才行……！'],
   ['コーヒー…それ、おいしいですか？…おいしそうにのんでいるので私には…なんか黒いし','咖啡……那個好喝嗎？\\n……看您好像喝得很開心。\\n可是在我看來……黑漆漆的。'],
   ['ぶ、ぶつかっちゃってごめんなさい…！','對、對不起，\\n我撞到妳了……！'],
+  ['あれがほしいこの世界にはないもの','我想要那個。\\n這個世界上沒有的東西。'],
+  ['TrueEnd研修でお好きなSSRアイドルをGETしましょう','完成 True End 研修，領取自選 SSR 偶像！'],
   ['あたしは赤が好きー！あこがれの人の色で、あたしの色だから！','我喜歡紅色～！\\n那是我最崇拜的人的顏色，\\n也是我的顏色！']
 ]);
 const profileLabels={nameKana:'姓名',unit:'團體',specialty:'專長',cv:'配音'};
@@ -447,7 +451,7 @@ function reviewedStoryFields(tracks,path) {
 function translateRenderedText(text,typing=false) {
   if (typeof text !== 'string' || !text.trim()) return text;
   if (globalThis.location?.pathname==='/home' && /[ぁ-ヿ]/.test(text)) {
-    const homeKey = dialogueKey(text).replace(/\\s+/g,'').replace(/…+/g,'…');
+    const homeKey = dialogueKey(text).replace(/\\s+/g,'').replace(/…+/g,'…').replace(/[０-９]/g,digit=>digit.normalize('NFKC'));
     const localized = homeDialogue.get(homeKey);
     if (localized) return localized;
     const reviewed = missingTranslations.get(text) || indexedDialogue(dialogueKey(text),missingTranslations);

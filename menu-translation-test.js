@@ -314,6 +314,8 @@ test('首頁真乃台詞在逐字動畫及靜態文字中，都能跨換行格�
   assert.equal(render(wrapped,true),lines[source]);
   assert.equal(render(wrapped,false),lines[source]);
   assert.equal(render('お姉さんも、 小學生？'),'姊姊也是小學生嗎？');
+  assert.equal(render('そうだよ！　６年生！\r\n小學生ってわかったのスゴいね！'),'對呀！我六年級！\n妳居然看得出我是小學生，好厲害！');
+  assert.equal(render('True End 研修でお好きな SSR アイドルを GET しましょう'),'完成 True End 研修，領取自選 SSR 偶像！');
   assert.equal(render('コーヒー……それ、おいしいですか？\n……おいしそうにのんでいるので\n私には………………なんか黒いし',true),
     '咖啡……那個好喝嗎？\n……看您好像喝得很開心。\n可是在我看來……黑漆漆的。');
   assert.equal(render('ぶ、ぶつかっちゃって\\nごめんなさい……！'),'對、對不起，\n我撞到妳了……！');
