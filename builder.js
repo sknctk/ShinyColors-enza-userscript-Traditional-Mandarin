@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const scriptVersion = '1.13.47';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -998,9 +999,11 @@ function installButtonFrames(pixi) {
       size:[1003,104],rows:[[10,8,108,24,'第 '+stage+' 場演出','#fff',17]]
     });
   }
-  stageCaptions.set('idol_count_base.png',{
-    size:[270,40],rows:[[16,10,133,20,'符合條件的偶像','#fff',15]]
-  });
+  for (const id of ['idol_count_base.png','poker_idol_count_base.png']) {
+    stageCaptions.set(id,{
+      size:[270,40],rows:[[16,10,133,20,'符合條件的偶像','#fff',15]]
+    });
+  }
   stageCaptions.set('knowhow_book_count_base.png',{
     size:[270,40],rows:[[16,10,163,20,'符合條件的訣竅書','#fff',15]]
   });
@@ -3013,7 +3016,7 @@ if (dictProblems.length) {
 const header = `// ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.46
+// @version      ${scriptVersion}
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -3048,6 +3051,7 @@ const header = `// ==UserScript==
  * =========================================================================
  */
 !function(){"use strict";
+console.info('[ShinyColors-TW] 已載入繁中腳本 ${scriptVersion}');
 `;
 
 const finalScript = header + s2tEngineCode + '\n' + mainLogic;

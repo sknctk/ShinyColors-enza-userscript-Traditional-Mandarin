@@ -64,6 +64,33 @@ test('舞台模式卡重畫兩處文字，保留獨立的角色、體力及鎖�
   }
 });
 
+test('舞台篩選與群組圖框使用繁中標籤，保留人數與勾選區', () => {
+  const labels = [], patches = [], cache = {};
+  const ctx = {save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(source,...args){if (source.getContext) patches.push(args.slice(4));},
+    measureText(){return {width:45};},fillText(text){labels.push(text);}};
+  const Texture = {fromCanvas:canvas=>canvas,addToCache(texture,key){cache[key]=texture;}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + '\ninstallButtonFrames(pixi)', {document:{createElement:()=>({getContext:()=>ctx})},
+    TW_FONT_FAMILY:'sans-serif',pixi:{Texture,utils:{TextureCache:cache}}});
+  for (const [id,width,height,expected] of [
+    ['poker_idol_count_base.png',270,40,['符合條件的偶像']],
+    ['group_setting_deck_base.png',820,112,['群組 1','群組 2','群組 3']]
+  ]) {
+    const frame = {x:1,y:1,width,height};
+    const original = {frame,orig:frame,baseTexture:{source:{}}};
+    Texture.addToCache(original,id);
+    assert.notEqual(cache[id],original);
+    assert.deepEqual(labels.splice(0),expected);
+    const rects = patches.splice(0);
+    assert.equal(rects.length,expected.length);
+    for (const [x,y,w,h] of rects) {
+      if (width===270) assert.ok(x+w<=150);
+      else assert.ok(y+h<=45);
+    }
+  }
+});
+
 function section(start, end) {
   const from = script.indexOf(start);
   const to = script.indexOf(end, from);
