@@ -105,6 +105,10 @@ test('舞台篩選與群組圖框使用繁中標籤，保留人數與勾選區',
   const original={frame,orig:frame,baseTexture:{source:{}}};
   Texture.addToCache(original,'poker_fes_deck_mark/icon/2013.png');
   assert.deepEqual(labels.splice(0),['技巧','＋靈感']);
+  for (const [id,expected] of [[2015,['經驗']],[2016,['再次','發動']],[2019,['換牌']]]) {
+    Texture.addToCache(original,'poker_fes_deck_mark/icon/'+id+'.png');
+    assert.deepEqual(labels.splice(0),expected);
+  }
   Texture.addToCache(original,'unrelated/icon/2013.png');
   assert.equal(cache['unrelated/icon/2013.png'],original);
 });
@@ -209,8 +213,9 @@ test('首頁劇情載入後使用審定的對白與選項，保留分支及預�
 });
 
 test('舞台技能圖框首次載入便使用圖集對應的繁中標籤', () => {
-  const cache={},labels=[];
+  const cache={},labels=[],cleared=[];
   const ctx={save(){},restore(){},beginPath(){},rect(){},roundRect(){},clip(){},translate(){},drawImage(){},
+    strokeText(){},clearRect(...bounds){cleared.push(bounds)},
     measureText(){return {width:30}},fillText(text){labels.push(text)}};
   const Texture={fromCanvas:canvas=>canvas,addToCache(texture,id){cache[id]=texture}};
   class Spritesheet {
@@ -233,6 +238,13 @@ test('舞台技能圖框首次載入便使用圖集對應的繁中標籤', () =>
   assert.equal(parsed[badge],cache[badge]);
   assert.notEqual(parsed[badge],texture);
   assert.equal(parsed[other],texture);
+  const iconFrame={x:269,y:1,width:38,height:48};
+  const icon={orig:{width:50,height:50},trim:{x:6,y:1,width:38,height:48},frame:iconFrame,baseTexture:{source:{}}};
+  const effect='stage_effect_icon/mental_damage.png';
+  Texture.addToCache(icon,effect);
+  assert.notEqual(cache[effect],icon);
+  assert.deepEqual(cleared.at(-1),[0,30,50,20]);
+  assert.deepEqual(labels.slice(-2),['每回合','扣精神']);
 });
 
 test('首頁劇情重排換行時優先使用該場景的語氣，其餘台詞沿用共用譯文', () => {
@@ -299,10 +311,21 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('フルハウス　センス+1.6'),'葫蘆的靈感 +1.6');
   assert.equal(render('ワンペア センス＋2'),'一對的靈感 +2');
   context.location.pathname = '/283StageFesTop';
+  assert.equal(render('SELECT 1'),'SELECT 1');
   assert.equal(render('283 舞臺演出'),'283 舞台演出');
   assert.equal(render('再発動'),'再次發動');
   assert.equal(render('再發動'),'再次發動');
   context.location.pathname = '/283StageProduceReady';
+  assert.equal(render('SELECT 1'),'方案 1');
+  assert.equal(render('ステージ内容選択'),'選擇舞台內容');
+  assert.equal(render('【白いツバサ】西城 樹里'),'【白色羽翼】西城 樹里');
+  assert.equal(render('称号は選択されていません'),'尚未選用稱號。');
+  assert.equal(render('ミッション達成数'),'已完成任務數');
+  assert.equal(render('選擇舞臺內容'),'選擇舞台內容');
+  assert.equal(render('確定回數-1'),'出牌次數減少 1 次。');
+  assert.equal(render('初期手札数−１'),'起手牌少 1 張。');
+  assert.equal(render('引くフォトカードが可能な限り\n別々のランクになる'),'抽到的相片卡會盡量分屬不同點數。');
+  assert.equal(render('ターン終了時、手札からランダムなフォトカードを２枚使用済みにする'),'每回合結束時，隨機將手牌中的 2 張相片卡標記為已使用。');
   assert.equal(render('【◎もちもちよこ◎】園田 智代子'),'【◎軟綿綿的智代子◎】園田 智代子');
   assert.equal(render('這裡顯示隊長舞臺技能升到滿級時的效果。'),'此處顯示隊長舞台技能滿級時的效果。');
   assert.equal(render('確定した後、残りの手札全てが星辰または明月を含む場合、センス×1.8'),'出牌後，若剩餘的每張手牌都含有星辰或明月，靈感 ×1.8。');
@@ -396,6 +419,26 @@ test('舞台教學可在上游圖片清單仍在載入時顯示繁中', async ()
       url:'/assets/31d8515d21b840f2a5ed588aea8f55c4ed46dadb4c9cdac87a59d825b9317d7c?v=1'});
     assert.equal(await image._loadElement('image'),'translated:舞台演出玩法');
   } finally {finish(new Map());await installing;}
+});
+
+test('隊伍編成教學可直接從遊戲的圖片快取取得繁中版本', () => {
+  const cached = {}, captions = [];
+  const ctx = {drawImage(){},measureText(text){return {width:10*text.length}},fillText(text){captions.push(text)}};
+  const Texture = {fromCanvas:canvas=>canvas,addToCache(texture,id){cached[id]=texture}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    + section('function drawTeamTutorial','async function encodeTranslatedCanvas')+'\ninstallButtonFrames(pixi)',
+  {pixi:{Texture,utils:{TextureCache:cached}},document:{createElement:()=>({getContext:()=>ctx})},TW_FONT_FAMILY:'sans-serif'});
+  const id = 'images/tips/poker_ready/001.jpg';
+  const source = {naturalWidth:1042,naturalHeight:544,src:'blob:original'};
+  const raw = {baseTexture:{source}};
+  Texture.addToCache(raw,id);
+  assert.notEqual(cached[id],raw);
+  assert.equal(cached[id].width,1042);
+  assert.equal(cached[id].height,544);
+  assert.ok(captions.includes('四位支援偶像的排列順序決定相片卡的位置。'));
+  const translated = {baseTexture:{source:{...source,src:'data:image/png;base64,translated'}}};
+  Texture.addToCache(translated,id);
+  assert.equal(cached[id],translated);
 });
 
 test('尺寸不符時保留原圖，重入後並行請求共用成功的譯圖', async () => {

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.66';
+const scriptVersion = '1.13.67';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -124,12 +124,16 @@ for (const name of stagePositionNames) stageSuits.set(name,name);
 const stageLines = new Map(Object.entries({
   'ステージアイドル一覧':'舞台偶像一覽','舞臺偶像一覽':'舞台偶像一覽',
   '選擇舞臺':'選擇舞台','选择舞台':'選擇舞台','選擇舞台':'選擇舞台',
+  '選擇舞臺內容':'選擇舞台內容','ステージ内容選択':'選擇舞台內容',
   '283舞臺演出':'283 舞台演出',
   '再発動':'再次發動','再發動':'再次發動',
   'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
   '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
   '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
   '【◎もちもちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
+  '【白いツバサ】西城樹里':'【白色羽翼】西城 樹里',
+  '選択中の称号が表示されます':'顯示目前選用的稱號。','称号は選択されていません':'尚未選用稱號。',
+  'ミッション達成数':'已完成任務數',
   '這裡顯示隊長舞臺技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   '這裡顯示隊長舞台技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   'スキル':'技能',
@@ -284,6 +288,7 @@ const stageLines = new Map(Object.entries({
   'コラボガシャ':'聯動轉蛋',
   'なみ':'菜實',
   '引くフォトカードが可能な限り別々のポジションになる':'抽到的相片卡會盡量分屬不同位置。',
+  '引くフォトカードが可能な限り別々のランクになる':'抽到的相片卡會盡量分屬不同點數。',
   'このステージでは、1種類の役しか適用されない':'本舞台只採計一種牌型。',
   'すべての心得が裏向きになりシャッフルされる':'將所有心得翻至背面，再打亂順序。',
   '変更回数が0でスタートする':'換牌次數從 0 次開始。',
@@ -440,13 +445,21 @@ function translateRenderedText(text,typing=false) {
     const stageText = stageDialogue(compact);
     if (stageText) return stageText;
     // Only fold full-width notation in rules; keep circled chapter numbers and dialogue intact.
-    const key = /[０-９＋－，．［］％]/.test(compact) ? compact.normalize('NFKC') : compact;
+    const key = /[０-９＋－−，．［］％]/.test(compact) ? compact.normalize('NFKC').replaceAll('−','-') : compact;
+    const plan = /^SELECT([1-3])$/.exec(key);
+    if (plan && globalThis.location.pathname==='/283StageProduceReady') return '方案 '+plan[1];
     const debuff = /^すべての(.+?)を含むフォトカードにデバフがかかる$/.exec(key);
     if (debuff) return '所有含有「'+(stageSuits.get(debuff[1]) || stageGivenNames.get(debuff[1]) || s2t(debuff[1]))+'」的相片卡都會受到削弱。';
     const drain = /^ターン毎に全ての(.+?)を含むフォトカードから得られるテクニックが減少していく$/.exec(key);
     if (drain && stageSuits.has(drain[1])) return '含有「'+stageSuits.get(drain[1])+'」的相片卡，每回合獲得的技巧都會減少。';
     const damage = /^毎ターンメンタルダメージが([0-9]+)発生する$/.exec(key);
     if (damage) return '每回合受到 '+damage[1]+' 點精神傷害。';
+    const discard = /^ターン終了時、手札からランダムなフォトカードを([0-9]+)枚使用済みにする$/.exec(key);
+    if (discard) return '每回合結束時，隨機將手牌中的 '+discard[1]+' 張相片卡標記為已使用。';
+    const reduction = /^(初期手札|確定回)[數数]-([0-9]+)$/.exec(key);
+    if (reduction) return reduction[1] === '初期手札'
+      ? '起手牌少 '+reduction[2]+' 張。'
+      : '出牌次數減少 '+reduction[2]+' 次。';
     if (/^(チャージ|発動時|確定時|フォトライブラリーから)/.test(key)) {
       const skill = stageSkill(key);
       if (skill) return skill;
@@ -728,6 +741,7 @@ const missingTranslations = new Map([
 ]);
 // 排序選項以圖框名稱載入，多種圖集版本共用同一組按鈕名稱。
 const localizedButtonCaches = new WeakSet();
+const teamTutorialFrames = new Map([1,2,3,4].map(page=>['images/tips/poker_ready/00'+page+'.jpg',page]));
 function drawLabel(ctx,text,x,y,width,size,outline=false) {
   ctx.font = size + 'px ' + TW_FONT_FAMILY;
   const measured = ctx.measureText(text).width;
@@ -887,10 +901,25 @@ function installButtonFrames(pixi) {
     [2009,['＋技巧'],'#f78739','#c14b0d'],[2010,['×技巧'],'#7fc948','#307817'],
     [2011,['＋靈感'],'#ed59b4','#ae207a'],[2012,['×靈感'],'#cc62e0','#821799'],
     [2013,['技巧','＋靈感'],'#e77f28','#ba298c'],[2014,['技巧','×靈感'],'#e77f28','#82209e'],
-    [2018,['手牌數'],'#ac63e6','#6824ab'],[2020,['精神'],'#3abdbb','#137e85'],
+    [2015,['經驗'],'#ffdf54','#ca8c14'],[2016,['再次','發動'],'#3abdbb','#137e85'],
+    [2018,['手牌數'],'#ac63e6','#6824ab'],[2019,['換牌'],'#368bcc','#195296'],
+    [2020,['精神'],'#3abdbb','#137e85'],
     [2021,['加成','效果'],'#eb65bc','#b0257c'],[2022,['防禦'],'#3bb9e4','#1488b2'],
     [2023,['牌型'],'#4eb985','#16845a'],[2024,['自主','練習'],'#68c52b','#308709']
   ]) stageCaptions.set('poker_fes_deck_mark/icon/'+id+'.png',{disc:lines,top,bottom});
+  // Keep the original card, position and skill symbols around each small caption.
+  for (const [id,top,lines,color] of [
+    ['mental_damage',30,['每回合','扣精神'],'#168dbb'],
+    ...['luna','nova','sol','stellar'].map(position=>
+      ['technique_decrease_every_turn_'+position,28,['每回合','扣技巧'],'#ce471e']),
+    ['open_number_minus_1',0,['出牌','次數限制'],'#1677aa'],
+    ['limit_sum_rank_30',0,['點數總和','上限'],'#793abc'],
+    ['restrict_adding_sense_point',0,['靈感','無加分'],'#d33276'],
+    ['restrict_adding_technique_points',0,['技巧','無加分'],'#d84b1f'],
+    ['limit_stage_skill_use_2',29,['技能','限 2 次'],'#137caf'],
+    ['disable_joker_every_turn_1',28,['每回合','禁用 1 心得'],'#2276ba'],
+    ['draw_card_every_turn_fixed_3',32,['每回合抽 3 張'],'#147ca6']
+  ]) stageCaptions.set('stage_effect_icon/'+id+'.png',{effectIcon:{top,lines,color}});
   for (const [key,label] of Object.entries({
     skill_panel:'技能',unique_skill:'持有技能',event:'事件',profile:'個人資料',skill_learned:'已習得技能'
   })) {
@@ -1717,6 +1746,19 @@ function installButtonFrames(pixi) {
   const illustrationHeight = new Map([['unit_image.png',143],['training_image.png',134],
     ['special_training_image.png',135],['btn_portal_awake_image.png',144]]);
   function localized(texture,id) {
+    const teamPage = teamTutorialFrames.get(id);
+    if (teamPage) {
+      // The tips dialog can read the image straight from PIXI's cache by its game path.
+      const source = texture?.baseTexture?.source;
+      if (source?.naturalWidth!==1042 || source.naturalHeight!==544 || source.src?.startsWith('data:image/png')) return texture;
+      const canvas = document.createElement('canvas');
+      canvas.width=1042;
+      canvas.height=544;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(source,0,0);
+      drawTeamTutorial(ctx,source,teamPage);
+      return Texture.fromCanvas(canvas);
+    }
     if (missionButton.test(id)) {
       labels.set(id,'前往任務');
     }
@@ -1790,6 +1832,21 @@ function installButtonFrames(pixi) {
       ctx.drawImage(base.source,frame.x*scale,frame.y*scale,frame.width*scale,frame.height*scale,
         0,0,texture.rotate ? trim.height : trim.width,texture.rotate ? trim.width : trim.height);
       ctx.restore();
+      if (stageCaption?.effectIcon) {
+        if (w!==50 || h!==50) return texture;
+        const {top,lines,color}=stageCaption.effectIcon;
+        const height=top===0?32:50-top;
+        const start=top===0?9:top;
+        ctx.clearRect(0,start,w,height);
+        ctx.fillStyle=color;
+        ctx.strokeStyle='#fff';
+        ctx.lineJoin='round';
+        ctx.lineWidth=2.5;
+        ctx.textAlign='center';
+        ctx.textBaseline='middle';
+        lines.forEach((line,index)=>drawLabel(ctx,line,w/2,start+(index+.5)*height/lines.length,w-5,top===0?13:9,true));
+        return Texture.fromCanvas(canvas);
+      }
       if (stageCaption?.disc) {
         if (w!==44 || h!==44) return texture;
         const face=ctx.createLinearGradient(0,3,0,41);
@@ -2371,7 +2428,7 @@ function installButtonFrames(pixi) {
       return finishSheet.apply(this,arguments);
     };
   }
-  for (const id of ['level_base.png','business_footer_base.png','poker_hand_list_base.png',...effectBadges.keys(),...stageCaptions.keys(),...stageHeadings.keys(),...stageModeCards.keys(),...menuCards.keys(),...homeCaptions.keys(),...labels.keys(),...portal.keys(),...illustrationHeight.keys(),...Object.keys(cache).filter(id=>missionButton.test(id)||stampButton.test(id))]) {
+  for (const id of ['level_base.png','business_footer_base.png','poker_hand_list_base.png',...effectBadges.keys(),...stageCaptions.keys(),...stageHeadings.keys(),...stageModeCards.keys(),...menuCards.keys(),...homeCaptions.keys(),...labels.keys(),...portal.keys(),...illustrationHeight.keys(),...teamTutorialFrames.keys(),...Object.keys(cache).filter(id=>missionButton.test(id)||stampButton.test(id))]) {
     if (cache[id]) cache[id] = localizeSafely(cache[id],id);
   }
 }
