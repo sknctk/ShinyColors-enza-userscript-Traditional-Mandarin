@@ -2899,7 +2899,7 @@ if (dictProblems.length) {
 const header = `// ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.43
+// @version      1.13.44
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
