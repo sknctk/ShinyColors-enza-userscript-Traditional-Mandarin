@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.63';
+const scriptVersion = '1.13.64';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -124,9 +124,13 @@ for (const name of stagePositionNames) stageSuits.set(name,name);
 const stageLines = new Map(Object.entries({
   'ステージアイドル一覧':'舞台偶像一覽','舞臺偶像一覽':'舞台偶像一覽',
   '選擇舞臺':'選擇舞台','选择舞台':'選擇舞台','選擇舞台':'選擇舞台',
+  '283舞臺演出':'283 舞台演出',
   'ステージアイドル詳細':'舞台偶像詳情','舞臺偶像詳情':'舞台偶像詳情','283舞臺':'283 舞台',
   '【一枚の思い出】郁田はるき':'【一張相片的回憶】郁田 陽希',
   '【◎もちもちちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
+  '【◎もちもちよこ◎】園田智代子':'【◎軟綿綿的智代子◎】園田 智代子',
+  '這裡顯示隊長舞臺技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
+  '這裡顯示隊長舞台技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   'スキル':'技能',
   'ワンカラー・セッション':'同色合奏',
   '日課のトレーニング':'每日訓練',
@@ -810,6 +814,15 @@ function installButtonFrames(pixi) {
   stageCaptions.set('support_skill_button.png',{
     bounds:[.08,.10,.84,.80],label:'支援技能',color:'#514958',blendEdges:true,fontSize:22
   });
+  for (const [key,label,left,top,right,bottom] of [
+    ['mission','活動任務',54,10,153,59],
+    ['shop','舞台商店',61,10,150,59]
+  ]) {
+    stageCaptions.set('poker_top_'+key+'_button.png',{
+      bounds:[left/168,top/70,(right-left)/168,(bottom-top)/70],
+      label,color:'#fff',outline:'#21659c',blendEdges:true,fontSize:19
+    });
+  }
   stageCaptions.set('skip_button.png',{
     bounds:[5/70,36/70,60/70,24/70],label:'跳過',color:'#514958',fontSize:19
   });
@@ -1582,7 +1595,7 @@ function installButtonFrames(pixi) {
     ['pop_close','關閉'],['pop_cancel','取消'],['pop_back','返回'],['pop_change','變更'],
     ['pop_resume','繼續培育'],['pop_terminate','結束培育'],['pop_select','選擇'],
     ['pop_start_produce','開始培育'],['pop_use','使用'],['next','下一步'],
-    ['continuous_playback','連續播放'],['commu_play','播放'],['top_shop','商店'],['top_mission','任務'],
+    ['continuous_playback','連續播放'],['commu_play','播放'],
     ['deck_edit_auto_select','自動編成'],['deck_edit_unit_copy','從其他隊伍複製'],
     ['deck_edit_decision','確定','#fff'],['pop_decision','確定','#fff'],
     ['filter_off','篩選'],['filter_on','篩選','#fff'],['pop_reset','重設','#fff'],

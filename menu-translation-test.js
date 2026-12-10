@@ -287,7 +287,11 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('モノローグ②'),'獨白②');
   assert.equal(render('フルハウス　センス+1.6'),'葫蘆的靈感 +1.6');
   assert.equal(render('ワンペア センス＋2'),'一對的靈感 +2');
+  context.location.pathname = '/283StageFesTop';
+  assert.equal(render('283 舞臺演出'),'283 舞台演出');
   context.location.pathname = '/283StageProduceReady';
+  assert.equal(render('【◎もちもちよこ◎】園田 智代子'),'【◎軟綿綿的智代子◎】園田 智代子');
+  assert.equal(render('這裡顯示隊長舞臺技能升到滿級時的效果。'),'此處顯示隊長舞台技能滿級時的效果。');
   assert.equal(render('確定した後、残りの手札全てが星辰または明月を含む場合、センス×1.8'),'出牌後，若剩餘的每張手牌都含有星辰或明月，靈感 ×1.8。');
   assert.equal(render('確定した後、残りの手札全てが太陽または新星を含む場合、センス×1.8'),'出牌後，若剩餘的每張手牌都含有太陽或新星，靈感 ×1.8。');
   assert.equal(render('すべての心得が裏向きになり\nシャッフルされる'),'將所有心得翻至背面，再打亂順序。');
@@ -467,4 +471,26 @@ test('通告評級翻譯只覆蓋原字，留下左側圖示和右側音符', ()
     assert.equal(sx,178);
     assert.ok(x>=48 && x+width<=180);
   }
+});
+
+test('舞台活動任務與商店按鈕保留左側圖示，使用白色標籤', () => {
+  const labels=[], patches=[];
+  const ctx={
+    save(){}, restore(){}, beginPath(){}, rect(){}, clip(){}, translate(){},
+    drawImage(){}, measureText(){return {width:76}}, strokeText(){},
+    fillText(label,x){labels.push([label,x,this.fillStyle])},
+    getImageData(x,y,width,height){return {data:new Uint8ClampedArray(width*height*4)}},
+    putImageData(patch,x,y){patches.push([x,y,patch.data.length])}
+  };
+  const Texture={fromCanvas:c=>c,addToCache(){}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    +'\ninstallButtonFrames(pixi)',{document:{createElement:()=>({getContext:()=>ctx})},
+    TW_FONT_FAMILY:'sans-serif',pixi:{Texture,utils:{TextureCache:{}}}});
+  const frame={x:0,y:0,width:168,height:70};
+  for (const key of ['mission','shop']) {
+    Texture.addToCache({orig:frame,frame,baseTexture:{source:{}}},'poker_top_'+key+'_button.png');
+  }
+  assert.deepEqual(labels.map(([label,,color])=>[label,color]),[['活動任務','#fff'],['舞台商店','#fff']]);
+  assert.ok(labels.every(([,x])=>x>=100));
+  assert.deepEqual(patches.map(([x])=>x),[53,60]);
 });
