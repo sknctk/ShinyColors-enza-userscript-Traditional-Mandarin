@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         偶像大師 Shiny Colors 繁體中文化與字體增強插件 (ShinyColors-enza-userscript-Traditional-Mandarin)
 // @namespace    https://github.com/vulm30/ShinyColors-enza-userscript-Traditional-Mandarin
-// @version      1.13.48
+// @version      1.13.49
 // @description  偶像大師 Shiny Colors 繁體中文（Traditional Mandarin）漢化與字體增強腳本。基於 biuuu/ShinyColors 漢化專案衍生，整合 OpenCC 繁中詞庫即時轉換、優先套用「jf open 粉圓 2.1」字型並保持字形比例。
 // @icon         https://shinycolors.enza.fun/icon_192x192.png
 // @author       biuuu (Original Author)
@@ -36,7 +36,7 @@
  * =========================================================================
  */
 !function(){"use strict";
-console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.48');
+console.info('[ShinyColors-TW] 已載入繁中腳本 1.13.49');
 
 // =========================================================================
 // 內建完整繁簡轉換引擎 (含 OpenCC 4000+ 字符對照與 2500+ 高頻詞庫，體積輕巧秒加載)
@@ -836,6 +836,10 @@ function installButtonFrames(pixi) {
     close:34,decide:28,decision:28,ok:24,recovery:48,reset:45,resume:28,
     save:28,terminate:28,transfer:48
   }).map(([key,halfWidth])=>['poker_pop_'+key+'_button.png',halfWidth]));
+  // These deck and navigation buttons reuse the same 168 × 70 pink face.
+  for (const id of ['poker_deck_edit_decision_button.png','poker_pop_select_button.png',
+    'poker_pop_use_button.png','poker_next_button.png']) dialogCaptionWidths.set(id,28);
+  dialogCaptionWidths.set('poker_pop_start_produce_button.png',65);
   // Only the caption on the pink tab is opaque. Keep the transparent selection frame intact.
   stageCaptionGroup([43/136,161/182,50/136,17/182],'#fff',{poker_pop_card_custom_select_frame:'已選取'});
   stageCaptionGroup([16/69,76/89,37/69,11/89],'#fff',{poker_pop_suit_select_frame:'已選取'});
@@ -1084,6 +1088,15 @@ function installButtonFrames(pixi) {
   stageCaptions.set('fes_ranking_record_ranking_base_common.png',{
     size:[190,118],rows:[[151,47,31,29,'名','#fff',20]]
   });
+  for (const [rank,bounds,color] of [
+    ['1st',[84,51,58,55],'#ffdf58'],
+    ['2nd',[98,44,51,51],'#f5f6ff'],
+    ['3rd',[99,43,51,52],'#ffcf91']
+  ]) {
+    stageCaptions.set('poker_fes_ranking_record_base_'+rank+'.png',{
+      size:[189,118],rankUnit:true,rows:[[...bounds,'名',color,32]]
+    });
+  }
   stageCaptions.set('fes_ranking_record_ranking_base_out_of_ranking.png',{
     size:[190,118],rows:[[18,36,159,47,'未上榜','#fff',33]]
   });
@@ -1590,6 +1603,10 @@ function installButtonFrames(pixi) {
         if (id==='poker_pop_buy_jewel_button.png') {
           // This two-line orange caption sits on a horizontal colour band at each row.
           ctx.drawImage(canvas,25,10,1,50,26,10,116,50);
+        } else if (id==='poker_pop_start_produce_button.png') {
+          // Sample beside each line, inside the rounded rim at that height.
+          ctx.drawImage(canvas,19,10,1,26,20,10,128,26);
+          ctx.drawImage(canvas,54,36,1,23,55,36,58,23);
         } else {
           const top=id==='poker_pop_clear_setting_button.png'?21:18;
           restoreButtonFace(ctx,84-halfWidth,top,2*halfWidth,70-2*top);
@@ -1690,6 +1707,11 @@ function installButtonFrames(pixi) {
             // Carry the dotted header background through the title, preserving the stars on either side.
             for (let offset=0;offset<height;offset+=8)
               ctx.drawImage(canvas,x,81,width,8,x,y+offset,width,8);
+          } else if (stageCaption.rankUnit) {
+            ctx.drawImage(canvas,x+width,y,1,height,x,y,width,height);
+            ctx.strokeStyle='#423039';
+            ctx.lineWidth=3;
+            ctx.lineJoin='round';
           } else if (id==='poker_fes_deck_container_blank.png') {
             ctx.clearRect(x,y,width,height);
             ctx.drawImage(canvas,x-1,y,1,height,x,y,width,height);
@@ -1699,7 +1721,7 @@ function installButtonFrames(pixi) {
           if (vertical) {
             const top=y+(height-label.length*fontSize)/2;
             Array.from(label).forEach((char,i)=>drawLabel(ctx,char,x+width/2,top+(i+.5)*fontSize,width-2,fontSize));
-          } else drawLabel(ctx,label,x+width/2,y+height/2,width-2,fontSize);
+          } else drawLabel(ctx,label,x+width/2,y+height/2,width-2,fontSize,stageCaption.rankUnit);
         }
       } else if (stageCaption) {
         const [left,top,width,height] = stageCaption.bounds;
@@ -2850,7 +2872,11 @@ var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof window?windo
       return Reflect.set(this,"_text",t),r.call(this,e);
     }
   };
-}const Mi=new Map;let Ti=!1;let Ri=null;const Pi=async()=>{if(!Ri){let e=await en("picture.json");if(e)Ri=new Map(JSON.parse(e));else{const e=await Vr("/picture.json");Ri=new Map(e),tn("picture.json",JSON.stringify(Ri))}}return Ri};let Oi=null;let Di=null;const Fi=()=>Di||(Di=(async()=>{if(Oi)return Oi;try{const e=await fetch("https://comic.shiny.fun/4ko.json?t="+Math.floor(Date.now()/36e5)),t=await e.json();Oi=new Map(t)}catch(e){Oi=new Map}return Oi})(),Di);Nr.get([[["comics"],async e=>{await Fi(),e.comics.forEach(e=>{const t=parseInt(e.id);if(Oi.has(t)){const r=Oi.get(t).title;r&&(e.title=s2t(r))}})}]]);let zi=null;const Li=async()=>(zi||(zi=(async()=>{if(!Ti){(await nn("image")).forEach(e=>{if(null!=e&&e.name){const t=B(e.name),r=B(e.url),n=B(e.version)||"1";t&&r&&Mi.set(t,{url:r,version:n})}}),Ti=!0}return Mi})()),await zi);let $i="";(()=>{try{$i=sessionStorage.getItem("sczh:res-name")}catch(e){}})();(window.unsafeWindow||window).queryImageName=e=>{try{sessionStorage.setItem("sczh:res-name",e)}catch(e){}};let Ni=!1;async function Bi(){const e=await Oa("AOBA"),{isSupportedWebP:t,toWebPUrl:r}=await Oa("WEBP"),n=await Pi().catch(error=>{J(error);return new Map});if(Ni)return;const o=e.loaders.Resource.prototype._loadElement;e.loaders.Resource.prototype._loadElement=async function(e){if(e!=="image")return o.call(this,e);T.dev&&"image"===e&&$i&&this.url.includes($i)&&(q("%c找到的圖片：","color:#66ccff"),q(this.url,this.name));try{if("image"===e){const o=await Li();var s;if(o.has(this.name)){const e=o.get(this.name);if(new URL(this.url,document.baseURI).searchParams.get("v")===e.version){const n="image/"+e.url;let o=n;t()&&!o.startsWith("tips/")&&(o=r(o)),this.url=`${T.origin}/data/${o}?v=${T.hashes[n]}`,this.crossOrigin=!0}else J(this.name,this.url)}else n.has(null===(s=this.name)||void 0===s?void 0:s.replace("images/",""))&&(this.url=`${T.origin}/data/${this.name.replace("images/","picture/")}?v=${n.get(this.name.replace("images/",""))}`,this.crossOrigin=!0);await async function(e){if(/^images\/content\/comics\/(web|limited|special)\/page\/[^_]+_\d+\.jpg/.test(e.name)){const t=parseInt(e.name.match(/page\/[^_]+_(\d+)\.jpg/)[1]);await Fi(),Oi.has(t)&&(e.url="https://comic.shiny.fun/4ko/"+Oi.get(t).name,e.crossOrigin=!0)}}(this)}}catch(e){J(e)}if(e==="image"){try{await translateCommonButtons(this)}catch(error){J(error)}}return o.call(this,e)},Ni=!0}const Ui=e=>{},
+}const Mi=new Map;let Ti=!1;let Ri=null;const Pi=async()=>{if(!Ri){let e=await en("picture.json");if(e)Ri=new Map(JSON.parse(e));else{const e=await Vr("/picture.json");Ri=new Map(e),tn("picture.json",JSON.stringify(Ri))}}return Ri};let Oi=null;let Di=null;const Fi=()=>Di||(Di=(async()=>{if(Oi)return Oi;try{const e=await fetch("https://comic.shiny.fun/4ko.json?t="+Math.floor(Date.now()/36e5)),t=await e.json();Oi=new Map(t)}catch(e){Oi=new Map}return Oi})(),Di);Nr.get([[["comics"],async e=>{await Fi(),e.comics.forEach(e=>{const t=parseInt(e.id);if(Oi.has(t)){const r=Oi.get(t).title;r&&(e.title=s2t(r))}})}]]);let zi=null;const Li=async()=>(zi||(zi=(async()=>{if(!Ti){(await nn("image")).forEach(e=>{if(null!=e&&e.name){const t=B(e.name),r=B(e.url),n=B(e.version)||"1";t&&r&&Mi.set(t,{url:r,version:n})}}),Ti=!0}return Mi})()),await zi);let $i="";(()=>{try{$i=sessionStorage.getItem("sczh:res-name")}catch(e){}})();(window.unsafeWindow||window).queryImageName=e=>{try{sessionStorage.setItem("sczh:res-name",e)}catch(e){}};let Ni=!1;async function Bi(){const e=await Oa("AOBA"),{isSupportedWebP:t,toWebPUrl:r}=await Oa("WEBP"),n=Pi().catch(error=>{J(error);return new Map});if(Ni)return;const o=e.loaders.Resource.prototype._loadElement;e.loaders.Resource.prototype._loadElement=async function(e){if(e!=="image")return o.call(this,e);if(this.name?.startsWith("images/tips/")||this.name?.startsWith("images/content/poker/tutorial/")){
+    const original=this.url;
+    try{await translateCommonButtons(this)}catch(error){J(error)}
+    if(this.url!==original)return o.call(this,e);
+  }T.dev&&"image"===e&&$i&&this.url.includes($i)&&(q("%c找到的圖片：","color:#66ccff"),q(this.url,this.name));try{if("image"===e){const o=await Li();var s;if(o.has(this.name)){const e=o.get(this.name);if(new URL(this.url,document.baseURI).searchParams.get("v")===e.version){const n="image/"+e.url;let o=n;t()&&!o.startsWith("tips/")&&(o=r(o)),this.url=`${T.origin}/data/${o}?v=${T.hashes[n]}`,this.crossOrigin=!0}else J(this.name,this.url)}else (await n).has(null===(s=this.name)||void 0===s?void 0:s.replace("images/",""))&&(this.url=`${T.origin}/data/${this.name.replace("images/","picture/")}?v=${(await n).get(this.name.replace("images/",""))}`,this.crossOrigin=!0);await async function(e){if(/^images\/content\/comics\/(web|limited|special)\/page\/[^_]+_\d+\.jpg/.test(e.name)){const t=parseInt(e.name.match(/page\/[^_]+_(\d+)\.jpg/)[1]);await Fi(),Oi.has(t)&&(e.url="https://comic.shiny.fun/4ko/"+Oi.get(t).name,e.crossOrigin=!0)}}(this)}}catch(e){J(e)}if(e==="image"){try{await translateCommonButtons(this)}catch(error){J(error)}}return o.call(this,e)},Ni=!0}const Ui=e=>{},
     Hi=(e,t)=>`/data/font/${e}.woff2?v=${t[`font/${e}.woff2`]}`,
     Wi=async()=>{
       console.info("[ShinyColors-TW] Wi font hook bypassed: Using embedded jf-openhuninn.");

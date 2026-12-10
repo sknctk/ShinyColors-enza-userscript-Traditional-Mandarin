@@ -91,6 +91,30 @@ test('舞台篩選與群組圖框使用繁中標籤，保留人數與勾選區',
   }
 });
 
+test('舞台玩法四頁各自載入對應的繁中標題與規則', async () => {
+  const captions = [];
+  const translate = vm.runInNewContext(section('const translatedAtlases','async function encodeTranslatedCanvas')
+    + '\ntranslateCommonButtons', {
+    URL, document:{baseURI:'https://example.test/',createElement:()=>({getContext:()=>({drawImage(){}})})},
+    Image:class {naturalWidth=1042; naturalHeight=544; async decode(){}},
+    huninnReady:Promise.resolve(), drawLabel:(_ctx,label)=>captions.push(label),
+    encodeTranslatedCanvas:async()=> 'data:image/png,localized'
+  });
+  for (const [hash,title,rule] of [
+    ['31d8515d21b840f2a5ed588aea8f55c4ed46dadb4c9cdac87a59d825b9317d7c','舞台演出玩法','並與對手交換排名。'],
+    ['a0d0a382ec6551e44a8ed61239211cf3cf49465fba0f73c12791fd60cc988586','成員編成','受到其他玩家挑戰時上場。'],
+    ['5648e41f3f77df2d02e005e37f9a98adffa6a213855ee6c7c878ea32f425aa6f','賽季與獎勵','依最終排名發放獎勵。'],
+    ['c250eedda21b524eec19d74cd12ddfbb68f446b80dcd20bd73220018c073301f','演出技能與心得','在演出中自動發動。']
+  ]) {
+    const resource={url:'/assets/'+hash+'?v=1'};
+    captions.length=0;
+    await translate(resource);
+    assert.equal(resource.url,'data:image/png,localized');
+    assert.equal(captions[0],title);
+    assert.ok(captions.includes(rule));
+  }
+});
+
 function section(start, end) {
   const from = script.indexOf(start);
   const to = script.indexOf(end, from);
@@ -309,6 +333,24 @@ test('首頁在載入前後註冊的圖框都保留原尺寸、圖示和繁中�
     assert.equal(cache[id].width,frame.width);
     assert.equal(cache[id].height,frame.height);
   }
+});
+
+test('舞台教學可在上游圖片清單仍在載入時顯示繁中', async () => {
+  class Resource { _loadElement() { return this.url; } }
+  let finish;
+  const pending=new Promise(resolve=>{finish=resolve});
+  const context={Oa:async key=>key==='AOBA'?{loaders:{Resource}}:{},
+    Pi:()=>pending, URL,document:{baseURI:'https://example.test/'},
+    renderTranslatedAtlas:async (_url,_size,_filters,_idol,_home,page)=>'translated:'+page.title};
+  const install=vm.runInNewContext(section('const translatedAtlases','async function renderTranslatedAtlas')
+    + section('let Ni=!1;async function Bi','const Ui=')+'\nBi',context);
+  const installing=install();
+  try {
+    await new Promise(resolve=>setImmediate(resolve));
+    const image=Object.assign(new Resource(),{name:'images/tips/poker_fes_top/001.jpg',
+      url:'/assets/31d8515d21b840f2a5ed588aea8f55c4ed46dadb4c9cdac87a59d825b9317d7c?v=1'});
+    assert.equal(await image._loadElement('image'),'translated:舞台演出玩法');
+  } finally {finish(new Map());await installing;}
 });
 
 test('尺寸不符時保留原圖，重入後並行請求共用成功的譯圖', async () => {
