@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const scriptVersion = '1.13.67';
+const scriptVersion = '1.13.68';
 
 const dict = JSON.parse(fs.readFileSync(path.join(__dirname, 's2t_dict.json'), 'utf8'));
 // 多個劇情可能共用相同對白。建置時合併完全相同的對照表，仍依各自的場景路徑查找。
@@ -55,6 +55,14 @@ function cacheConversion(source,result) {
 }
 // 打字動畫逐字顯示時，十秒內保留原句供前綴比對。
 const typingLines = new Map();
+const homeDialogue = new Map([
+  ['お姉さんも、小学生？','姊姊也是小學生嗎？'],
+  ['お姉さんも、小學生？','姊姊也是小學生嗎？'],
+  ['おでかけ楽しみだなぁ宿題やっておかなくっちゃ…！','好期待出去玩呀。\\n得先把作業寫完才行……！'],
+  ['コーヒー…それ、おいしいですか？…おいしそうにのんでいるので私には…なんか黒いし','咖啡……那個好喝嗎？\\n……看您好像喝得很開心。\\n可是在我看來……黑漆漆的。'],
+  ['ぶ、ぶつかっちゃってごめんなさい…！','對、對不起，\\n我撞到妳了……！'],
+  ['あたしは赤が好きー！あこがれの人の色で、あたしの色だから！','我喜歡紅色～！\\n那是我最崇拜的人的顏色，\\n也是我的顏色！']
+]);
 const profileLabels={nameKana:'姓名',unit:'團體',specialty:'專長',cv:'配音'};
 const profilePhrases=new Map(Object.entries({
   '出门，在公园晒太阳':'出門走走、在公園曬太陽','被鸟类喜欢':'很有鳥緣',
@@ -134,6 +142,15 @@ const stageLines = new Map(Object.entries({
   '【白いツバサ】西城樹里':'【白色羽翼】西城 樹里',
   '選択中の称号が表示されます':'顯示目前選用的稱號。','称号は選択されていません':'尚未選用稱號。',
   'ミッション達成数':'已完成任務數',
+  '実績を獲得していません':'尚未取得成就。',
+  'スキルLv.':'技能等級','最大レベルの状態を表示しています':'顯示滿級時的效果。',
+  '移籍後マニー':'移籍可獲得的金幣','移籍するアイドル':'即將移籍的偶像',
+  'レアリティの高いフェスアイドルが選択されています':'已選取稀有度較高的 Fes 偶像。',
+  '以下のアイドルの移籍を確定してよろしいですか？':'確定要讓以下偶像移籍嗎？',
+  'アイドルのキャッチコピー':'偶像的宣傳標語','該当のコメントはありません':'沒有符合條件的留言。',
+  '次回消費ジュエル':'下次消耗的羽翼寶石','消費ジュエル':'消耗羽翼寶石',
+  '※最新50件・30日':'※顯示最近 30 天內的最新 50 筆紀錄。',
+  '必要ジュエル':'所需羽翼寶石','必要ジュエル詳細':'所需羽翼寶石明細','アイテム所持数':'道具持有數量',
   '這裡顯示隊長舞臺技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   '這裡顯示隊長舞台技能升到滿級時的效果。':'此處顯示隊長舞台技能滿級時的效果。',
   'スキル':'技能',
@@ -430,6 +447,9 @@ function reviewedStoryFields(tracks,path) {
 function translateRenderedText(text,typing=false) {
   if (typeof text !== 'string' || !text.trim()) return text;
   if (globalThis.location?.pathname==='/home' && /[ぁ-ヿ]/.test(text)) {
+    const homeKey = dialogueKey(text).replace(/\\s+/g,'').replace(/…+/g,'…');
+    const localized = homeDialogue.get(homeKey);
+    if (localized) return localized;
     const reviewed = missingTranslations.get(text) || indexedDialogue(dialogueKey(text),missingTranslations);
     if (reviewed) return reviewed;
   }
@@ -448,6 +468,10 @@ function translateRenderedText(text,typing=false) {
     const key = /[０-９＋－−，．［］％]/.test(compact) ? compact.normalize('NFKC').replaceAll('−','-') : compact;
     const plan = /^SELECT([1-3])$/.exec(key);
     if (plan && globalThis.location.pathname==='/283StageProduceReady') return '方案 '+plan[1];
+    const page = /^ページ([0-9]+)\\/([0-9]+)$/.exec(key);
+    if (page) return '第 '+page[1]+'／'+page[2]+' 頁';
+    const money = /^([0-9][0-9,]*)マニー$/.exec(key);
+    if (money) return money[1]+' 金幣';
     const debuff = /^すべての(.+?)を含むフォトカードにデバフがかかる$/.exec(key);
     if (debuff) return '所有含有「'+(stageSuits.get(debuff[1]) || stageGivenNames.get(debuff[1]) || s2t(debuff[1]))+'」的相片卡都會受到削弱。';
     const drain = /^ターン毎に全ての(.+?)を含むフォトカードから得られるテクニックが減少していく$/.exec(key);
@@ -1015,6 +1039,28 @@ function installButtonFrames(pixi) {
   stageCaptions.set('shop_possession_and_sale_base.png',{
     size:[583,384],rows:[[37,28,100,36,'持有心得','#347aba',21],[363,47,52,18,'持有數', '#fff',14]]
   });
+  stageCaptions.set('produce_resume_pop_content_base.png',{
+    size:[462,359],rows:[[151,158,160,23,'目前培育劇本','#fff',16],[107,247,248,23,'使用中的培育道具','#fff',16]]
+  });
+  stageCaptions.set('p_level_base.png',{
+    size:[301,70],rows:[[46,11,72,23,'製作人等級','#fff',13]]
+  });
+  stageCaptions.set('p_desk_beginner_mission_base.png',{
+    size:[230,94],rows:[[54,64,131,21,'新手任務','#437b4f',19]]
+  });
+  stageCaptions.set('p_desk_wing_mission_base.png',{
+    size:[250,155],rows:[[50,122,198,25,'W.I.N.G. 攻略任務','#365c99',19]]
+  });
+  stageCaptions.set('p_desk_true_end_mission_base.png',{
+    size:[225,97],rows:[[58,63,121,24,'True End 研修','#684981',17]]
+  });
+  stageCaptions.set('p_desk_shop_description.png',{
+    size:[710,50],rows:[[72,5,566,34,'提升製作人等級即可解鎖更多商品','#fff',21]]
+  });
+  for (const [id,label,outline] of [
+    ['resume_button.png','繼續','#a42a6e'],['terminate_cancel_button.png','結束','#19618f'],
+    ['to_produce_button.png','前往培育','#a42a6e']
+  ]) stageCaptions.set(id,{bounds:[.24,.23,.52,.55],label,color:'#fff',outline,blendEdges:true,fontSize:27});
   function restoreButtonFace(ctx,x,y,w,h) {
     // Interpolate the original four edges to retain both the vertical gradient and the central glow.
     const patch=ctx.getImageData(x-1,y-1,w+2,h+2);
@@ -1441,7 +1487,7 @@ function installButtonFrames(pixi) {
     ['poker_support_idol_detail_pop_correction_value_label.png','#514b5a'],
     ['next_button.png','#fff'],['growth_info_button.png','#514b5a'],
     ['possession_release_btn.png','#fff'],
-    ['mini_game_portal_profile_button.png','#514b5a'],['p_desk_shop_description.png','#fff'],
+    ['mini_game_portal_profile_button.png','#514b5a'],
   ]);
   const homeCaptions = new Map([
     ['poker_deck_edit_card_change_button.png','牌面設計'],['poker_deck_edit_cloth_button.png','更換服裝'],
@@ -1482,7 +1528,6 @@ function installButtonFrames(pixi) {
     ['costume_off.png','私服'],['costume_on.png','私服'],
     ['growth_info_button.png','成長詳情'],['auto_produce_button.png','自動培育'],
     ['next_button.png','下一步'],['start_produce_button.png','開始培育'],
-    ['p_desk_shop_description.png','提升製作人等級即可解鎖更多商品'],
     ['info_change_button.png','切換資訊'],['skill_panel_button.png','技能面板'],
     ['ex_skill_button.png','Ex 技能'],['support_skill_off_button.png','支援技能'],
     ['support_skill_on_button.png','支援技能'],['special_mission_button.png','特別任務'],
@@ -2040,7 +2085,7 @@ function installButtonFrames(pixi) {
             ctx.strokeStyle='#423039';
             ctx.lineWidth=3;
             ctx.lineJoin='round';
-          } else if (id==='poker_fes_deck_container_blank.png') {
+          } else if (id==='poker_fes_deck_container_blank.png' || id==='p_desk_shop_description.png') {
             ctx.clearRect(x,y,width,height);
             ctx.drawImage(canvas,x-1,y,1,height,x,y,width,height);
           } else if (id==='achievements_progress_base.png') {
@@ -3076,6 +3121,10 @@ function s2t(text) {
   const source = text;
   if (missingTranslations.has(text)) return missingTranslations.get(text);
   if (rewardNames.has(text)) return rewardNames.get(text);
+  if (text.startsWith('W.I.N.G.')) {
+    const difficulty = /^W[.]I[.]N[.]G[.][編篇]?\\s*(ビギナー|ミドル|マスター)(?:モード)?$/.exec(text);
+    if (difficulty) return 'W.I.N.G. 篇・'+{ビギナー:'初級',ミドル:'中級',マスター:'大師'}[difficulty[1]];
+  }
   if (text.startsWith('エリア')) {
     const area = /^エリア[ 　]*([0-9０-９]+)$/.exec(text);
     if (area) return '區域 '+area[1];

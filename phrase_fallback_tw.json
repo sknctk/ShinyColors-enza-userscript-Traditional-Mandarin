@@ -679,22 +679,6 @@
     "キャンペーン一覧",
     "活動一覽"
   ],
-  "commonMenu.produceRetire.title": [
-    "プロデュース終了",
-    "Produce結束"
-  ],
-  "commonMenu.produceRetire.comment2": [
-    "進行中のプロデュースを終了して\n新たなアイドルをプロデュースします",
-    "結束進行中的Produce 　　\n　　　 開始Produce新的偶像"
-  ],
-  "commonMenu.produceResume.produceTitle": [
-    "プロデュース再開",
-    "Produce繼續"
-  ],
-  "commonMenu.produceResume.trueEndTeachingTitle": [
-    "True End研修再開",
-    "True End研修繼續"
-  ],
   "commonMenu.menuPop.title": [
     "メニュー",
     "菜單"
@@ -2619,17 +2603,9 @@
     "ライブ楽曲入れ替え",
     "調整Live歌曲"
   ],
-  "header.producerDeskTop": [
-    "Pデスク",
-    "P Desk"
-  ],
   "header.producerLevel": [
     "プロデューサーレベル",
     "製作人等級"
-  ],
-  "header.producerDeskShop": [
-    "Pレベルショップ",
-    "P等級商店"
   ],
   "album.campaignOpenDateMsg": [
     "%{openDateTime}よりコミュ解放",
@@ -3578,10 +3554,6 @@
   "produce.header.ideaNote.emptyNotice": [
     "使用していません",
     "未使用"
-  ],
-  "produce.resumePop.progress": [
-    "シーズン %{season} / 残り %{restOfSeasonWeek}週",
-    "季度 %{season} /剩餘 %{restOfSeasonWeek}周"
   ],
   "produce.produceItemPop.titleResult": [
     "プロデュースアイテム使用",

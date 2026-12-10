@@ -188,6 +188,8 @@ test('支援卡技能保留倍率、回合數、技能階級及雙屬性', () =>
     ['ボーカルアピールⅣ＋＋＋','歌唱表現 Ⅳ＋＋＋'],
     ['メンタルキュアⅠ','精神療癒 Ⅰ'],
     ['Mental恢復5%','恢復 5% 精神'],
+    ['W.I.N.G.編 ミドル','W.I.N.G. 篇・中級'],
+    ['W.I.N.G.編　マスターモード','W.I.N.G. 篇・大師'],
     ['メンタル回復１２.５％','恢復 12.5% 精神'],
     ['Produce開始時羈絆＋25','開始培育時，羈絆增加 25']
   ]) assert.equal(convert(input),expected);
@@ -210,6 +212,18 @@ test('首頁劇情載入後使用審定的對白與選項，保留分支及預�
     {text:'──那就繼續吧。',voice:'v1'},{text:'上游譯文'}]);
   preview.set(file,new Map());
   assert.equal((await scenario.load('/assets/json/'+file))[0].select,'預覽譯文');
+});
+
+test('繼續培育標題及賽季格式可覆蓋上游舊譯', async () => {
+  const title='commonMenu.produceResume.produceTitle', progress='produce.resumePop.progress';
+  const phrases={[title]:'プロデュース再開',[progress]:'シーズン %{season} / 残り %{restOfSeasonWeek}週'};
+  const upstream=[{id:title,trans:'Produce繼續'},{id:progress,trans:'季度 %{season} /剩餘 %{restOfSeasonWeek}周'}];
+  await vm.runInNewContext(section('const phraseTranslations','async function fillStoryGaps')+
+    section('const vi=new Map','let Ei=')+'\nbi()', {
+    Oa:async()=>({_polyglot:{phrases}}),nn:async()=>upstream,U:value=>value,s2t:value=>value
+  });
+  assert.equal(phrases[title],'繼續培育');
+  assert.equal(phrases[progress],'第 %{season} 季／剩餘 %{restOfSeasonWeek} 週');
 });
 
 test('舞台技能圖框首次載入便使用圖集對應的繁中標籤', () => {
@@ -299,6 +313,12 @@ test('首頁真乃台詞在逐字動畫及靜態文字中，都能跨換行格�
   context.Si.set(wrapped,'和制作人一起度過的毎日');
   assert.equal(render(wrapped,true),lines[source]);
   assert.equal(render(wrapped,false),lines[source]);
+  assert.equal(render('お姉さんも、 小學生？'),'姊姊也是小學生嗎？');
+  assert.equal(render('コーヒー……それ、おいしいですか？\n……おいしそうにのんでいるので\n私には………………なんか黒いし',true),
+    '咖啡……那個好喝嗎？\n……看您好像喝得很開心。\n可是在我看來……黑漆漆的。');
+  assert.equal(render('ぶ、ぶつかっちゃって\\nごめんなさい……！'),'對、對不起，\n我撞到妳了……！');
+  context.location.pathname = '/produce';
+  assert.equal(render('お姉さんも、小學生？'),'お姉さんも、小學生？');
 });
 
 test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', () => {
@@ -321,7 +341,12 @@ test('舞台獨白與培育教學保留換行，短句只在舞台頁翻譯', ()
   assert.equal(render('【白いツバサ】西城 樹里'),'【白色羽翼】西城 樹里');
   assert.equal(render('称号は選択されていません'),'尚未選用稱號。');
   assert.equal(render('ミッション達成数'),'已完成任務數');
+  assert.equal(render('実績を\r獲得していません'),'尚未取得成就。');
+  assert.equal(render('ページ ３/１２'),'第 3／12 頁');
+  assert.equal(render('1,500マニー'),'1,500 金幣');
   assert.equal(render('選擇舞臺內容'),'選擇舞台內容');
+  assert.equal(render('1ランク開きがあっても、ストレートを作ることができる（例: 2,4,6,8,10）'),
+    '組成順子時，相鄰兩張牌之間可以跳過一個點數，例如 2、4、6、8、10。');
   assert.equal(render('確定回數-1'),'出牌次數減少 1 次。');
   assert.equal(render('初期手札数−１'),'起手牌少 1 張。');
   assert.equal(render('引くフォトカードが可能な限り\n別々のランクになる'),'抽到的相片卡會盡量分屬不同點數。');
@@ -527,6 +552,30 @@ test('通告評級翻譯只覆蓋原字，留下左側圖示和右側音符', ()
     assert.equal(sx,178);
     assert.ok(x>=48 && x+width<=180);
   }
+});
+
+test('培育接續面板保留數值欄，等級商店提示先擦除半透明的原字', () => {
+  const labels=[], operations=[];
+  const ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},translate(){},
+    drawImage(...args){operations.push(['draw',...args.slice(1)])},
+    clearRect(...args){operations.push(['clear',...args])},
+    measureText(){return {width:64}},fillText(text){labels.push(text)}};
+  const Texture={fromCanvas:canvas=>canvas,addToCache(){}};
+  vm.runInNewContext(section('const localizedButtonCaches','const translatedAtlases')
+    +'\ninstallButtonFrames(pixi)', {document:{createElement:()=>({getContext:()=>ctx})},
+    TW_FONT_FAMILY:'sans-serif',pixi:{Texture,utils:{TextureCache:{}}}});
+  const load = (id,width,height) => {
+    const frame={x:1,y:1,width,height};
+    Texture.addToCache({frame,orig:frame,baseTexture:{source:{}}},id);
+  };
+  load('produce_resume_pop_content_base.png',462,359);
+  assert.deepEqual(labels.splice(0),['目前培育劇本','使用中的培育道具']);
+  const patches=operations.splice(0).slice(1);
+  assert.deepEqual(patches.map(patch=>[patch[6],patch[8]]),[[158,23],[247,23]]);
+  load('p_desk_shop_description.png',710,50);
+  assert.deepEqual(labels,['提升製作人等級即可解鎖更多商品']);
+  assert.deepEqual(operations[1],['clear',72,5,566,34]);
+  assert.equal(operations[2][1],71);
 });
 
 test('舞台活動任務與商店按鈕保留左側圖示，使用白色標籤', () => {
